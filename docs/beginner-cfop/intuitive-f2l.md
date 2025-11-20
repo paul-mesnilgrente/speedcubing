@@ -36,6 +36,7 @@ import Instructions from "@site/src/components/Instructions/Instructions";
   <CubeInstruction
     title="Right insert"
     src={useBaseUrl("/img/intuitive-f2l/image-8.png")}
+    cubeDescription="GrGGyGGGb GGr GGw GbG GGG"
     hold="Hold right"
   >
     R U R'
@@ -43,6 +44,7 @@ import Instructions from "@site/src/components/Instructions/Instructions";
   <CubeInstruction
     title="Left insert"
     src={useBaseUrl("/img/intuitive-f2l/image-3.png")}
+    cubeDescription="GGGryGGGb GGw GGr GGG GbG"
     hold="Hold left"
   >
     L' U' L

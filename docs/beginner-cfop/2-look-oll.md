@@ -39,6 +39,7 @@ Reminder:
     title="Anti-Sune"
     link="https://www.speedcubedb.com/a/3x3/OLL/OLL_26"
     src={useBaseUrl("/img/2-look-oll/image-1.png")}
+    cubeDescription="GyyyyyGyG yGG GGy GGG yGG"
     hold="Hold yellow on top, blue front"
   >
     (R U2 R') U' R U' R'
@@ -52,6 +53,7 @@ Reminder:
     title="Cross 1"
     link="https://www.speedcubedb.com/a/3x3/OLL/OLL_21"
     src={useBaseUrl("/img/2-look-oll/image-2.png")}
+    cubeDescription="GyGyyyGyG GGG yGy GGG yGy"
     hold="Yellow on the sides"
   >
     (R U R' U) (R U' R' U) (R U2 R')
@@ -60,6 +62,7 @@ Reminder:
     title="Cross 2"
     link="https://www.speedcubedb.com/a/3x3/OLL/OLL_22"
     src={useBaseUrl("/img/2-look-oll/image-3.png")}
+    cubeDescription="GyGyyyGyG GGy GGG yGG yGy"
     hold="Just like the image"
   >
     R U2 (R2 U') (R2 U') R2 U2 R
@@ -73,6 +76,7 @@ Reminder:
     title="Chameleon"
     link="https://www.speedcubedb.com/a/3x3/OLL/OLL_24"
     src={useBaseUrl("/img/2-look-oll/image-4.png")}
+    cubeDescription="GyyyyyGyy yGG GGG GGy GGG"
     hold=""
   >
     (r U R' U') (r' F R F')
@@ -81,6 +85,7 @@ Reminder:
     title="Kite"
     link="https://www.speedcubedb.com/a/3x3/OLL/OLL_25"
     src={useBaseUrl("/img/2-look-oll/image-5.png")}
+    cubeDescription="GyyyyyyyG GGy GGG GGG yGG"
     hold=""
   >
     F' (r U R' U') (r' F R)
@@ -89,6 +94,7 @@ Reminder:
     title="Headlights"
     link="https://www.speedcubedb.com/a/3x3/OLL/OLL_23"
     src={useBaseUrl("/img/2-look-oll/image-6.png")}
+    cubeDescription="yyyyyyGyG yGy GGG GGG GGG"
     hold=""
   >
     R2 D (R' U2 R) D' (R' U2 R')

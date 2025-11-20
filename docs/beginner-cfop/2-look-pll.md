@@ -17,6 +17,7 @@ Here we'll see 6 algorithms in 2 steps, called a 2 look PLL.
   <CubeInstruction
     title="Headlights (T-Perm)"
     src={useBaseUrl("/img/2-look-pll/image-1.png")}
+    cubeDescription="yyyyyyyyy bGr bGg rGg oGo"
     hold="Hold headlights left"
   >
     (R U R' U') R' F<br />(R2 U' R') U' (R U R' F')
@@ -24,6 +25,7 @@ Here we'll see 6 algorithms in 2 steps, called a 2 look PLL.
   <CubeInstruction
     title="No-Headlights"
     src={useBaseUrl("/img/2-look-pll/image.png")}
+    cubeDescription="yyyyyyyyy bGg rGo gGb rGo"
     hold="From any side"
   >
     F (R U' R' U') R U R' F'<br />(R U R' U') R' F R F'
@@ -39,6 +41,7 @@ No need to align the corners before starting.
     title="Ua Perm"
     link="https://www.speedcubedb.com/a/3x3/PLL/Ua"
     src={useBaseUrl("/img/2-look-pll/image-2.png")}
+    cubeDescription="yyyyyyyyy bbb rgr gog oro"
     hold="Hold solved edge in front"
   >
     (R2 U' R') U' R (U R) (U R) U' R
@@ -49,6 +52,7 @@ No need to align the corners before starting.
     title="Ub Perm"
     link="https://www.speedcubedb.com/a/3x3/PLL/Ub"
     src={useBaseUrl("/img/2-look-pll/image-3.png")}
+    cubeDescription="yyyyyyyyy bbb ror grg ogo"
     hold="Hold solved edge in front"
   >
     R' U (R' U') (R' U') R' U (R U R2)
@@ -59,6 +63,7 @@ No need to align the corners before starting.
     title="H Perm"
     link="https://www.speedcubedb.com/a/3x3/PLL/H"
     src={useBaseUrl("/img/2-look-pll/image-4.png")}
+    cubeDescription="yyyyyyyyy bgb ror gbg oro"
     hold="From any side"
   >
     (M2 U' M2) U2 (M2 U' M2)
@@ -67,6 +72,7 @@ No need to align the corners before starting.
     title="Z Perm"
     link="https://www.speedcubedb.com/a/3x3/PLL/Z"
     src={useBaseUrl("/img/2-look-pll/image-5.png")}
+    cubeDescription="yyyyyyyyy obo bob rgr grg"
     hold="Swapping edges front-right"
   >
     M' U' (M2 U') (M2 U') M' U2 M2
