@@ -3,6 +3,7 @@ import { persist } from 'zustand/middleware';
 import type { Puzzle } from '../algs/catalog.ts';
 import type { Colour } from '../cube/hold.ts';
 import { defaultSessionId } from './db.ts';
+import { storageName } from './preview.ts';
 import type { CrossLevel, F2lLevel } from './steps.ts';
 
 export type Theme = 'system' | 'light' | 'dark';
@@ -59,6 +60,6 @@ export const useSettings = create<Settings>()(
       set: (patch) => set(patch),
       setFor: (key, puzzle, value) => set((s) => ({ [key]: { ...s[key], [puzzle]: value } }) as Partial<Settings>),
     }),
-    { name: 'speedcubing-settings', version: 1 },
+    { name: storageName('speedcubing-settings'), version: 1 },
   ),
 );

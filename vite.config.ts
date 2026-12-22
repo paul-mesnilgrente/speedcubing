@@ -2,13 +2,16 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
 
-const base = '/speedcubing/';
+// VITE_PREVIEW is the number of a pull request: its preview lives in a folder of the real site.
+const preview = process.env.VITE_PREVIEW;
+const base = preview ? `/speedcubing/pr-${preview}/` : '/speedcubing/';
 
 export default defineConfig({
   base,
   plugins: [
     react(),
-    VitePWA({
+    // Previews have no offline copy: they must always show the latest build.
+    !preview && VitePWA({
       registerType: 'autoUpdate',
       manifest: {
         name: 'Speedcubing',

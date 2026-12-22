@@ -1,5 +1,9 @@
 {
   "language": "Français",
+  "preview": {
+    "label": "Aperçu de la PR {{number}}, avec ses propres temps.",
+    "leave": "Aller au vrai site"
+  },
   "nav": {
     "label": "Menu principal",
     "coach": "Coach",

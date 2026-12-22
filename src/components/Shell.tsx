@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { PUZZLE_NAMES, PUZZLES } from '../algs/catalog.ts';
 import { useSettings } from '../lib/settings.ts';
+import { PREVIEW } from '../lib/preview.ts';
 import { updateReady } from '../lib/update.ts';
 import { Segmented } from './ui.tsx';
 
@@ -68,6 +69,11 @@ export function Shell() {
           <Settings size={20} aria-hidden="true" />
         </NavLink>
       </header>
+      {PREVIEW && (
+        <p className="preview">
+          {t('preview.label', { number: PREVIEW })} <a href={import.meta.env.BASE_URL.replace(/pr-.*/, '')}>{t('preview.leave')}</a>
+        </p>
+      )}
       <main>
         <Suspense>
           <Outlet />

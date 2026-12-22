@@ -1,5 +1,6 @@
 import Dexie, { type Table } from 'dexie';
 import type { Puzzle } from '../algs/catalog.ts';
+import { storageName } from './preview.ts';
 import type { Penalty } from './time.ts';
 
 export interface Session {
@@ -82,7 +83,7 @@ class Database extends Dexie {
   drills!: Table<Drill, string>;
 
   constructor() {
-    super('speedcubing');
+    super(storageName('speedcubing'));
     this.version(1).stores({
       sessions: 'id, puzzle, createdAt',
       solves: 'id, [sessionId+at], [puzzle+at], at',

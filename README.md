@@ -14,7 +14,12 @@ npm run build        # into dist/
 npm run e2e          # layout checks of dist/ in Chrome, Firefox and Safari (first: npx playwright install)
 ```
 
-A push to `main` tests, builds and publishes to GitHub Pages.
+A push to `main` is tested, then published to GitHub Pages.
+
+Every open pull request can be tried at `https://paul-mesnilgrente.com/speedcubing/pr-<number>/`, a few
+minutes after each push. It shows `main` with the pull request merged in, keeps its own times and settings,
+and goes away when the pull request is closed. `VITE_PREVIEW=<number> npm run build` makes the same build.
+Pull requests from forks have no preview. See `.github/workflows/publish.yml`.
 
 | Folder | What is in it |
 | --- | --- |
