@@ -198,8 +198,11 @@
   },
   "trainTabs": {
     "label": "Type d’entraînement",
-    "algs": "Exécution",
-    "quiz": "Reconnaissance"
+    "algs": "Algorithmes",
+    "quiz": "Reconnaissance",
+    "cross": "Croix",
+    "f2l": "F2L",
+    "lookahead": "Look-ahead"
   },
   "train": {
     "title": "Entraînement libre",
@@ -507,5 +510,79 @@
   "notFound": {
     "title": "Cette page n’existe pas",
     "back": "Retour au coach"
+  },
+  "steps": {
+    "only3x3": "Cet entraînement concerne le 3x3.",
+    "switch": "Passer au 3x3",
+    "colour": "Couleur de la croix",
+    "colours": {
+      "white": "Blanc",
+      "yellow": "Jaune",
+      "green": "Vert",
+      "blue": "Bleu",
+      "red": "Rouge",
+      "orange": "Orange"
+    },
+    "hold": "Une fois le mélange fait, tourne le cube : {{bottom}} en bas, {{front}} devant.",
+    "any": "Au hasard",
+    "show": "Voir une solution",
+    "watch": "Voir en 3D",
+    "peeked": "Tu as regardé la solution : ce temps ne sera pas enregistré.",
+    "next": "Suivant",
+    "delete": "Supprimer ce temps",
+    "last5": "Moyenne de 5",
+    "best": "Record",
+    "count": "Essais",
+    "levelUp": "Tu es à l’aise à ce niveau : tes derniers temps tournent autour de {{time}} s.",
+    "levelUpButton": "Passer au niveau suivant",
+    "cross": {
+      "title": "La croix",
+      "text": "Prends le temps de prévoir toute la croix avant de démarrer, puis fais-la sans t’arrêter. Commence par des croix courtes.",
+      "level": "Mouvements nécessaires",
+      "solution_one": "Faisable en {{count}} mouvement",
+      "solution_other": "Faisable en {{count}} mouvements",
+      "others": "D’autres solutions aussi courtes",
+      "stop": "Arrête le chrono quand la croix est finie"
+    },
+    "f2l": {
+      "title": "Le F2L",
+      "text": "La croix est déjà faite. Place les paires en t’arrêtant le moins possible entre deux.",
+      "level": "Paires à placer",
+      "splits": "Chronométrer chaque paire",
+      "splitsText": "Appuie une fois après chaque paire, la dernière arrête le chrono.",
+      "stop": "Arrête le chrono quand les paires sont placées",
+      "now": "Paire {{n}} sur {{total}} : appuie quand elle est placée",
+      "solution": "Un exemple de solution",
+      "solutionText": "Avec les algorithmes de ta bibliothèque. Ce n’est pas la seule bonne façon de faire.",
+      "pair": "Paire {{n}}",
+      "rescue": "Sortir une pièce mal placée",
+      "slowest": "Ta paire la plus lente est la n° {{n}}. Cherche ses pièces pendant que tu places la précédente."
+    },
+    "lookahead": {
+      "title": "Look-ahead au métronome",
+      "text": "Fais un seul mouvement par battement, sans jamais t’arrêter. Tes mains vont lentement exprès : pendant qu’elles tournent, tes yeux cherchent déjà la paire suivante.",
+      "tempo": "Tempo",
+      "slower": "Ralentir",
+      "faster": "Accélérer",
+      "perMinute": "battements par minute",
+      "start": "Démarrer",
+      "startHint": "Quatre battements pour te préparer, puis c’est parti",
+      "ready": "Prépare-toi",
+      "stop": "Appuie n’importe où quand les paires sont placées",
+      "ask": "Combien de fois as-tu dû t’arrêter pour chercher ?",
+      "pauses": {
+        "none": "Jamais",
+        "some": "1 ou 2 fois",
+        "many": "Plus souvent"
+      },
+      "result": {
+        "none": "Bravo. On accélère un peu : {{bpm}}.",
+        "some": "C’est le bon rythme pour progresser. On reste à {{bpm}}.",
+        "many": "C’est encore trop rapide pour regarder devant. On ralentit : {{bpm}}."
+      },
+      "beats_one": "{{count}} battement",
+      "beats_other": "{{count}} battements",
+      "bestTempo": "Meilleur tempo sans arrêt"
+    }
   }
 }

@@ -14,6 +14,7 @@ import { QuizPage } from './pages/Quiz.tsx';
 import { SessionPage } from './pages/Session.tsx';
 import { SettingsPage } from './pages/Settings.tsx';
 import { StatsPage } from './pages/Stats.tsx';
+import { CrossPage, F2lPage, LookaheadPage } from './pages/Steps.tsx';
 import { TimerPage } from './pages/Timer.tsx';
 import { TrainPage } from './pages/Train.tsx';
 
@@ -31,6 +32,9 @@ createRoot(document.getElementById('root')!).render(
           <Route path="algs/:setId/:caseId" element={<CasePage />} />
           <Route path="train" element={<TrainPage />} />
           <Route path="train/quiz" element={<QuizPage />} />
+          <Route path="train/cross" element={<CrossPage />} />
+          <Route path="train/f2l" element={<F2lPage />} />
+          <Route path="train/lookahead" element={<LookaheadPage />} />
           <Route path="session" element={<SessionPage />} />
           <Route path="stats" element={<StatsPage />} />
           <Route path="settings" element={<SettingsPage />} />

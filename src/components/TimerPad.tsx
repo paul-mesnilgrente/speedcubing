@@ -39,15 +39,19 @@ interface Props {
   inspection?: boolean;
   /** Time to show while waiting. */
   shown: string;
-  onStop: (ms: number, penalty: Penalty) => void;
+  /** Presses it takes to stop, to time several parts. */
+  laps?: number;
+  /** What to do now, while the timer runs. */
+  runningHint?: (lap: number) => string;
+  onStop: (ms: number, penalty: Penalty, laps: number[]) => void;
 }
 
-export function TimerPad({ enabled = true, inspection = false, shown, onStop }: Props) {
+export function TimerPad({ enabled = true, inspection = false, shown, laps, runningHint, onStop }: Props) {
   const { t } = useTranslation();
   const { holdMs, hideTime, inspectionSound } = useSettings();
   const beep = useBeep();
-  const { phase, elapsed, inspecting, pad } = useTimer({
-    enabled, inspection, holdMs, onStop,
+  const { phase, elapsed, lap, inspecting, pad } = useTimer({
+    enabled, inspection, holdMs, laps, onStop,
     onWarning: (s) => {
       if (!inspectionSound) return;
       beep(s === 8 ? 1 : 2);
@@ -80,6 +84,7 @@ export function TimerPad({ enabled = true, inspection = false, shown, onStop }: 
           </>
         )}
         {phase === 'inspecting' && t('timer.inspecting')}
+        {phase === 'running' && runningHint?.(lap)}
       </div>
     </div>
   );
