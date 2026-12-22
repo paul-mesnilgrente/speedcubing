@@ -1,0 +1,16 @@
+name: Preview
+
+# Only tells publish.yml that the pull requests have changed. A pull request may not publish by itself, and
+# GitHub blocks pull_request_target, which would allow it, in public repositories.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+
+permissions: {}
+
+jobs:
+  ask:
+    name: Ask for a new preview
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "The Publish workflow builds the preview."

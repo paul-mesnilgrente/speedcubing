@@ -3,13 +3,10 @@ name: Publish
 # Publishes the site and a preview of each open pull request, all at once: GitHub Pages replaces everything
 # at each deployment. Every run starts from scratch, so the last one is always right.
 on:
+  # Runs this file as it is on main, the only branch allowed to publish.
   workflow_run:
-    workflows: [Test]
+    workflows: [Test, Preview]
     types: [completed]
-    branches: [main]
-  # Runs the workflow of main, the only branch allowed to publish.
-  pull_request_target:
-    types: [opened, synchronize, reopened, closed]
   workflow_dispatch:
 
 permissions:
@@ -24,9 +21,10 @@ jobs:
     name: Build the site and the previews
     # Pull requests from forks are never built here: their code would be published on the site.
     if: >-
-      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push') ||
-      (github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name == github.repository) ||
-      github.event_name == 'workflow_dispatch'
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      (github.event.workflow_run.name == 'Preview' || github.event.workflow_run.event == 'push'))
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -47,7 +45,7 @@ jobs:
         id: site
         env:
           GH_TOKEN: ${{ github.token }}
-          TESTED: ${{ github.event.workflow_run.head_sha }}
+          TESTED: ${{ github.event.workflow_run.name == 'Test' && github.event.workflow_run.head_sha || '' }}
         run: bash scripts/build-site.sh "$RUNNER_TEMP/site"
       - uses: actions/upload-pages-artifact@v3
         if: steps.site.outputs.ready
