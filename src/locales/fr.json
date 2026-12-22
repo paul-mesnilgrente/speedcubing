@@ -3,10 +3,11 @@
   "nav": {
     "label": "Menu principal",
     "coach": "Coach",
+    "learn": "Cours",
     "timer": "Chrono",
-    "algs": "Algorithmes",
+    "algs": "Algos",
     "train": "S’exercer",
-    "stats": "Statistiques",
+    "stats": "Stats",
     "settings": "Réglages",
     "puzzle": "Cube"
   },
@@ -19,7 +20,7 @@
     "333": {
       "new": {
         "title": "Je ne sais pas encore le résoudre",
-        "text": "On commence par ta première résolution."
+        "text": "On commence par ta première résolution, pas à pas."
       },
       "beginner": {
         "title": "Je le résous couche par couche",
@@ -36,8 +37,12 @@
     },
     "222": {
       "new": {
-        "title": "Je le résous comme un petit 3x3, ou pas encore",
-        "text": "On commence par la méthode Ortega : 12 algorithmes en tout."
+        "title": "Je ne sais pas encore le résoudre",
+        "text": "On commence par ta première résolution, en quatre leçons courtes."
+      },
+      "layers": {
+        "title": "Je le résous couche par couche, comme un petit 3x3",
+        "text": "On passe à la méthode Ortega : 12 algorithmes en tout."
       },
       "ortega": {
         "title": "Je connais Ortega",
@@ -52,7 +57,7 @@
   "stages": {
     "first-solve": {
       "title": "Ta première résolution",
-      "text": "Des leçons pas à pas arrivent bientôt sur le site. Si tu sais déjà résoudre le cube, passe à la suite."
+      "text": "Apprends-la pas à pas, un cube en main. Chaque leçon propose des positions pour t’exercer."
     },
     "f2l-basics": {
       "title": "F2L : les premières paires",
@@ -77,6 +82,10 @@
     "oll": {
       "title": "OLL complète",
       "text": "Rends la face du haut jaune d’un coup : 57 cas, quelques-uns par jour."
+    },
+    "first-solve-2x2": {
+      "title": "Ta première résolution",
+      "text": "Quatre leçons courtes, avec deux suites de mouvements à retenir."
     },
     "ortega-oll": {
       "title": "Ortega : orienter",
@@ -115,7 +124,8 @@
     "solvesText": "Pour tout mettre en pratique en conditions réelles.",
     "start": "Commencer la séance",
     "toTimer": "Aller au chrono",
-    "more": "Continuer au chrono"
+    "more": "Continuer au chrono",
+    "openCourse": "Ouvrir le cours"
   },
   "advice": {
     "start": "On démarre avec ta première séance. Elle ne prend que quelques minutes.",
@@ -132,7 +142,63 @@
     "learned": "{{n}} appris sur {{total}}",
     "see": "Voir les cas",
     "work": "Travailler ça maintenant",
-    "level": "Changer mon niveau"
+    "level": "Changer mon niveau",
+    "lesson": "Leçon"
+  },
+  "course": {
+    "title": "Apprendre le {{puzzle}}",
+    "lead": "Des leçons courtes à suivre un cube en main, de la première résolution aux méthodes avancées.",
+    "start": "Commencer :",
+    "continue": "Continuer :",
+    "finished": "Terminée",
+    "back": "Toutes les leçons",
+    "nav": "Leçons",
+    "place": "{{puzzle}} · {{level}} · leçon {{n}} sur {{total}}",
+    "next": "C’est acquis, leçon suivante",
+    "end": "C’est acquis, terminer le cours",
+    "previous": "Leçon précédente",
+    "play": "Voir en 3D",
+    "quiz": "Petite vérification",
+    "right": "C’est ça.",
+    "wrong": "Pas tout à fait, essaie une autre réponse.",
+    "levels": {
+      "beginner": "Débutant",
+      "intermediate": "Intermédiaire",
+      "advanced": "Avancé"
+    },
+    "about": {
+      "333": {
+        "beginner": "Résous le cube entier, une étape à la fois.",
+        "intermediate": "Passe à CFOP, la méthode de la plupart des cubeurs rapides.",
+        "advanced": "Moins de pauses, plus d’algorithmes, de meilleurs choix."
+      },
+      "222": {
+        "beginner": "Résous le 2x2 avec deux suites de mouvements.",
+        "intermediate": "La méthode Ortega : une face, puis deux algorithmes courts.",
+        "advanced": "Termine en un seul algorithme, prévu dès l’inspection."
+      }
+    },
+    "drill": {
+      "title": "À toi",
+      "text": "Fais ces mouvements sur un cube résolu, jaune en haut et vert devant. Tu arrives pile à cette étape.",
+      "show": "Montre-moi",
+      "again": "Autre position",
+      "turnCube": "Tourne tout le cube :",
+      "turnTop": "Tourne la couche du haut :",
+      "times_one": "{{count}} fois",
+      "times_other": "{{count}} fois",
+      "goal": {
+        "corners": "But : finir la couche blanche sans casser la croix.",
+        "middle": "But : finir la deuxième couche.",
+        "yellow-cross": "But : faire la croix jaune sur le dessus.",
+        "yellow-edges": "But : accorder les quatre arêtes jaunes avec les côtés.",
+        "corner-place": "But : amener chaque coin à sa place, même mal tourné.",
+        "corner-twist": "But : tourner les derniers coins et finir le cube.",
+        "2x2-layer": "But : finir la couche blanche.",
+        "2x2-orient": "But : rendre la face du haut toute jaune.",
+        "2x2-permute": "But : placer les derniers coins et finir."
+      }
+    }
   },
   "session": {
     "done": "Séance terminée",

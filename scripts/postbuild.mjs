@@ -1,7 +1,8 @@
 import { cpSync, mkdirSync } from 'node:fs';
+import { LESSONS } from '../src/courses/courses.ts';
 import { PAGES } from '../src/routes.ts';
 
-for (const page of PAGES) {
+for (const page of [...PAGES, ...LESSONS.map((l) => `learn/${l.id}`)]) {
   mkdirSync(`dist/${page}`, { recursive: true });
   cpSync('dist/index.html', `dist/${page}/index.html`);
 }

@@ -1,7 +1,7 @@
 import '@fontsource-variable/rubik/wght.css';
 import './styles.css';
 import './i18n.ts';
-import { StrictMode } from 'react';
+import { lazy, StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Route, Routes } from 'react-router';
 import { Shell } from './components/Shell.tsx';
@@ -16,6 +16,9 @@ import { StatsPage } from './pages/Stats.tsx';
 import { TimerPage } from './pages/Timer.tsx';
 import { TrainPage } from './pages/Train.tsx';
 
+const LearnPage = lazy(() => import('./pages/Learn.tsx'));
+const LessonPage = lazy(() => import('./pages/LessonPage.tsx'));
+
 // Asks the browser not to clear the user's times when it runs low on space.
 void db.solves.count().then((n) => n > 0 && navigator.storage?.persist?.()).catch(() => {});
 
@@ -28,6 +31,8 @@ createRoot(document.getElementById('root')!).render(
           <Route path="timer" element={<TimerPage />} />
           <Route path="algs/:setId?" element={<AlgsPage />} />
           <Route path="algs/:setId/:caseId" element={<CasePage />} />
+          <Route path="learn" element={<LearnPage />} />
+          <Route path="learn/:lessonId" element={<LessonPage />} />
           <Route path="train" element={<TrainPage />} />
           <Route path="session" element={<SessionPage />} />
           <Route path="stats" element={<StatsPage />} />

@@ -5,6 +5,7 @@ import { getCase, PUZZLE_NAMES } from '../algs/catalog.ts';
 import { Bar, useCaseName } from '../components/ui.tsx';
 import { CaseView } from '../components/CubeView.tsx';
 import { advise, casesOfStage, LEVELS, planDay, ROADMAP, type Advice, type Stage } from '../lib/coach.ts';
+import { nextLesson } from '../courses/courses.ts';
 import { useSettings } from '../lib/settings.ts';
 import { formatTime } from '../lib/time.ts';
 import { useCaseTimes, usePuzzleSolves, useProgress } from '../lib/useData.ts';
@@ -37,7 +38,7 @@ function Welcome() {
 
 function Today({ startStage }: { startStage: string }) {
   const { t } = useTranslation();
-  const { puzzle, newPerDay, solvesPerDay, setFor } = useSettings();
+  const { puzzle, newPerDay, solvesPerDay, lessonsDone, setFor } = useSettings();
   const progress = useProgress();
   const solves = usePuzzleSolves(puzzle);
   const times = useCaseTimes();
@@ -65,9 +66,12 @@ function Today({ startStage }: { startStage: string }) {
                 <strong>{t(`stages.${reading.id}.title`)}</strong>
                 <span className="muted">{t(`stages.${reading.id}.text`)}</span>
               </div>
-              <button type="button" className="button primary" onClick={() => setFor('startStage', puzzle, nextStage(puzzle, reading))}>
-                {t('today.canDo')}
-              </button>
+              <div className="row">
+                <Link className="button primary" to={`/learn/${nextLesson(puzzle, lessonsDone, 'beginner')?.id ?? reading.lesson}`}>{t('today.openCourse')}</Link>
+                <button type="button" className="button" onClick={() => setFor('startStage', puzzle, nextStage(puzzle, reading))}>
+                  {t('today.canDo')}
+                </button>
+              </div>
             </li>
           )}
           <Task done={!plan.reviews.length} icon={<RotateCcw aria-hidden="true" />} title={t('today.reviews', { count: plan.reviews.length })} text={t('today.reviewsText')} />
@@ -106,6 +110,7 @@ function Today({ startStage }: { startStage: string }) {
                   </>
                 )}
                 <div className="links">
+                  {stage.lesson && <Link to={`/learn/${stage.lesson}`}>{t('roadmap.lesson')}</Link>}
                   {stage.set && <Link to={`/algs/${stage.set}`}>{t('roadmap.see')}</Link>}
                   {state !== 'current' && learned < Math.max(1, casesOfStage(stage).length) && (
                     <button type="button" className="link" onClick={() => setFor('startStage', puzzle, stage.id)}>{t('roadmap.work')}</button>

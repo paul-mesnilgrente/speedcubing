@@ -1,5 +1,5 @@
-import { BookOpen, ChartLine, Compass, Dumbbell, Settings, Timer } from 'lucide-react';
-import { useEffect } from 'react';
+import { BookOpen, ChartLine, Compass, Dumbbell, GraduationCap, Settings, Timer } from 'lucide-react';
+import { Suspense, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { PUZZLE_NAMES, PUZZLES } from '../algs/catalog.ts';
@@ -8,6 +8,7 @@ import { Segmented } from './ui.tsx';
 
 const NAV = [
   { to: '/', key: 'coach', Icon: Compass },
+  { to: '/learn', key: 'learn', Icon: GraduationCap },
   { to: '/timer', key: 'timer', Icon: Timer },
   { to: '/algs', key: 'algs', Icon: BookOpen },
   { to: '/train', key: 'train', Icon: Dumbbell },
@@ -57,7 +58,9 @@ export function Shell() {
         </NavLink>
       </header>
       <main>
-        <Outlet />
+        <Suspense>
+          <Outlet />
+        </Suspense>
       </main>
     </>
   );
