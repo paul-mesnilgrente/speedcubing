@@ -41,7 +41,19 @@ export interface Choice {
   alg: string;
 }
 
-export const TABLES = ['sessions', 'solves', 'cases', 'attempts', 'choices'] as const;
+/** What a quiz answer is given as: the name of the case, or the algorithm that solves it. */
+export type AnswerKind = 'name' | 'alg';
+/** One answer in the recognition quiz. */
+export interface Recognition {
+  id: string;
+  caseId: string;
+  at: number;
+  ms: number;
+  ok: boolean;
+  kind: AnswerKind;
+}
+
+export const TABLES = ['sessions', 'solves', 'cases', 'attempts', 'choices', 'recognitions'] as const;
 
 class Database extends Dexie {
   sessions!: Table<Session, string>;
@@ -49,6 +61,7 @@ class Database extends Dexie {
   cases!: Table<CaseProgress, string>;
   attempts!: Table<Attempt, string>;
   choices!: Table<Choice, string>;
+  recognitions!: Table<Recognition, string>;
 
   constructor() {
     super('speedcubing');
@@ -59,6 +72,8 @@ class Database extends Dexie {
       attempts: 'id, [caseId+at], at',
       choices: 'caseId',
     });
+    // Version 2 belongs to step training.
+    this.version(3).stores({ recognitions: 'id, caseId, at' });
   }
 }
 export const db = new Database();
