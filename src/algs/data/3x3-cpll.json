@@ -1,0 +1,19 @@
+[
+ {
+  "id": "3x3-cpll-adjacent",
+  "name": "cpll-adjacent",
+  "group": "corners",
+  "algs": [
+   "R U R' U' R' F R2 U' R' U' R U R' F'",
+   "R U R' F' R U R' U' R' F R2 U' R'"
+  ]
+ },
+ {
+  "id": "3x3-cpll-diagonal",
+  "name": "cpll-diagonal",
+  "group": "corners",
+  "algs": [
+   "F R U' R' U' R U R' F' R U R' U' R' F R F'"
+  ]
+ }
+]

@@ -1,0 +1,471 @@
+{
+  "language": "Français",
+  "nav": {
+    "label": "Menu principal",
+    "coach": "Coach",
+    "timer": "Chrono",
+    "algs": "Algorithmes",
+    "train": "S’exercer",
+    "stats": "Statistiques",
+    "settings": "Réglages",
+    "puzzle": "Cube"
+  },
+  "welcome": {
+    "title": "Où en es-tu avec le {{puzzle}} ?",
+    "text": "Ta réponse fixe le point de départ du coach. Chaque jour, il te dit ensuite quoi réviser, quoi apprendre et combien de résolutions faire.",
+    "free": "Pas besoin de compte. Tes temps et ta progression restent dans ce navigateur."
+  },
+  "levels": {
+    "333": {
+      "new": {
+        "title": "Je ne sais pas encore le résoudre",
+        "text": "On commence par un guide pour ta première résolution."
+      },
+      "beginner": {
+        "title": "Je le résous couche par couche",
+        "text": "On passe à la méthode CFOP : d’abord les paires, puis la dernière couche en quatre petites étapes."
+      },
+      "twolook": {
+        "title": "Je connais l’OLL et la PLL en 2 étapes",
+        "text": "On améliore le F2L, puis on apprend toutes les PLL."
+      },
+      "pll": {
+        "title": "Je connais toutes les PLL",
+        "text": "On s’attaque aux 57 cas d’OLL."
+      }
+    },
+    "222": {
+      "new": {
+        "title": "Je le résous comme un petit 3x3, ou pas encore",
+        "text": "On commence par la méthode Ortega : 12 algorithmes en tout."
+      },
+      "ortega": {
+        "title": "Je connais Ortega",
+        "text": "On apprend les CLL, pour finir en un seul algorithme une fois une couche faite."
+      },
+      "cll": {
+        "title": "Je connais les CLL",
+        "text": "On ajoute EG-1, puis EG-2."
+      }
+    }
+  },
+  "stages": {
+    "first-solve": {
+      "title": "Ta première résolution",
+      "text": "Lis le guide avec un cube en main, à ton rythme. Il est en anglais pour l’instant."
+    },
+    "f2l-basics": {
+      "title": "F2L : les premières paires",
+      "text": "Insère un coin et son arête ensemble. Ces quatre cas sont la base de tous les autres."
+    },
+    "oll2": {
+      "title": "OLL en 2 étapes",
+      "text": "Rends la face du haut jaune en deux étapes, avec 10 algorithmes."
+    },
+    "pll2": {
+      "title": "PLL en 2 étapes",
+      "text": "Termine le cube en deux étapes, les coins puis les arêtes, avec 6 algorithmes."
+    },
+    "f2l": {
+      "title": "Tout le F2L",
+      "text": "Trouve une solution courte pour chacune des 41 paires."
+    },
+    "pll": {
+      "title": "PLL complète",
+      "text": "Termine le cube en un seul algorithme, quel que soit le cas."
+    },
+    "oll": {
+      "title": "OLL complète",
+      "text": "Rends la face du haut jaune d’un coup : 57 cas, quelques-uns par jour."
+    },
+    "ortega-oll": {
+      "title": "Ortega : orienter",
+      "text": "Une fois une face faite, termine la couleur de la face opposée."
+    },
+    "ortega-pbl": {
+      "title": "Ortega : permuter",
+      "text": "Mets les deux couches en place en même temps."
+    },
+    "cll": {
+      "title": "CLL",
+      "text": "Une couche résolue, termine en un seul algorithme."
+    },
+    "eg1": {
+      "title": "EG-1",
+      "text": "Même idée quand deux coins voisins de la première couche sont inversés."
+    },
+    "eg2": {
+      "title": "EG-2",
+      "text": "Même idée quand la première couche a un échange en diagonale."
+    }
+  },
+  "today": {
+    "title": "Aujourd’hui",
+    "finished": "C’est tout pour aujourd’hui",
+    "reviews_zero": "Aucune révision à faire",
+    "reviews_one": "{{count}} cas à réviser",
+    "reviews_other": "{{count}} cas à réviser",
+    "reviewsText": "Elles reviennent juste avant que tu oublies.",
+    "lessons_one": "{{count}} nouveau cas à apprendre",
+    "lessons_other": "{{count}} nouveaux cas à apprendre",
+    "lessonsDone": "Nouveaux cas appris",
+    "lessonsPaused": "Pas de nouveau cas aujourd’hui",
+    "solves": "{{n}} résolutions sur {{total}}",
+    "solvesText": "Pour tout mettre en pratique en conditions réelles.",
+    "start": "Commencer la séance",
+    "toTimer": "Aller au chrono",
+    "more": "Continuer au chrono"
+  },
+  "advice": {
+    "start": "On démarre avec ta première séance. Elle ne prend que quelques minutes.",
+    "backlog": "Les révisions se sont accumulées : les nouveaux cas attendent que tu les rattrapes.",
+    "steady": "Tes temps sont stables. Un entraînement régulier les fera descendre.",
+    "keepSolving": "À partir de 24 résolutions, je pourrai te dire comment tes temps évoluent.",
+    "weakCase": "{{name}} te ralentit : environ {{time}}, bien plus que tes autres cas.",
+    "trainWeak": "Travailler tes points faibles",
+    "faster": "Tu progresses : ta dernière moyenne de 12 est de {{now}}, contre {{before}} avant.",
+    "slower": "Ta dernière moyenne de 12 est de {{now}}, contre {{before}} avant. Tourne moins vite et cherche la pièce suivante pendant tes mouvements."
+  },
+  "roadmap": {
+    "title": "Ton parcours",
+    "learned": "{{n}} appris sur {{total}}",
+    "see": "Voir les cas",
+    "work": "Travailler ça maintenant",
+    "level": "Changer mon niveau"
+  },
+  "guide": {
+    "open": "Ouvrir le guide",
+    "read": "Guide (en anglais)",
+    "done": "J’y arrive"
+  },
+  "session": {
+    "done": "Séance terminée",
+    "empty": "Plus rien à réviser ni à apprendre aujourd’hui",
+    "reviewed_one": "{{count}} cas révisé",
+    "reviewed_other": "{{count}} cas révisés",
+    "learned_one": "{{count}} nouveau cas appris",
+    "learned_other": "{{count}} nouveaux cas appris",
+    "tomorrow": "Les nouveaux cas reviennent demain pour une première vérification.",
+    "solve_one": "Faire {{count}} résolution",
+    "solve_other": "Faire {{count}} résolutions",
+    "back": "Retour au coach",
+    "progress": "Avancement de la séance",
+    "stop": "Arrêter",
+    "review": "Révision",
+    "retry": "Encore une fois"
+  },
+  "practice": {
+    "setup": "Prépare le cas sur un cube résolu",
+    "hold": "Jaune en haut, vert devant.",
+    "reveal": "Je ne sais pas, montre-moi",
+    "howWas": "Comment ça s’est passé ?",
+    "next": "Cas suivant"
+  },
+  "grades": {
+    "again": "Raté",
+    "hard": "Hésitant",
+    "good": "Fluide"
+  },
+  "lesson": {
+    "steps": "Étapes de la leçon",
+    "progress": "{{n}} sur {{total}}",
+    "discover": {
+      "title": "Découvrir",
+      "text": "Apprends à repérer le cas, puis lance l’animation et suis les mouvements sur ton cube.",
+      "done": "À moi d’essayer"
+    },
+    "follow": {
+      "title": "Répéter",
+      "text": "Fais-le {{count}} fois lentement, avec les mouvements sous les yeux. La vitesse viendra après.",
+      "solve": "Puis résous-le",
+      "done": "Fait ({{n}} sur {{total}})",
+      "loop": "Repars d’un cube résolu à chaque fois."
+    },
+    "recall": {
+      "title": "De mémoire",
+      "text": "Les mouvements sont cachés. Réussis {{count}} fois de suite.",
+      "peek": "Montrer les mouvements",
+      "failed": "Raté",
+      "passed": "Réussi",
+      "again": "Réessayer sans regarder",
+      "back": "Répéter avec les mouvements sous les yeux"
+    }
+  },
+  "recognise": {
+    "f2l": "Regarde le coin et l’arête en couleur. Les pièces grises ne comptent pas.",
+    "eoll": "Regarde seulement les arêtes jaunes du haut : une ligne, un L ou rien.",
+    "oll": "Regarde les autocollants jaunes du dessus, puis ceux des côtés.",
+    "cpll": "Regarde seulement les coins : deux de la même couleur sur un côté forment des phares.",
+    "pll": "Regarde les couleurs des côtés : les phares, les blocs et les barres complètes.",
+    "2x2-oll": "Regarde les autocollants jaunes du dessus, puis ceux des côtés. La face du bas est blanche.",
+    "2x2-solved": "Regarde les autocollants jaunes, puis les couleurs des côtés. S’il y a une rangée extérieure, c’est la couche du bas."
+  },
+  "train": {
+    "title": "Entraînement libre",
+    "set": "Algorithmes",
+    "any": "Toutes les séries",
+    "pick": "Cas",
+    "picks": {
+      "learned": "Appris",
+      "weak": "Points faibles",
+      "all": "Tous"
+    },
+    "count_one": "{{count}} cas, tiré au hasard. Tes révisions espacées ne changent pas.",
+    "count_other": "{{count}} cas, tirés au hasard. Tes révisions espacées ne changent pas.",
+    "empty": {
+      "learned": "Tu n’as encore appris aucun cas ici.",
+      "weak": "Aucun point faible. Un cas apparaît ici quand il te prend bien plus de temps que les autres, ou quand tu l’as raté deux fois."
+    },
+    "tryAll": "Travailler tous les cas",
+    "toCoach": "Apprendre avec le coach"
+  },
+  "algs": {
+    "sets": "Séries",
+    "train": "Travailler cette série",
+    "allKnown": "Je les connais déjà tous",
+    "confirmKnown_one": "Marquer {{count}} cas comme connu ? Il reviendra cette semaine pour vérification.",
+    "confirmKnown_other": "Marquer {{count}} cas comme connus ? Ils reviendront cette semaine pour vérification.",
+    "computed": "Ces algorithmes ont été calculés pour ce site, en cherchant des solutions courtes et agréables à tourner. Si tu en utilises déjà d’autres, ouvre un cas et saisis le tien."
+  },
+  "sets": {
+    "f2l": {
+      "short": "F2L",
+      "title": "F2L",
+      "text": "Assemble un coin et une arête, et insère-les ensemble."
+    },
+    "oll2": {
+      "short": "OLL 2 étapes",
+      "title": "OLL en 2 étapes",
+      "text": "D’abord la croix jaune, puis les coins."
+    },
+    "oll": {
+      "short": "OLL",
+      "title": "OLL complète",
+      "text": "Oriente la dernière couche en un seul algorithme."
+    },
+    "pll2": {
+      "short": "PLL 2 étapes",
+      "title": "PLL en 2 étapes",
+      "text": "D’abord les coins, puis les arêtes."
+    },
+    "pll": {
+      "short": "PLL",
+      "title": "PLL complète",
+      "text": "Mets la dernière couche en place en un seul algorithme."
+    },
+    "ortega-oll": {
+      "short": "OLL Ortega",
+      "title": "Ortega : orienter",
+      "text": "Termine la couleur de la face du haut."
+    },
+    "ortega-pbl": {
+      "short": "PBL Ortega",
+      "title": "Ortega : permuter les deux couches",
+      "text": "Les deux faces sont faites, mets les pièces en place."
+    },
+    "cll": {
+      "short": "CLL",
+      "title": "CLL",
+      "text": "Une couche est résolue, termine en un algorithme."
+    },
+    "eg1": {
+      "short": "EG-1",
+      "title": "EG-1",
+      "text": "Une face est faite et deux coins voisins sont inversés dans sa couche."
+    },
+    "eg2": {
+      "short": "EG-2",
+      "title": "EG-2",
+      "text": "Une face est faite et deux coins opposés sont inversés dans sa couche."
+    }
+  },
+  "groups": {
+    "free-pairs": "Premières paires",
+    "disconnected-pairs": "Paires séparées",
+    "connected-pairs": "Paires collées",
+    "corner-in-slot": "Coin dans son emplacement",
+    "edge-in-slot": "Arête dans son emplacement",
+    "pieces-in-slot": "Les deux dans leur emplacement",
+    "edges": "Arêtes : faire la croix",
+    "cross": "Croix faite",
+    "dot": "Point",
+    "square": "Carrés",
+    "lightning-bolt": "Éclairs",
+    "fish-shape": "Poissons",
+    "knight-shape": "Cavaliers",
+    "corners-oriented": "Coins faits",
+    "awkward-shape": "Formes irrégulières",
+    "p-shape": "Formes en P",
+    "t-shape": "Formes en T",
+    "c-shape": "Formes en C",
+    "w-shape": "Formes en W",
+    "l-shape": "Petits L",
+    "i-shape": "Lignes",
+    "corners": "Coins",
+    "epll": "Arêtes seules",
+    "edge-swap": "Coins seuls",
+    "adjacent-swap": "Coins voisins inversés",
+    "diagonal-swap": "Coins opposés inversés",
+    "ortega-oll": "Cas",
+    "ortega-pbl": "Cas",
+    "oriented": "Face du haut faite",
+    "sune": "Sune",
+    "antisune": "Antisune",
+    "u": "U",
+    "t": "T",
+    "l": "L",
+    "pi": "Pi",
+    "h": "H"
+  },
+  "caseNames": {
+    "eoll-line": "Ligne",
+    "eoll-l-shape": "Forme en L",
+    "eoll-dot": "Point",
+    "cpll-adjacent": "Des phares sur un côté",
+    "cpll-diagonal": "Aucun phare",
+    "adjacent-solved": "Phares en haut, bas résolu",
+    "diagonal-solved": "Diagonale en haut, bas résolu",
+    "adjacent-adjacent": "Phares sur les deux couches",
+    "diagonal-diagonal": "Diagonale sur les deux couches",
+    "adjacent-diagonal": "Phares en haut, diagonale en bas",
+    "oriented": "Haut fait",
+    "sune": "Sune",
+    "antisune": "Antisune",
+    "u": "U",
+    "t": "T",
+    "l": "L",
+    "pi": "Pi",
+    "h": "H"
+  },
+  "mastery": {
+    "new": "À apprendre",
+    "learning": "En cours",
+    "mastered": "Maîtrisé"
+  },
+  "alg": {
+    "choose": "Ton algorithme",
+    "change": "Choisir un autre algorithme",
+    "turns_one": "{{count}} mouvement",
+    "turns_other": "{{count}} mouvements",
+    "own": "Ou saisis le tien",
+    "check": "Vérifier et utiliser",
+    "result": {
+      "ok": "Il résout ce cas. C’est maintenant ton algorithme.",
+      "wrong": "Il ne résout pas ce cas.",
+      "invalid": "Je ne comprends pas ces mouvements. Utilise U, R, F, D, L, B, avec ' ou 2."
+    },
+    "playerFailed": "Le cube 3D n’a pas pu se charger."
+  },
+  "case": {
+    "dueToday": "À réviser",
+    "due": "Prochaine révision le {{date}}",
+    "setup": "Pour le préparer :",
+    "times": "Temps habituel {{usual}}, meilleur {{best}}",
+    "learn": "Apprendre ce cas",
+    "relearn": "Revoir la leçon",
+    "known": "Je le connais déjà",
+    "forget": "Oublier ma progression",
+    "confirmForget": "Retirer ce cas de tes révisions ?",
+    "around": "Autres cas"
+  },
+  "timer": {
+    "hintKey": "Maintiens la barre d’espace, puis relâche pour démarrer",
+    "hintTouch": "Maintiens appuyé, puis relâche pour démarrer",
+    "hintInspectKey": "Appuie sur la barre d’espace pour lancer l’inspection",
+    "hintInspectTouch": "Touche pour lancer l’inspection",
+    "inspecting": "Inspection",
+    "solving": "En cours",
+    "scrambling": "Préparation du mélange…",
+    "scrambleFailed": "Le mélange n’a pas pu être généré. Tu peux quand même chronométrer avec le tien.",
+    "newScramble": "Nouveau mélange",
+    "copy": "Copier le mélange",
+    "copied": "Copié",
+    "delete": "Supprimer ce temps",
+    "confirmDelete": "Supprimer {{time}} ?",
+    "solves_one": "{{count}} résolution",
+    "solves_other": "{{count}} résolutions",
+    "showMore": "Afficher plus"
+  },
+  "sessions": {
+    "label": "Session",
+    "numbered": "Session {{n}}",
+    "add": "Nouvelle session",
+    "rename": "Renommer la session",
+    "delete": "Supprimer la session",
+    "newName": "Nom de la session",
+    "confirmDelete_zero": "Supprimer « {{name}} » ? Elle est vide.",
+    "confirmDelete_one": "Supprimer « {{name}} » et son temps ? C’est définitif.",
+    "confirmDelete_other": "Supprimer « {{name}} » et ses {{count}} temps ? C’est définitif."
+  },
+  "stats": {
+    "title": "Statistiques {{puzzle}}",
+    "single": "Temps",
+    "current": "Actuel",
+    "best": "Record",
+    "allSessions": "Toutes les sessions",
+    "period": "Période",
+    "periods": {
+      "0": "Depuis le début",
+      "7": "7 jours",
+      "30": "30 jours",
+      "365": "1 an"
+    },
+    "goalField": "Objectif, en secondes",
+    "goal": "Objectif",
+    "goalTitle": "Moins de {{time}}",
+    "goalText": "{{n}} résolutions sur {{total}} sont sous ton objectif.",
+    "empty": "Pas encore de temps sur cette période.",
+    "bestSingle": "Meilleur temps",
+    "bestAverage": "Meilleur ao{{n}}",
+    "now": "actuel {{time}}",
+    "mean": "Moyenne",
+    "count": "Résolutions",
+    "dnfs_one": "dont {{count}} DNF",
+    "dnfs_other": "dont {{count}} DNF",
+    "progress": "Progression",
+    "progressLabel": "Temps de résolution avec les moyennes de 5 et de 12",
+    "spread": "Répartition des temps",
+    "solveNumber": "Résolution {{n}}",
+    "range": "de {{from}} à {{to}}",
+    "solveCount_one": "{{count}} résolution",
+    "solveCount_other": "{{count}} résolutions",
+    "algs": "Algorithmes appris",
+    "algsDetail": "{{learned}} sur {{total}}, dont {{mastered}} maîtrisés"
+  },
+  "settings": {
+    "title": "Réglages",
+    "display": "Affichage",
+    "language": "Langue",
+    "theme": "Thème",
+    "themes": {
+      "system": "Auto",
+      "light": "Clair",
+      "dark": "Sombre"
+    },
+    "newPerDay": "Nouveaux cas par jour",
+    "solvesPerDay": "Résolutions par jour",
+    "inspection": "Inspection de 15 secondes",
+    "inspectionSound": "Son à 8 et 12 secondes d’inspection",
+    "hideTime": "Masquer le temps pendant la résolution",
+    "hold": "Appui avant de démarrer",
+    "data": "Tes données",
+    "dataText": "Tout reste dans ce navigateur. Fais une sauvegarde de temps en temps, elle sert aussi à passer sur un autre appareil.",
+    "backup": "Enregistrer une sauvegarde",
+    "restore": "Restaurer une sauvegarde",
+    "restored_one": "Sauvegarde restaurée : {{count}} élément.",
+    "restored_other": "Sauvegarde restaurée : {{count}} éléments.",
+    "csTimerText": "Récupère tes temps de csTimer, ou renvoie-les vers lui. Dans csTimer, passe par l’export vers un fichier.",
+    "csTimerImport": "Importer depuis csTimer",
+    "csTimerExport": "Exporter vers csTimer",
+    "imported_zero": "Aucun temps dans ce fichier.",
+    "imported_one": "{{count}} temps importé.",
+    "imported_other": "{{count}} temps importés.",
+    "skipped": "Laissées de côté, car pour d’autres puzzles : {{names}}.",
+    "badFile": "Ce fichier n’a pas pu être lu.",
+    "credits": "Mélanges et cube 3D : cubing.js. Algorithmes 3x3 : bibliothèque moishy-cubing, d’après SpeedCubeDB."
+  },
+  "notFound": {
+    "title": "Cette page n’existe pas",
+    "back": "Retour au coach"
+  }
+}

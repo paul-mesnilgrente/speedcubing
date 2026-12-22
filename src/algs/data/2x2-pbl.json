@@ -1,0 +1,43 @@
+[
+ {
+  "id": "2x2-pbl-adjacent-solved",
+  "name": "adjacent-solved",
+  "group": "ortega-pbl",
+  "algs": [
+   "R U R' F' R U R' U' R' F R2 U' R'",
+   "U R' F R' F2 R U' R' F2 R2"
+  ]
+ },
+ {
+  "id": "2x2-pbl-diagonal-solved",
+  "name": "diagonal-solved",
+  "group": "ortega-pbl",
+  "algs": [
+   "F R U' R' U' R U R' F' R U R' U' R' F R F'"
+  ]
+ },
+ {
+  "id": "2x2-pbl-adjacent-adjacent",
+  "name": "adjacent-adjacent",
+  "group": "ortega-pbl",
+  "algs": [
+   "R2 U' R2 U2 F2 U' R2"
+  ]
+ },
+ {
+  "id": "2x2-pbl-diagonal-diagonal",
+  "name": "diagonal-diagonal",
+  "group": "ortega-pbl",
+  "algs": [
+   "R2 F2 R2"
+  ]
+ },
+ {
+  "id": "2x2-pbl-adjacent-diagonal",
+  "name": "adjacent-diagonal",
+  "group": "ortega-pbl",
+  "algs": [
+   "R U' R F2 R' U R'"
+  ]
+ }
+]
