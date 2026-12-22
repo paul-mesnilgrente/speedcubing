@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { setupFor, type Puzzle } from '../algs/catalog.ts';
 import { createPlayer } from '../lib/twisty.ts';
 
-/** Animated 3D cube that plays an algorithm, by default on the case it solves. */
-export default function Player({ alg, puzzle, scramble, setup, mask, autoplay = false }: {
+/** 3D cube that plays an algorithm, by default on the case it solves. It waits at the start for the play button. */
+export default function Player({ alg, puzzle, scramble, setup, mask }: {
   alg: string;
   puzzle: Puzzle;
   /** Scramble done beforehand, white on top. Used instead of `setup`. */
@@ -14,7 +14,6 @@ export default function Player({ alg, puzzle, scramble, setup, mask, autoplay = 
   setup?: string;
   /** Which stickers to show, for each kind of piece. */
   mask?: TwistyPlayerConfig['experimentalStickeringMaskOrbits'];
-  autoplay?: boolean;
 }) {
   const { t } = useTranslation();
   const box = useRef<HTMLDivElement>(null);
@@ -33,14 +32,13 @@ export default function Player({ alg, puzzle, scramble, setup, mask, autoplay = 
         if (stop || !box.current) return;
         player = created;
         box.current.append(player);
-        if (autoplay) player.play();
       })
       .catch(() => setFailed(true));
     return () => {
       stop = true;
       player?.remove();
     };
-  }, [alg, puzzle, scramble, setup, mask, autoplay]);
+  }, [alg, puzzle, scramble, setup, mask]);
 
   return (
     <div className="player" ref={box}>

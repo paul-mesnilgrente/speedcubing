@@ -1,4 +1,4 @@
-import { Check, Play, RotateCcw, Shuffle, X } from 'lucide-react';
+import { Box, Check, RotateCcw, Shuffle, X } from 'lucide-react';
 import { lazy, Suspense, useMemo, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
@@ -90,12 +90,12 @@ function DemoBlock({ demo, puzzle, text }: { demo: Demo; puzzle: Puzzle; text: T
         <RichText text={text(`${demo.id}.text`)} />
         <Alg text={demo.alg} big />
         {!open && (
-          <button type="button" className="button" onClick={() => setOpen(true)}><Play size={18} aria-hidden="true" /> {t('course.play')}</button>
+          <button type="button" className="button" onClick={() => setOpen(true)}><Box size={18} aria-hidden="true" /> {t('course.play')}</button>
         )}
       </div>
       {open && (
         <Suspense fallback={<Loading />}>
-          <Player alg={demo.alg} setup={setup} mask={mask} puzzle={puzzle} autoplay />
+          <Player alg={demo.alg} setup={setup} mask={mask} puzzle={puzzle} />
         </Suspense>
       )}
     </section>
