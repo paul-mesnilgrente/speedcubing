@@ -219,6 +219,87 @@
     "tryAll": "Practise all cases",
     "toCoach": "Learn with the coach"
   },
+  "trainTabs": {
+    "label": "Kind of training",
+    "algs": "Algorithms",
+    "cross": "Cross",
+    "f2l": "F2L",
+    "lookahead": "Look-ahead"
+  },
+  "steps": {
+    "only3x3": "This training is for the 3x3.",
+    "switch": "Switch to the 3x3",
+    "colour": "Cross colour",
+    "colours": {
+      "white": "White",
+      "yellow": "Yellow",
+      "green": "Green",
+      "blue": "Blue",
+      "red": "Red",
+      "orange": "Orange"
+    },
+    "hold": "Once scrambled, turn the cube: {{bottom}} at the bottom, {{front}} in front.",
+    "any": "Random",
+    "show": "Show a solution",
+    "watch": "Watch in 3D",
+    "peeked": "You looked at the solution, so this time will not be saved.",
+    "next": "Next",
+    "delete": "Delete this time",
+    "last5": "Average of 5",
+    "best": "Best",
+    "count": "Tries",
+    "levelUp": "You are comfortable at this level: your latest times are around {{time}} s.",
+    "levelUpButton": "Go to the next level",
+    "cross": {
+      "title": "The cross",
+      "text": "Take your time to plan the whole cross before you start, then do it without stopping. Begin with short ones.",
+      "level": "Moves needed",
+      "solution_one": "Can be done in {{count}} move",
+      "solution_other": "Can be done in {{count}} moves",
+      "others": "Other solutions just as short",
+      "stop": "Stop the timer when the cross is done"
+    },
+    "f2l": {
+      "title": "F2L",
+      "text": "The cross is already done. Insert the pairs with as few pauses as you can between them.",
+      "level": "Pairs to insert",
+      "splits": "Time each pair",
+      "splitsText": "Press once after each pair. The last one stops the timer.",
+      "stop": "Stop the timer when the pairs are in",
+      "now": "Pair {{n}} of {{total}}: press when it is in",
+      "solution": "An example solution",
+      "solutionText": "With the algorithms of your library. It is not the only good way.",
+      "pair": "Pair {{n}}",
+      "rescue": "Take out a badly placed piece",
+      "slowest": "Your slowest pair is number {{n}}. Look for its pieces while you insert the one before."
+    },
+    "lookahead": {
+      "title": "Look-ahead with a metronome",
+      "text": "Do one move per beat and never stop. Your hands are slow on purpose: while they turn, your eyes already look for the next pair.",
+      "tempo": "Tempo",
+      "slower": "Slower",
+      "faster": "Faster",
+      "perMinute": "beats per minute",
+      "start": "Start",
+      "startHint": "Four beats to get ready, then go",
+      "ready": "Get ready",
+      "stop": "Press anywhere when the pairs are in",
+      "ask": "How many times did you have to stop and search?",
+      "pauses": {
+        "none": "Never",
+        "some": "1 or 2 times",
+        "many": "More often"
+      },
+      "result": {
+        "none": "Well done. A little faster now: {{bpm}}.",
+        "some": "This is the right speed to improve. Staying at {{bpm}}.",
+        "many": "Still too fast to look ahead. Slowing down: {{bpm}}."
+      },
+      "beats_one": "{{count}} beat",
+      "beats_other": "{{count}} beats",
+      "bestTempo": "Best tempo without stopping"
+    }
+  },
   "algs": {
     "sets": "Sets",
     "train": "Practise this set",
