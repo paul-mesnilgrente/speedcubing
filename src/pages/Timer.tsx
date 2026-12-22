@@ -2,6 +2,7 @@ import { Copy, RefreshCw, Trash2 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 import type { Puzzle } from '../algs/catalog.ts';
 import { NetView } from '../components/CubeView.tsx';
 import { SessionBar } from '../components/SessionBar.tsx';
@@ -131,6 +132,7 @@ function SolveList({ solves }: { solves: Solve[] }) {
                 <Alg text={s.scramble} />
                 <span className="muted small">{new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium', timeStyle: 'short' }).format(s.at)}</span>
                 {s.comment && <p>{s.comment}</p>}
+                {s.scramble && <Link to={`/cube?solve=${s.id}`} className="small">{t('timer.replay')}</Link>}
                 <div className="row"><PenaltyButtons solve={s} /></div>
               </div>
             )}

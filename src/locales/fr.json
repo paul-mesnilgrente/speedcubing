@@ -384,7 +384,8 @@
     "confirmDelete": "Supprimer {{time}} ?",
     "solves_one": "{{count}} résolution",
     "solves_other": "{{count}} résolutions",
-    "showMore": "Afficher plus"
+    "showMore": "Afficher plus",
+    "replay": "Rejouer en 3D"
   },
   "sessions": {
     "label": "Session",
@@ -431,6 +432,111 @@
     "solveCount_other": "{{count}} résolutions",
     "algs": "Algorithmes appris",
     "algsDetail": "{{learned}} sur {{total}}, dont {{mastered}} maîtrisés"
+  },
+  "cube": {
+    "title": "Cube 3D",
+    "lead": "Regarde comment résoudre n’importe quel mélange étape par étape, ou rejoue une de tes résolutions.",
+    "scramble": "Mélange",
+    "hold": "Blanc en haut, vert devant.",
+    "apply": "Utiliser",
+    "random": "Mélange au hasard",
+    "paint": "Saisir les couleurs de mon cube",
+    "badScramble": {
+      "333": "Je n’arrive pas à lire ces mouvements. Utilise U, R, F, D, L, B, avec ' ou 2.",
+      "222": "Je n’arrive pas à lire ces mouvements. Sur un 2x2, utilise U, R, F, D, L, B, avec ' ou 2."
+    },
+    "solved": "Ce cube est déjà résolu.",
+    "searching": "Recherche d’une solution…",
+    "failed": "La solution n’a pas pu être trouvée. Réessaie, ou prends un autre mélange.",
+    "retry": "Réessayer",
+    "mode": "Que regarder",
+    "modes": {
+      "method": "Étape par étape",
+      "short": "Courte",
+      "own": "La mienne"
+    },
+    "methodText": {
+      "333": "La méthode habituelle, avec les algorithmes que tu as choisis dans la bibliothèque.",
+      "222": "La méthode Ortega, avec les algorithmes que tu as choisis dans la bibliothèque."
+    },
+    "shortText": {
+      "333": "Peu de mouvements, mais personne ne la trouverait à la main : utile pour vérifier une position, pas pour apprendre.",
+      "222": "Aucune solution n’a moins de mouvements que celle-ci."
+    },
+    "firstColour": {
+      "333": "Couleur de la croix",
+      "222": "Première face"
+    },
+    "lastLayer": "Dernière couche",
+    "looks": {
+      "four": "4 étapes",
+      "two": "2 étapes"
+    },
+    "colours": {
+      "white": "Blanc",
+      "yellow": "Jaune",
+      "green": "Vert",
+      "blue": "Bleu",
+      "red": "Rouge",
+      "orange": "Orange"
+    },
+    "steps": {
+      "cross": "Croix",
+      "pair": "Paire",
+      "eoll": "Croix du dessus",
+      "oll": "OLL",
+      "cpll": "Coins",
+      "pll": "PLL",
+      "face": "Première face",
+      "pbl": "Les deux couches",
+      "auf": "Dernier tour",
+      "rest": "Autres mouvements",
+      "all": "Solution"
+    },
+    "turns_one": "{{count}} mouvement",
+    "turns_other": "{{count}} mouvements",
+    "speed": "{{tps}} mouvements par seconde",
+    "goTo": "Aller à {{move}}",
+    "ownLabel": "Tes mouvements",
+    "ownHelp": "Écris les mouvements que tu as faits, ou touche-les ci-dessous. Le cube te suit et la résolution est découpée en étapes.",
+    "ownEmpty": "Tes mouvements s’afficheront ici, étape par étape.",
+    "ownSolved": "Résolu.",
+    "ownUnsolved": "Le cube n’est pas résolu après ces mouvements.",
+    "ownBad": "Je n’arrive pas à lire certains de ces mouvements.",
+    "saved": "Gardé avec ta résolution de {{time}}.",
+    "keypad": "Mouvements",
+    "erase": "Effacer le dernier mouvement",
+    "clear": "Tout effacer",
+    "painter": {
+      "title": "Les couleurs de ton cube",
+      "text": {
+        "333": "Tiens ton cube avec le centre blanc en haut et le vert devant. Choisis une couleur, puis touche les cases.",
+        "222": "Tiens ton cube comme tu veux, sans changer de prise en cours de route. Choisis une couleur, puis touche les cases."
+      },
+      "palette": "Couleur",
+      "square": "{{face}}, case {{n}} : {{colour}}",
+      "blank": "vide",
+      "done": "Résoudre ce cube",
+      "cancel": "Annuler",
+      "faces": {
+        "U": "Haut",
+        "D": "Bas",
+        "F": "Avant",
+        "B": "Arrière",
+        "R": "Droite",
+        "L": "Gauche"
+      },
+      "errors": {
+        "missing": "Il reste des cases vides.",
+        "piece": "La pièce entourée n’existe pas sur un cube. Vérifie ses couleurs.",
+        "double": "Les pièces entourées sont la même. Vérifie leurs couleurs.",
+        "twist": "Ce cube ne peut pas être résolu : un coin a tourné sur lui-même. Vérifie les couleurs, ou remets le coin dans le bon sens.",
+        "flip": "Ce cube ne peut pas être résolu : une arête est à l’envers. Vérifie les couleurs, ou démonte l’arête et retourne-la.",
+        "swap": "Ce cube ne peut pas être résolu : deux pièces sont échangées. Vérifie les couleurs."
+      }
+    },
+    "total_one": "Total : {{count}} mouvement",
+    "total_other": "Total : {{count}} mouvements"
   },
   "settings": {
     "title": "Réglages",

@@ -384,7 +384,8 @@
     "confirmDelete": "Delete {{time}}?",
     "solves_one": "{{count}} solve",
     "solves_other": "{{count}} solves",
-    "showMore": "Show more"
+    "showMore": "Show more",
+    "replay": "Replay in 3D"
   },
   "sessions": {
     "label": "Session",
@@ -431,6 +432,111 @@
     "solveCount_other": "{{count}} solves",
     "algs": "Algorithms learned",
     "algsDetail": "{{learned}} of {{total}}, {{mastered}} mastered"
+  },
+  "cube": {
+    "title": "3D cube",
+    "lead": "See how to solve any scramble step by step, or replay one of your own solves.",
+    "scramble": "Scramble",
+    "hold": "White on top, green in front.",
+    "apply": "Use",
+    "random": "Random scramble",
+    "paint": "Enter my cube's colours",
+    "badScramble": {
+      "333": "I can't read these moves. Use U, R, F, D, L, B, with ' or 2.",
+      "222": "I can't read these moves. On a 2x2, use U, R, F, D, L, B, with ' or 2."
+    },
+    "solved": "This cube is already solved.",
+    "searching": "Looking for a solution…",
+    "failed": "The solution could not be found. Try again, or use another scramble.",
+    "retry": "Try again",
+    "mode": "What to watch",
+    "modes": {
+      "method": "Step by step",
+      "short": "Short",
+      "own": "My solve"
+    },
+    "methodText": {
+      "333": "The usual method, with the algorithms you chose in the library.",
+      "222": "The Ortega method, with the algorithms you chose in the library."
+    },
+    "shortText": {
+      "333": "Few moves, but not something you would find by hand: good for checking a position, not for learning.",
+      "222": "No solution has fewer moves than this one."
+    },
+    "firstColour": {
+      "333": "Cross colour",
+      "222": "First face"
+    },
+    "lastLayer": "Last layer",
+    "looks": {
+      "four": "4 steps",
+      "two": "2 steps"
+    },
+    "colours": {
+      "white": "White",
+      "yellow": "Yellow",
+      "green": "Green",
+      "blue": "Blue",
+      "red": "Red",
+      "orange": "Orange"
+    },
+    "steps": {
+      "cross": "Cross",
+      "pair": "Pair",
+      "eoll": "Top cross",
+      "oll": "OLL",
+      "cpll": "Corners",
+      "pll": "PLL",
+      "face": "First face",
+      "pbl": "Both layers",
+      "auf": "Last turn",
+      "rest": "Other moves",
+      "all": "Solution"
+    },
+    "turns_one": "{{count}} move",
+    "turns_other": "{{count}} moves",
+    "speed": "{{tps}} moves per second",
+    "goTo": "Go to {{move}}",
+    "ownLabel": "Your moves",
+    "ownHelp": "Write the moves you did, or tap them below. The cube follows, and the solve is cut into steps.",
+    "ownEmpty": "Your moves will show up here, step by step.",
+    "ownSolved": "Solved.",
+    "ownUnsolved": "The cube is not solved after these moves.",
+    "ownBad": "I can't read some of these moves.",
+    "saved": "Kept with your solve of {{time}}.",
+    "keypad": "Moves",
+    "erase": "Erase the last move",
+    "clear": "Clear all",
+    "painter": {
+      "title": "Your cube's colours",
+      "text": {
+        "333": "Hold your cube with the white centre on top and the green one in front. Pick a colour, then tap the squares.",
+        "222": "Hold your cube as you like, without turning it as you go. Pick a colour, then tap the squares."
+      },
+      "palette": "Colour",
+      "square": "{{face}}, square {{n}}: {{colour}}",
+      "blank": "empty",
+      "done": "Solve this cube",
+      "cancel": "Cancel",
+      "faces": {
+        "U": "Top",
+        "D": "Bottom",
+        "F": "Front",
+        "B": "Back",
+        "R": "Right",
+        "L": "Left"
+      },
+      "errors": {
+        "missing": "Some squares are still empty.",
+        "piece": "The outlined piece does not exist on a cube. Check its colours.",
+        "double": "The outlined pieces are the same one. Check their colours.",
+        "twist": "This cube cannot be solved: a corner is twisted on itself. Check the colours, or twist the corner back.",
+        "flip": "This cube cannot be solved: an edge is flipped. Check the colours, or take the edge out and flip it.",
+        "swap": "This cube cannot be solved: two pieces are swapped. Check the colours."
+      }
+    },
+    "total_one": "Total: {{count}} move",
+    "total_other": "Total: {{count}} moves"
   },
   "settings": {
     "title": "Settings",

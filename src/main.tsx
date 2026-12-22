@@ -9,6 +9,7 @@ import { db } from './lib/db.ts';
 import { AlgsPage } from './pages/Algs.tsx';
 import { CasePage } from './pages/Case.tsx';
 import { CoachPage } from './pages/Coach.tsx';
+import { CubePage } from './pages/Cube.tsx';
 import { NotFoundPage } from './pages/NotFound.tsx';
 import { SessionPage } from './pages/Session.tsx';
 import { SettingsPage } from './pages/Settings.tsx';
@@ -31,6 +32,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="train" element={<TrainPage />} />
           <Route path="session" element={<SessionPage />} />
           <Route path="stats" element={<StatsPage />} />
+          <Route path="cube" element={<CubePage />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>

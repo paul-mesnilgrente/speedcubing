@@ -18,7 +18,7 @@ const PAINT: Record<Goal, Paint> = {
 /** Practice colours: last layer yellow on top, green in front. */
 const YELLOW_TOP: Record<Face, string> = { U: 'yellow', D: 'white', F: 'green', B: 'blue', R: 'orange', L: 'red' };
 /** Scrambling colours: white on top, green in front. */
-const WHITE_TOP: Record<Face, string> = { U: 'white', D: 'yellow', F: 'green', B: 'blue', R: 'red', L: 'orange' };
+export const WHITE_TOP: Record<Face, string> = { U: 'white', D: 'yellow', F: 'green', B: 'blue', R: 'red', L: 'orange' };
 const fill = (c: ReturnType<Paint>, colours = YELLOW_TOP) =>
   `var(--sticker-${c === 'off' || c === 'blank' ? c : colours[c]})`;
 

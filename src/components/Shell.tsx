@@ -1,4 +1,4 @@
-import { BookOpen, ChartLine, Compass, Dumbbell, Settings, Timer } from 'lucide-react';
+import { BookOpen, Box, ChartLine, Compass, Dumbbell, Settings, Timer } from 'lucide-react';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
@@ -26,7 +26,8 @@ export function Shell() {
   useEffect(() => {
     window.scrollTo(0, 0);
     const page = NAV.find((n) => (n.to === '/' ? pathname === '/' : pathname.startsWith(n.to)));
-    document.title = page ? `${t(`nav.${page.key}`)} · Speedcubing` : 'Speedcubing';
+    const name = page ? t(`nav.${page.key}`) : pathname.startsWith('/cube') ? t('cube.title') : null;
+    document.title = name ? `${name} · Speedcubing` : 'Speedcubing';
   }, [pathname, t]);
 
   return (
@@ -52,6 +53,9 @@ export function Shell() {
           label={t('nav.puzzle')} value={puzzle} onChange={(p) => set({ puzzle: p })}
           options={PUZZLES.map((p) => ({ value: p, label: PUZZLE_NAMES[p] }))}
         />
+        <NavLink to="/cube" className="icon-button" aria-label={t('cube.title')} title={t('cube.title')}>
+          <Box size={20} aria-hidden="true" />
+        </NavLink>
         <NavLink to="/settings" className="icon-button" aria-label={t('nav.settings')}>
           <Settings size={20} aria-hidden="true" />
         </NavLink>

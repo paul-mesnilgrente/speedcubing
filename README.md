@@ -18,7 +18,7 @@ A push to `main` tests, builds and publishes to GitHub Pages.
 
 | Folder | What is in it |
 | --- | --- |
-| `src/cube` | Cube simulation, and the check that an algorithm solves a case |
+| `src/cube` | Cube simulation, the check that an algorithm solves a case, and the solvers |
 | `src/algs` | The algorithm library. `npm run algs` rebuilds its data |
 | `src/lib` | Averages, spaced reviews, daily plan, storage, csTimer files |
 | `src/pages`, `src/components` | The interface |
@@ -27,6 +27,6 @@ A push to `main` tests, builds and publishes to GitHub Pages.
 
 ## Credits
 
-- Scrambles and 3D cube: [cubing.js](https://js.cubing.net/cubing/) (MPL-2.0)
+- Scrambles, 3D cube and short 3x3 solutions: [cubing.js](https://js.cubing.net/cubing/) (MPL-2.0)
 - 3x3 algorithms: [moishy-cubing](https://github.com/moishy-r/moishy-cubing) (MIT), collected from SpeedCubeDB
 - CLL, EG-1 and EG-2 algorithms: computed by `scripts/build-algs.ts`
