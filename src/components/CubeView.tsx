@@ -2,7 +2,7 @@ import { faceOf, pieceSize, SLOTS, type Face, type State } from '../cube/engine.
 import type { Goal } from '../cube/goals.ts';
 import type { AlgCase } from '../algs/catalog.ts';
 
-type Paint = (sticker: number) => Face | 'off' | 'blank';
+export type Paint = (sticker: number) => Face | 'off' | 'blank';
 
 /** Which stickers matter for a goal. The others are greyed out, as on algorithm sheets. */
 const PAINT: Record<Goal, Paint> = {
@@ -18,26 +18,27 @@ const PAINT: Record<Goal, Paint> = {
 /** Practice colours: last layer yellow on top, green in front. */
 const YELLOW_TOP: Record<Face, string> = { U: 'yellow', D: 'white', F: 'green', B: 'blue', R: 'orange', L: 'red' };
 /** Scrambling colours: white on top, green in front. */
-const WHITE_TOP: Record<Face, string> = { U: 'white', D: 'yellow', F: 'green', B: 'blue', R: 'red', L: 'orange' };
+export const WHITE_TOP: Record<Face, string> = { U: 'white', D: 'yellow', F: 'green', B: 'blue', R: 'red', L: 'orange' };
 const fill = (c: ReturnType<Paint>, colours = YELLOW_TOP) =>
   `var(--sticker-${c === 'off' || c === 'blank' ? c : colours[c]})`;
 
 const HALF = Math.sqrt(3) / 2;
 
 /** The cube seen from above its front right edge. */
-function CornerView({ state, paint }: { state: State; paint: Paint }) {
+export function CornerView({ state, paint, size = 3 }: { state: State; paint: Paint; size?: 2 | 3 }) {
   const project = ([x, y, z]: number[]) => `${((x! - z!) * HALF).toFixed(3)},${((x! + z!) / 2 - y!).toFixed(3)}`;
   return (
     <svg viewBox="-2.75 -3.15 5.5 6.3" aria-hidden="true">
       {SLOTS.map(({ pos, normal }, i) => {
         const axis = normal.findIndex((v) => v === 1);
-        if (axis < 0) return null;
+        if (axis < 0 || (size === 2 && pieceSize(i) !== 3)) return null;
+        const half = size === 3 ? 0.5 : 0.75;
         const [a, b] = [0, 1, 2].filter((k) => k !== axis) as [number, number];
         const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([da, db]) => {
           const p: number[] = [...pos];
           p[axis] = 1.5;
-          p[a]! += da! * 0.46;
-          p[b]! += db! * 0.46;
+          p[a] = p[a]! * (1.5 - half) + da! * (half - 0.04);
+          p[b] = p[b]! * (1.5 - half) + db! * (half - 0.04);
           return project(p);
         });
         return <polygon key={i} points={corners.join(' ')} fill={fill(paint(state[i]!))} className="sticker" />;
@@ -47,7 +48,7 @@ function CornerView({ state, paint }: { state: State; paint: Paint }) {
 }
 
 /** The top face, with the sides folded out around it. */
-function TopView({ state, paint, size, depth }: { state: State; paint: Paint; size: 2 | 3; depth: number }) {
+export function TopView({ state, paint, size, depth }: { state: State; paint: Paint; size: 2 | 3; depth: number }) {
   const place = (v: number) => (size === 3 ? v + 1 : (v + 1) / 2);
   const rim = 0.34;
   const span = size + 2 * (depth * rim + 0.08);
@@ -76,14 +77,15 @@ function TopView({ state, paint, size, depth }: { state: State; paint: Paint; si
   );
 }
 
-export function CaseView({ c, className = '' }: { c: AlgCase; className?: string }) {
+/** A case as in the library, or as `state` when it is seen from another side. */
+export function CaseView({ c, state = c.state, className = '' }: { c: AlgCase; state?: State; className?: string }) {
   const paint = PAINT[c.goal];
   const size = c.puzzle === '222' ? 2 : 3;
   // EG and Ortega cases also depend on the bottom layer, so show it when it is not solved.
   const bottom = c.goal === '2x2-solved' && !SLOTS.every((s, i) => s.pos[1] === 1 || pieceSize(i) !== 3 || c.state[i] === i);
   return (
     <span className={`cube ${className}`}>
-      {c.goal === 'f2l' ? <CornerView state={c.state} paint={paint} /> : <TopView state={c.state} paint={paint} size={size} depth={bottom ? 2 : 1} />}
+      {c.goal === 'f2l' ? <CornerView state={state} paint={paint} /> : <TopView state={state} paint={paint} size={size} depth={bottom ? 2 : 1} />}
     </span>
   );
 }

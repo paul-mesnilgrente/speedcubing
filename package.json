@@ -6,7 +6,6 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build && node scripts/postbuild.mjs",
-    "build:guides": "cd guides && yarn install --frozen-lockfile && yarn build --out-dir ../dist/guides",
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",

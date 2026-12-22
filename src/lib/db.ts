@@ -16,6 +16,8 @@ export interface Solve {
   ms: number;
   penalty: Penalty;
   scramble: string;
+  /** The moves of the solve, when the user has written them down to replay it. */
+  solution?: string;
   comment?: string;
 }
 /** Where the user stands with one case. There is no row for a case never started. */
@@ -40,8 +42,35 @@ export interface Choice {
   caseId: string;
   alg: string;
 }
+/** One go at a single step of the solve. */
+export interface Drill {
+  id: string;
+  step: 'cross' | 'f2l' | 'lookahead';
+  /** Moves of the shortest cross, or number of pairs to solve. */
+  level: string;
+  at: number;
+  ms: number;
+  scramble: string;
+  /** Time spent on each pair. */
+  splits?: number[];
+  /** Metronome, and how often the user had to wait. */
+  bpm?: number;
+  pauses?: 'none' | 'some' | 'many';
+}
 
-export const TABLES = ['sessions', 'solves', 'cases', 'attempts', 'choices'] as const;
+/** What a quiz answer is given as: the name of the case, or the algorithm that solves it. */
+export type AnswerKind = 'name' | 'alg';
+/** One answer in the recognition quiz. */
+export interface Recognition {
+  id: string;
+  caseId: string;
+  at: number;
+  ms: number;
+  ok: boolean;
+  kind: AnswerKind;
+}
+
+export const TABLES = ['sessions', 'solves', 'cases', 'attempts', 'choices', 'drills', 'recognitions'] as const;
 
 class Database extends Dexie {
   sessions!: Table<Session, string>;
@@ -49,6 +78,8 @@ class Database extends Dexie {
   cases!: Table<CaseProgress, string>;
   attempts!: Table<Attempt, string>;
   choices!: Table<Choice, string>;
+  recognitions!: Table<Recognition, string>;
+  drills!: Table<Drill, string>;
 
   constructor() {
     super('speedcubing');
@@ -59,6 +90,8 @@ class Database extends Dexie {
       attempts: 'id, [caseId+at], at',
       choices: 'caseId',
     });
+    this.version(2).stores({ drills: 'id, [step+at]' });
+    this.version(3).stores({ recognitions: 'id, caseId, at' });
   }
 }
 export const db = new Database();
@@ -85,3 +118,5 @@ export const solvesOfSession = (id: string) =>
   db.solves.where('[sessionId+at]').between([id, Dexie.minKey], [id, Dexie.maxKey]).toArray();
 export const solvesOfPuzzle = (puzzle: Puzzle) =>
   db.solves.where('[puzzle+at]').between([puzzle, Dexie.minKey], [puzzle, Dexie.maxKey]).toArray();
+export const drillsOf = (step: Drill['step']) =>
+  db.drills.where('[step+at]').between([step, Dexie.minKey], [step, Dexie.maxKey]).toArray();

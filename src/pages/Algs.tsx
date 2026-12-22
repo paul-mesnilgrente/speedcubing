@@ -39,6 +39,7 @@ export function AlgsPage() {
           <Bar value={learned} total={set.cases.length} label={t(`sets.${set.id}.title`)} />
           <span className="muted small">{t('roadmap.learned', { n: learned, total: set.cases.length })}</span>
           <Link to={`/train?set=${set.id}&pick=all`} className="button">{t('algs.train')}</Link>
+          <Link to={`/train/quiz?set=${set.id}`} className="button">{t('algs.quiz')}</Link>
           {learned < set.cases.length && (
             <button type="button" className="link" onClick={() => void markAllKnown(set, new Set(progress.keys()), t('algs.confirmKnown', { count: set.cases.length - learned }))}>
               {t('algs.allKnown')}

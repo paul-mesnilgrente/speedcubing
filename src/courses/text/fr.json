@@ -1,0 +1,831 @@
+{
+  "the-cube": {
+    "title": "Découvrir le cube",
+    "summary": "Ce qui bouge, ce qui ne bouge pas, et le chemin jusqu’au cube résolu.",
+    "pieces": {
+      "title": "Trois sortes de pièces",
+      "text": "Le cube est fait de pièces, pas d’autocollants. Tu ne déplaces jamais une couleur seule : tu déplaces une pièce avec toutes ses couleurs.\n\n- **6 centres**, à une couleur. Ils restent à leur place.\n- **12 arêtes**, à deux couleurs.\n- **8 coins**, à trois couleurs."
+    },
+    "colours": {
+      "title": "Les centres donnent les couleurs",
+      "text": "Le centre blanc est toujours en face du jaune, le vert en face du bleu, le rouge en face de l’orange. La couleur du centre est celle qu’aura toute sa face.\n\nL’arête verte et blanche n’a donc qu’une seule place : entre le centre vert et le centre blanc."
+    },
+    "layers": {
+      "title": "On résout des couches, pas des faces",
+      "text": "Une face toute blanche dont les côtés ne correspondent pas n’est pas résolue. On construit le cube couche par couche, de bas en haut, et chaque pièce va à sa vraie place."
+    },
+    "check": {
+      "question": "Quelle pièce ne change jamais de place ?",
+      "a": "Un coin",
+      "b": "Un centre",
+      "c": "Une arête",
+      "why": "Les centres sont fixés au cœur du cube. Ce sont eux qu’on regarde pour savoir où vont les autres pièces."
+    },
+    "plan": {
+      "title": "Le chemin",
+      "text": "1. La croix blanche\n2. Les coins blancs, qui finissent la première couche\n3. La deuxième couche\n4. La croix jaune\n5. Les arêtes jaunes à leur place\n6. Les coins jaunes à leur place\n7. Les coins jaunes tournés dans le bon sens\n\nPrends ton temps. Une ou deux leçons par jour, c’est un bon rythme, et personne ne retient tout du premier coup."
+    }
+  },
+  "moves": {
+    "title": "Lire les mouvements",
+    "summary": "Quelques lettres suffisent pour écrire n’importe quelle suite.",
+    "letters": {
+      "title": "Une lettre par face",
+      "text": "Chaque lettre désigne une face, vue de ta place. Ce sont les initiales anglaises : `R` à droite, `L` à gauche, `U` en haut, `D` en bas, `F` devant, `B` derrière.\n\n- La lettre seule est un quart de tour **dans le sens des aiguilles d’une montre**, comme si tu regardais cette face de front.\n- Avec une apostrophe, comme `R'`, on tourne **dans l’autre sens**.\n- Avec un 2, comme `R2`, c’est un demi-tour.\n- `y` tourne tout le cube, dans le même sens que `U`."
+    },
+    "try": {
+      "title": "Essaie chaque mouvement",
+      "text": "Appuie sur un mouvement pour le voir, et fais-le en même temps sur ton cube."
+    },
+    "hold": {
+      "title": "Comment tenir le cube",
+      "text": "Après la croix blanche, tu gardes le **jaune en haut** tout le temps. Les images et les cubes 3D du site montrent aussi le jaune en haut et le vert devant."
+    },
+    "trigger": {
+      "title": "Ta première suite",
+      "text": "Ces quatre mouvements vont te servir partout. Fais-les six fois de suite sur un cube résolu : il redevient résolu. Répète jusqu’à ce que tes mains les connaissent."
+    },
+    "check": {
+      "question": "Que veut dire `R'` ?",
+      "a": "Tourner deux fois la face droite",
+      "b": "Tourner la face gauche dans le sens des aiguilles d’une montre",
+      "c": "Tourner la face droite dans le sens inverse des aiguilles d’une montre",
+      "why": "L’apostrophe inverse le sens. `R` suivi de `R'` ne change rien."
+    }
+  },
+  "white-cross": {
+    "title": "La croix blanche",
+    "summary": "D’abord une marguerite en haut, puis la croix en bas.",
+    "daisy": {
+      "title": "Commence par une marguerite",
+      "text": "Tiens le cube avec le **jaune en haut**. Le but est d’amener les quatre arêtes blanches autour du centre jaune, comme des pétales. Pour l’instant, ignore leur autre couleur.\n\nTrouve une arête blanche et regarde de quel côté est son blanc. Voici les quatre situations que tu vas rencontrer."
+    },
+    "side": {
+      "title": "Le blanc sur le côté, au milieu",
+      "text": "L’arête est dans la couche du milieu. Tourne la face voisine, celle qui la fait monter en haut. Ici, c’est la face droite."
+    },
+    "bottom": {
+      "title": "Le blanc en dessous",
+      "text": "Le blanc regarde vers le bas. Un demi-tour de cette face l’amène en haut."
+    },
+    "flipped": {
+      "title": "Le blanc devant, en bas",
+      "text": "Tourne la face avant pour amener l’arête dans la couche du milieu, puis fais-la monter comme dans la première situation."
+    },
+    "flipped-top": {
+      "title": "Le blanc devant, en haut",
+      "text": "L’arête est en haut, mais à l’envers. Même idée : redescends-la dans la couche du milieu, puis fais-la monter par le côté."
+    },
+    "make-room": {
+      "title": "Ne perds pas de pétale",
+      "text": "Avant de tourner une face, regarde le pétale au-dessus d’elle. S’il y en a déjà un blanc, tourne d’abord la couche du haut pour amener une place vide à cet endroit."
+    },
+    "down": {
+      "title": "Descends les pétales",
+      "text": "Regarde l’autre couleur d’un pétale. Tourne la couche du haut jusqu’à ce que cette couleur touche le centre de la même couleur. Un demi-tour de cette face envoie alors l’arête en bas, du côté blanc. Fais pareil avec les quatre pétales."
+    },
+    "finish": {
+      "title": "Vérifie la croix",
+      "text": "Regarde en dessous : il y a une croix blanche. Regarde les côtés : chaque arête a la couleur du centre au-dessus d’elle. Si l’une ne correspond pas, remonte-la d’un demi-tour et recommence avec elle."
+    },
+    "check": {
+      "question": "Le pétale de devant a la même couleur que le centre de devant. Que fais-tu ?",
+      "a": "`U`",
+      "b": "`F2`",
+      "c": "`R`",
+      "why": "Le demi-tour l’amène directement à sa place, à côté du centre blanc."
+    }
+  },
+  "white-corners": {
+    "title": "Les coins blancs",
+    "summary": "Finis la première couche avec quatre mouvements, répétés.",
+    "place": {
+      "title": "Amène le coin au-dessus de sa place",
+      "text": "Garde le jaune en haut. Trouve un coin avec du blanc dans la couche du haut et lis ses deux autres couleurs. Sa place est entre ces deux centres.\n\nTourne la couche du haut pour amener le coin juste au-dessus de cette place, et tiens-le **devant à droite**. Répète ensuite `R U R' U'` jusqu’à ce que le coin soit rentré, le blanc en dessous."
+    },
+    "right": {
+      "title": "Le blanc à droite",
+      "text": "Le cas le plus rapide : une seule fois suffit."
+    },
+    "up": {
+      "title": "Le blanc en haut",
+      "text": "Trois fois. Le coin descend, remonte, puis rentre dans le bon sens."
+    },
+    "front": {
+      "title": "Le blanc devant",
+      "text": "Cinq fois. Ça paraît long, mais il n’y a rien de nouveau à retenir. Des façons plus rapides viendront plus loin dans le cours."
+    },
+    "stuck": {
+      "title": "Un coin est bloqué en bas",
+      "text": "Si un coin blanc est dans la première couche, mais à la mauvaise place ou mal tourné, tiens-le devant à droite et fais `R U R' U'` une fois. Il remonte dans la couche du haut, et tu peux le placer comme d’habitude."
+    },
+    "result": {
+      "title": "Ce que tu dois voir",
+      "text": "La face blanche est complète et, sur chaque côté, la rangée du bas a la couleur du centre."
+    },
+    "check": {
+      "question": "Le coin est au-dessus de sa place et le blanc est à droite. Combien de fois fais-tu `R U R' U'` ?",
+      "a": "Une fois",
+      "b": "Trois fois",
+      "c": "Cinq fois",
+      "why": "La règle est toujours la même : répète jusqu’à ce que le coin soit rentré avec le blanc en dessous."
+    }
+  },
+  "second-layer": {
+    "title": "La deuxième couche",
+    "summary": "Quatre arêtes à insérer, à droite ou à gauche.",
+    "find": {
+      "title": "Trouve une arête sans jaune",
+      "text": "Dans la couche du haut, cherche une arête **sans jaune**. Tourne la couche du haut jusqu’à ce que la couleur de son côté corresponde au centre en dessous. Tu vois une ligne verticale.\n\nRegarde ensuite la couleur du dessus de l’arête : c’est celle du centre de droite ou de gauche. C’est de ce côté qu’elle doit aller."
+    },
+    "to-right": {
+      "title": "Elle va à droite",
+      "text": "Éloigne l’arête de sa place avec `U`, puis insère le coin et l’arête ensemble."
+    },
+    "to-left": {
+      "title": "Elle va à gauche",
+      "text": "La même chose en miroir. On commence par `U'`, pour s’éloigner de la gauche."
+    },
+    "stuck": {
+      "title": "Plus d’arête disponible en haut",
+      "text": "Si toutes les arêtes du haut ont du jaune alors que la deuxième couche n’est pas finie, une arête est à la mauvaise place ou à l’envers. Tiens-la devant à droite et fais une fois la suite pour la droite. Elle remonte en haut."
+    },
+    "check": {
+      "question": "L’arête du haut a du jaune sur l’un de ses deux autocollants. Que fais-tu ?",
+      "a": "Je l’insère à droite",
+      "b": "Je l’insère à gauche",
+      "c": "Je la laisse et j’en cherche une autre",
+      "why": "Une arête avec du jaune appartient à la dernière couche. Elle est déjà dans la bonne couche."
+    }
+  },
+  "yellow-cross": {
+    "title": "La croix jaune",
+    "summary": "Une seule suite, trois fois au plus.",
+    "look": {
+      "title": "Regarde seulement les arêtes",
+      "text": "Les deux premières couches sont finies. Sur le dessus, regarde les **arêtes** jaunes et oublie les coins. Tu vois une ligne, un L, un point, ou bien la croix est déjà là. La suite est toujours la même, seule la façon de tenir le cube change."
+    },
+    "line": {
+      "title": "La ligne",
+      "text": "Tiens-la **horizontale**, de gauche à droite. Fais la suite une fois."
+    },
+    "angle": {
+      "title": "Le L",
+      "text": "Tiens-le **derrière à gauche**. Fais la suite : tu obtiens une ligne, déjà horizontale. Refais-la."
+    },
+    "dot": {
+      "title": "Le point",
+      "text": "Aucune arête jaune en haut. Fais la suite de n’importe quel côté : tu obtiens un L devant à droite. Tourne deux fois la couche du haut pour l’amener derrière à gauche, et continue comme avant."
+    },
+    "check": {
+      "question": "Tu vois un L. Comment le tiens-tu ?",
+      "a": "Devant et à droite",
+      "b": "Derrière et à gauche",
+      "c": "Peu importe",
+      "why": "Tenu ainsi, la première suite donne une ligne horizontale et la deuxième finit la croix."
+    }
+  },
+  "yellow-edges": {
+    "title": "Accorder les arêtes jaunes",
+    "summary": "La croix est là, ses côtés doivent maintenant correspondre aux centres.",
+    "match": {
+      "title": "Cherche les bonnes arêtes",
+      "text": "Tourne la couche du haut et compare le côté des quatre arêtes jaunes avec les centres. On peut toujours en accorder soit quatre, soit exactement deux. Si les quatre correspondent, passe à la leçon suivante."
+    },
+    "adjacent": {
+      "title": "Deux bonnes arêtes voisines",
+      "text": "Tiens-en une **derrière** et l’autre **à droite**. Cette suite s’appelle le Sune, tu vas la retrouver souvent. Finis par `U`."
+    },
+    "opposite": {
+      "title": "Deux bonnes arêtes face à face",
+      "text": "Fais le Sune une fois, de n’importe quel côté. Tourne ensuite la couche du haut pour comparer à nouveau : cette fois, les deux bonnes arêtes sont voisines."
+    }
+  },
+  "corner-place": {
+    "title": "Placer les coins jaunes",
+    "summary": "Amène chaque coin à sa place, même s’il est mal tourné.",
+    "look": {
+      "title": "Regarde les trois couleurs",
+      "text": "Un coin est à sa place quand ses trois couleurs sont celles des trois centres qui l’entourent. Peu importe si elles sont dans le mauvais sens : on le tournera à la leçon suivante.\n\nCherche un coin déjà à sa place. Il y en a quatre, un seul ou aucun."
+    },
+    "cycle": {
+      "title": "Un coin est à sa place",
+      "text": "Tiens-le **devant à droite**. Cette suite le laisse là et fait tourner les trois autres. S’ils ne sont pas à leur place après une fois, refais-la en tenant le cube de la même façon."
+    },
+    "none": {
+      "title": "Aucun coin à sa place",
+      "text": "Fais la suite une fois, de n’importe quel côté. Un coin se retrouve à sa place, et tu reviens au cas du dessus."
+    },
+    "check": {
+      "question": "Un coin est déjà à sa place. Où le tiens-tu ?",
+      "a": "Devant à droite",
+      "b": "Derrière à gauche",
+      "c": "N’importe où",
+      "why": "C’est le seul coin que la suite ne déplace pas."
+    }
+  },
+  "corner-twist": {
+    "title": "Tourner les derniers coins",
+    "summary": "La dernière étape. Garde ton calme : le cube a l’air cassé juste avant d’être résolu.",
+    "rule": {
+      "title": "Un coin à la fois",
+      "text": "Garde le jaune en haut. Tourne la **couche du haut** pour amener un coin mal tourné devant à droite. Répète `R' D' R D` jusqu’à ce que son jaune soit en haut : deux ou quatre fois.\n\nTourne ensuite seulement la couche du haut pour amener le prochain mauvais coin au même endroit, et recommence."
+    },
+    "two": {
+      "title": "Un exemple avec deux coins",
+      "text": "Deux fois pour le premier coin, `U` pour amener le deuxième, quatre fois, puis `U'` pour tout réaligner."
+    },
+    "trap": {
+      "title": "Les deux pièges",
+      "text": "- Entre deux coins, les couches du bas ont l’air mélangées. C’est normal, elles reviennent avec le dernier coin.\n- Finis toujours les quatre mouvements de `R' D' R D`, et ne tourne jamais tout le cube avant la fin."
+    },
+    "done": {
+      "title": "Tu sais résoudre un cube",
+      "text": "Quand le dernier coin est bon, tourne la couche du haut pour l’aligner. C’est résolu !\n\nRecommence plusieurs fois dans les prochains jours, jusqu’à ne plus avoir besoin des leçons. Puis chronomètre-toi. Vers deux minutes, tu es prêt pour le cours intermédiaire."
+    },
+    "timer": {
+      "text": "Chronométrer mes premières résolutions"
+    }
+  },
+  "turning": {
+    "title": "Bien tourner",
+    "summary": "Des mains détendues valent mieux que des mains rapides.",
+    "grip": {
+      "title": "La position de base",
+      "text": "Les pouces sur la face avant, les autres doigts derrière. La main droite tourne `R` avec le poignet. Les **index** tournent la couche du haut : le droit tire pour `U`, le gauche pour `U'`.\n\nTes mains restent sur le cube. Si tu lâches pour tourner la couche du haut avec toute la main, c’est la première habitude à changer."
+    },
+    "trigger": {
+      "title": "L’enchaînement de base",
+      "text": "Fais-le d’un seul geste, sans lâcher la main droite : poignet vers le haut, index droit, poignet vers le bas, index gauche."
+    },
+    "slow": {
+      "title": "Lentement, mais sans t’arrêter",
+      "text": "Une suite lente et fluide bat une suite rapide avec des arrêts. Va à une vitesse où tu n’hésites jamais, et laisse-la monter toute seule."
+    },
+    "sune": {
+      "title": "Le Sune",
+      "text": "Tu le connais déjà. Pour `U2`, utilise l’index droit puis le majeur. Fais-le dix fois de suite en regardant ailleurs : si tu y arrives, tes mains le connaissent."
+    },
+    "cube": {
+      "title": "Un cube qui tourne bien",
+      "text": "Un cube magnétique récent, même bon marché, tourne d’un doigt et pardonne les petites erreurs. Si le tien accroche, c’est l’achat le plus utile. Pas besoin d’un modèle cher."
+    },
+    "check": {
+      "question": "Quelle est la meilleure façon d’accélérer une suite ?",
+      "a": "Tourner le plus vite possible dès le début",
+      "b": "Tourner lentement sans s’arrêter, puis accélérer",
+      "c": "Changer de prise après chaque mouvement",
+      "why": "Les arrêts et les erreurs coûtent plus de temps que des mouvements lents."
+    }
+  },
+  "better-cross": {
+    "title": "Une croix sans marguerite",
+    "summary": "Directement en bas, en deux fois moins de mouvements.",
+    "bottom": {
+      "title": "Pourquoi en dessous",
+      "text": "La marguerite fait monter chaque arête, puis la fait redescendre. En résolvant la croix directement du côté blanc, tenu **en dessous**, tu économises ces mouvements et tu vois déjà les pièces de l’étape suivante."
+    },
+    "order": {
+      "title": "Connais l’ordre des couleurs",
+      "text": "Blanc en dessous et vert devant : l’orange est à droite, le rouge à gauche, le bleu derrière. Si tu connais cet ordre, tu peux placer les arêtes les unes par rapport aux autres, sans chercher les centres. Un tour de la couche du bas aligne tout à la fin."
+    },
+    "direct": {
+      "title": "Droit vers le bas",
+      "text": "L’arête est dans la couche du milieu. Si tourner une face la descend au bon endroit, un seul mouvement suffit."
+    },
+    "shift": {
+      "title": "Amène la place à l’arête",
+      "text": "L’arête descendrait au mauvais endroit. Tourne d’abord la couche du bas, descends l’arête, puis ramène la couche."
+    },
+    "plan": {
+      "title": "Prévois avant de commencer",
+      "text": "En compétition, tu as 15 secondes pour regarder le cube. Sers-t’en :\n\n1. Repère les quatre arêtes blanches.\n2. Prévois les deux premières, puis trois, puis les quatre.\n3. Fais-les les yeux fermés pour vérifier.\n\nUne croix ne demande jamais plus de 8 mouvements. Vise moins de 10 pour commencer."
+    },
+    "check": {
+      "question": "Le blanc est en dessous et le vert devant. Où va l’arête blanche et orange ?",
+      "a": "À droite",
+      "b": "À gauche",
+      "c": "Derrière",
+      "why": "Orange à droite, rouge à gauche. Apprends-le par cœur, ça sert à chaque résolution."
+    },
+    "timer": {
+      "text": "M’exercer sur de vrais mélanges"
+    }
+  },
+  "first-pairs": {
+    "title": "F2L : les premières paires",
+    "summary": "Insère un coin et son arête ensemble.",
+    "idea": {
+      "title": "Une étape au lieu de deux",
+      "text": "Dans la méthode débutant, tu places les coins blancs, puis les arêtes de la deuxième couche. Ici, tu réunis un coin et son arête dans la couche du haut, et tu les insères **ensemble**. C’est le F2L, de l’anglais « first two layers », les deux premières couches.\n\nUne paire, c’est un coin blanc et l’arête qui porte ses deux autres couleurs."
+    },
+    "basic": {
+      "title": "Les quatre cas à connaître"
+    },
+    "read": {
+      "title": "Repère les deux familles",
+      "text": "- **Paire collée** : le coin et l’arête se touchent et montrent la même couleur en haut. Éloigne-les, ouvre la place, ramène-les et referme.\n- **Paire séparée** : les couleurs du haut sont différentes. Ouvre la place, glisse la paire dedans, referme.\n\nLes suites pour la gauche sont le miroir de celles pour la droite."
+    },
+    "slots": {
+      "title": "N’apprends pas les mouvements par cœur",
+      "text": "À chaque cas, regarde ce que font le coin et l’arête. Quand tu comprends pourquoi la place s’ouvre et se referme, tu trouves les autres cas toi-même. Fais la croix, cherche seulement ces quatre cas, et finis comme tu sais le faire."
+    },
+    "check": {
+      "question": "Qu’est-ce qu’une paire ?",
+      "a": "Deux arêtes de la même couleur",
+      "b": "Deux coins blancs voisins",
+      "c": "Un coin blanc et l’arête qui porte ses deux autres couleurs",
+      "why": "Les deux pièces ont deux couleurs en commun et vont dans la même colonne."
+    },
+    "train": {
+      "text": "Voir toutes les paires"
+    }
+  },
+  "any-pair": {
+    "title": "F2L : résoudre n’importe quelle paire",
+    "summary": "Ramène chaque cas à l’un des quatre que tu connais.",
+    "steps": {
+      "title": "Toujours le même raisonnement",
+      "text": "1. Trouve un coin blanc et son arête.\n2. Amène les deux dans la couche du haut.\n3. Tiens le coin au-dessus de sa place et regarde de quel côté est le blanc.\n4. Transforme le cas en paire collée ou séparée, puis insère-la.\n\nPour bouger l’arête sans le coin, mets le coin à l’abri : ouvre sa place, tourne la couche du haut, referme."
+    },
+    "different": {
+      "title": "Blanc sur le côté, couleurs différentes en haut",
+      "text": "Le but est une paire séparée. Ici, le coin est mis à l’abri pendant que l’arête bouge, puis l’insertion facile `R U R'` termine."
+    },
+    "same": {
+      "title": "Blanc sur le côté, même couleur en haut",
+      "text": "Le but est une paire collée. Les premiers mouvements amènent le coin à côté de son arête, puis la paire rentre."
+    },
+    "white-up": {
+      "title": "Blanc en haut",
+      "text": "Il faut d’abord tourner le coin pour que le blanc soit sur un côté. Le début `R U2 R'` s’en charge et laisse une paire séparée, que `U'` amène au-dessus de sa place."
+    },
+    "stuck": {
+      "title": "Une pièce est à la mauvaise place",
+      "text": "Si le coin ou l’arête est bloqué dans une colonne, sors-le avec `R U R'` ou `R U' R'`, en le tenant devant à droite. Tu retrouves alors un cas dans la couche du haut."
+    },
+    "stuck-cases": {
+      "title": "Deux exemples"
+    },
+    "tips": {
+      "title": "Pour progresser",
+      "text": "- Fais des résolutions lentes, sans chrono. C’est le seul moyen de comprendre.\n- Commence par la paire la plus facile, pas par la première que tu vois.\n- Quand un cas te bloque à chaque fois, ouvre-le dans la bibliothèque et apprends-le avec le coach."
+    },
+    "train": {
+      "text": "Apprendre les 41 cas"
+    }
+  },
+  "two-look-oll": {
+    "title": "La face jaune en deux étapes",
+    "summary": "Dix algorithmes, et tu en connais déjà deux.",
+    "idea": {
+      "title": "OLL : orienter la dernière couche",
+      "text": "Le but est de rendre le dessus tout jaune, sans regarder les côtés. Il y a 57 cas pour le faire d’un coup. En deux étapes, la croix puis les coins, dix algorithmes suffisent."
+    },
+    "edges": {
+      "title": "D’abord la croix"
+    },
+    "corners": {
+      "title": "Puis les coins",
+      "text": "Compte les coins jaunes sur le dessus.\n\n- **Un seul** : c’est le Sune ou l’Antisune.\n- **Aucun** : H ou Pi.\n- **Deux** : U, T ou L.\n\nRegarde ensuite les autocollants jaunes sur les côtés pour choisir et savoir comment tenir le cube. L’image montre l’angle de départ."
+    },
+    "two-first": {
+      "title": "Apprends d’abord ces deux-là"
+    },
+    "five": {
+      "title": "Puis les cinq autres"
+    },
+    "count": {
+      "title": "Que faire en attendant",
+      "text": "Avec le Sune seul, tu peux déjà finir n’importe quel cas en le répétant. Apprends les autres un ou deux à la fois, et garde le Sune pour le reste."
+    },
+    "check": {
+      "question": "La croix est faite et un seul coin est jaune en haut. Quel cas est-ce ?",
+      "a": "H ou Pi",
+      "b": "Sune ou Antisune",
+      "c": "U, T ou L",
+      "why": "Ce sont les deux cas avec un seul coin jaune. Les côtés permettent de les distinguer."
+    },
+    "train": {
+      "text": "Travailler l’OLL en 2 étapes"
+    }
+  },
+  "two-look-pll": {
+    "title": "La dernière couche en deux étapes",
+    "summary": "Six algorithmes pour tout mettre en place.",
+    "idea": {
+      "title": "PLL : permuter la dernière couche",
+      "text": "Le dessus est jaune, il ne reste que les côtés. D’abord les coins, puis les arêtes.\n\nRegarde les deux coins de chaque côté. Quand ils ont la même couleur, on appelle ça des **phares**."
+    },
+    "corners": {
+      "title": "D’abord les coins"
+    },
+    "edges": {
+      "title": "Puis les arêtes",
+      "text": "Tous les côtés ont maintenant des phares. Cherche un côté où les trois couleurs sont identiques.\n\n- **Il y en a un** : tiens-le derrière, il ne reste que trois arêtes à faire tourner. C’est Ua ou Ub selon le sens.\n- **Il n’y en a pas** : les arêtes s’échangent deux par deux, face à face dans H, entre voisines dans Z."
+    },
+    "edge-cases": {
+      "title": "Les quatre cas d’arêtes"
+    },
+    "check": {
+      "question": "Aucun côté n’a de phares. Quel cas est-ce ?",
+      "a": "Le cas avec des phares sur un côté",
+      "b": "Les coins sont déjà en place",
+      "c": "Le cas en diagonale, sans phare",
+      "why": "Deux coins opposés sont échangés. Si les quatre côtés avaient des phares, les coins seraient finis."
+    },
+    "train": {
+      "text": "Travailler la PLL en 2 étapes"
+    }
+  },
+  "better-pairs": {
+    "title": "Un F2L plus efficace",
+    "summary": "Moins de rotations du cube, plus de choix.",
+    "turns": {
+      "title": "Tourne moins le cube",
+      "text": "Chaque rotation du cube entier casse le rythme et cache des pièces. Apprends à insérer dans la colonne avant sans le tourner : avec des mouvements `R` d’un côté, avec des mouvements `F` de l’autre."
+    },
+    "front": {
+      "title": "Insérer avec la face avant",
+      "text": "Beaucoup font ici `y'` puis `R' U' R`. Avec `F'`, le cube ne bouge pas."
+    },
+    "back": {
+      "title": "Insérer derrière",
+      "text": "Les mêmes insertions faciles existent pour les places de derrière. Derrière à droite, `R' U' R` remplace `R U R'`. Derrière à gauche, c’est `L U L'`. Travaille-les jusqu’à ne plus avoir besoin de tourner le cube."
+    },
+    "sledge": {
+      "title": "Une deuxième façon pour le même cas",
+      "text": "Connaître deux solutions permet de choisir celle qui convient à ta prise ou qui prépare la suite."
+    },
+    "sledgehammer": {
+      "title": "Le sledgehammer",
+      "text": "Il résout le même cas que `U R U' R'`. Il agit aussi autrement sur les arêtes jaunes du haut, ce qui peut éviter un mauvais cas ensuite."
+    },
+    "order": {
+      "title": "Choisis tes paires",
+      "text": "- D’abord celles dont les deux pièces sont déjà en haut.\n- Ensuite celles qui libèrent une pièce bloquée.\n- Remplis tôt les places de derrière : tu verras mieux celles de devant à la fin."
+    },
+    "check": {
+      "question": "Qu’est-ce qui coûte en général le plus de temps en F2L ?",
+      "a": "Les pauses et les rotations du cube",
+      "b": "Un mouvement de trop dans une insertion",
+      "c": "La couleur de la croix",
+      "why": "Un mouvement de plus prend une fraction de seconde. Chercher une paire prend souvent une seconde entière."
+    },
+    "train": {
+      "text": "Revoir les paires"
+    }
+  },
+  "look-ahead": {
+    "title": "Voir le coup d’après",
+    "summary": "La clé pour aller plus vite sans tourner plus vite.",
+    "pause": {
+      "title": "Où se perd le temps",
+      "text": "Filme une résolution ou écoute-la : des mouvements, un silence, des mouvements, un silence. Les silences, c’est quand tu cherches la paire suivante. Anticiper, ce qu’on appelle le look-ahead, c’est la chercher **pendant** la paire en cours."
+    },
+    "slow": {
+      "title": "Ralentis pour ne plus t’arrêter",
+      "text": "Fais des résolutions à mi-vitesse, avec une seule règle : ne jamais t’arrêter. Si tu t’arrêtes, tu vas encore trop vite. Cinq à dix résolutions comme ça à chaque séance valent mieux que cinquante rapides."
+    },
+    "where": {
+      "title": "Où regarder",
+      "text": "Une fois la paire reconnue, tes mains peuvent la finir seules. Quitte-la des yeux et cherche un coin ou une arête de la suivante. Commence par une pièce, puis trouve sa partenaire."
+    },
+    "cross-to-pair": {
+      "title": "De la croix à la première paire",
+      "text": "C’est souvent la plus longue pause. Pendant l’inspection, quand tu sais prévoir la croix, suis un coin de plus et devine où il sera une fois la croix finie."
+    },
+    "check": {
+      "question": "Pendant que tu insères une paire, où regardes-tu ?",
+      "a": "Cette paire, pour être sûr",
+      "b": "Les pièces de la paire suivante",
+      "c": "Le chrono",
+      "why": "Si tu dois surveiller l’insertion, ralentis ou répète-la jusqu’à ce que tes mains la fassent seules."
+    },
+    "timer": {
+      "text": "Faire des résolutions lentes"
+    }
+  },
+  "full-pll": {
+    "title": "Toutes les PLL",
+    "summary": "Les 21 cas, et comment les reconnaître.",
+    "why": {
+      "title": "Commence par la PLL, avant l’OLL",
+      "text": "Il y a 21 cas, contre 57 pour l’OLL, et tu en connais au moins quatre. La PLL complète t’économise une étape entière dans presque toutes tes résolutions."
+    },
+    "signs": {
+      "title": "Trois signes à repérer",
+      "text": "- **Phares** : deux coins de la même couleur sur un côté.\n- **Paire** : un coin et l’arête à côté, de la même couleur.\n- **Barre** : un côté avec trois fois la même couleur.\n\nDeux côtés voisins suffisent presque toujours pour connaître le cas. Habitue-toi à ne pas tourner le cube pour vérifier."
+    },
+    "bars": {
+      "title": "Avec une barre ou des phares"
+    },
+    "no-lights": {
+      "title": "Sans aucun phare"
+    },
+    "order": {
+      "title": "Les distinguer, et dans quel ordre les apprendre",
+      "text": "- **Une barre et des paires** : Ja ou Jb. **Une barre seule** : F.\n- **Des phares avec une paire de chaque côté** : T.\n- **Aucun phare, deux paires qui se touchent** : V. **Deux paires éloignées** : Y. **Une paire sur les quatre côtés** : Na ou Nb. **Rien du tout** : E.\n- **Des phares sur un côté et peu de paires** : A, R ou G.\n\nCommence par J, T et Y, qui reprennent des suites que tu connais. Puis A, F et R. Garde G, V, N et E pour la fin."
+    },
+    "auf": {
+      "title": "Le dernier tour",
+      "text": "Après l’algorithme, il reste souvent un tour de la couche du haut. Essaie de le connaître avant d’avoir fini, en regardant où va un coin."
+    },
+    "check": {
+      "question": "Aucun côté n’a de phares. Quel cas est possible ?",
+      "a": "T",
+      "b": "Ja",
+      "c": "Y",
+      "why": "Sans phare, deux coins opposés sont échangés : Y, V, Na, Nb ou E."
+    },
+    "train": {
+      "text": "Apprendre la PLL complète"
+    }
+  },
+  "full-oll": {
+    "title": "Toutes les OLL",
+    "summary": "57 cas, par petits groupes.",
+    "when": {
+      "title": "Quand s’y mettre",
+      "text": "Quand la PLL est solide et que tes paires s’enchaînent. Avant ça, le temps passé sur le F2L rapporte plus. Tu connais déjà les sept cas où la croix est faite, il en reste donc 50."
+    },
+    "groups": {
+      "title": "Trie par forme",
+      "text": "Regarde d’abord les **arêtes** jaunes : un point (8 cas), une ligne ou un L (42 cas), ou la croix (7 cas). Regarde ensuite la forme dessinée avec les coins : carré, poisson, T, P, éclair. La bibliothèque est rangée comme ça."
+    },
+    "triggers": {
+      "title": "Commence par des suites que tu connais"
+    },
+    "learn": {
+      "title": "Un rythme qui tient",
+      "text": "- Un ou deux nouveaux cas par jour, pas plus. Le coach les fait revenir au bon moment.\n- Apprends un cas avec son miroir ou son inverse : la moitié du travail est déjà faite.\n- Pour un cas que tu ne connais pas encore, continue en deux étapes. Tu ne perds rien.\n- Finis par les points : ils sont rares et ont les algorithmes les plus longs."
+    },
+    "check": {
+      "question": "Que regardes-tu en premier pour reconnaître une OLL ?",
+      "a": "Les couleurs des côtés",
+      "b": "La forme des arêtes jaunes",
+      "c": "Le centre blanc",
+      "why": "Les arêtes partagent les 57 cas en trois groupes, et les coins finissent le choix."
+    },
+    "train": {
+      "text": "Apprendre l’OLL complète"
+    }
+  },
+  "beyond": {
+    "title": "Au-delà de CFOP",
+    "summary": "Bien s’entraîner, analyser, et choisir la suite.",
+    "practice": {
+      "title": "Une séance utile",
+      "text": "En une demi-heure :\n\n1. Cinq minutes de révision d’algorithmes.\n2. Dix minutes sur un seul point faible : croix, paires ou anticipation.\n3. Quinze minutes de résolutions chronométrées, sans juger chaque temps.\n\nRegarde ta moyenne de 12 plutôt que ton record. C’est elle qui montre tes progrès."
+    },
+    "sets": {
+      "title": "Plus d’algorithmes, seulement si ça aide",
+      "text": "- **COLL** : oriente et place les coins d’un coup quand la croix est déjà là.\n- **Winter Variation** : oriente les coins en insérant la dernière paire.\n- **ZBLL** : finit toute la dernière couche d’un coup quand la croix est là. Il y a près de 500 cas, pour les très motivés.\n\nCes séries font gagner peu par rapport à un bon F2L. Beaucoup de cubeurs très rapides n’en utilisent qu’une partie."
+    },
+    "analyse": {
+      "title": "Analyse tes résolutions",
+      "text": "Reprends un mélange raté et résous-le à nouveau, lentement. Cherche une croix plus courte, une autre première paire, une rotation à éviter. Regarde ensuite comment un cubeur plus rapide résout le même genre de mélange."
+    },
+    "level": {
+      "title": "Les paliers sont normaux",
+      "text": "Les temps stagnent pendant des semaines, puis descendent. Dans ces moments, change d’exercice plutôt que d’ajouter des heures : résolutions lentes, croix seule, ou quelques jours de pause."
+    },
+    "stats": {
+      "text": "Voir mes statistiques"
+    }
+  },
+  "the-2x2": {
+    "title": "Découvrir le 2x2",
+    "summary": "Rien que des coins, et aucun centre pour t’aider.",
+    "pieces": {
+      "title": "Huit coins",
+      "text": "Le 2x2 n’a ni centre ni arête : ce sont huit coins à trois couleurs. Les couleurs sont disposées comme sur le 3x3 : blanc en face du jaune, vert en face du bleu, rouge en face de l’orange.\n\nSans centre, aucun côté n’a de couleur fixée. Ce sont **les coins** déjà placés qui te disent quelle couleur va où."
+    },
+    "moves": {
+      "title": "Trois faces suffisent",
+      "text": "Les mouvements ont les mêmes noms que sur le 3x3 : `R` à droite, `U` en haut, `F` devant. La lettre seule tourne dans le sens des aiguilles d’une montre, l’apostrophe dans l’autre sens, le 2 est un demi-tour. `y` tourne tout le cube."
+    },
+    "try": {
+      "title": "Essaie chaque mouvement",
+      "text": "Appuie sur un mouvement pour le voir, et fais-le en même temps sur ton cube."
+    },
+    "check": {
+      "question": "Comment sais-tu quelle couleur va sur un côté ?",
+      "a": "En regardant les coins déjà placés",
+      "b": "En regardant le centre",
+      "c": "On choisit pour chaque coin",
+      "why": "Il n’y a pas de centre, donc le premier coin que tu places fixe toutes les couleurs."
+    }
+  },
+  "first-layer": {
+    "title": "La première couche",
+    "summary": "Quatre coins blancs, avec une seule suite.",
+    "start": {
+      "title": "Choisis un premier coin",
+      "text": "Prends un coin avec du blanc et mets-le en bas à gauche, le blanc en dessous. C’est ton repère. On place maintenant les trois autres autour de lui, dans la même couche.\n\nAmène un autre coin blanc dans la couche du haut, juste au-dessus de sa place, et tiens-le **devant à droite**. Répète ensuite `R U R' U'` jusqu’à ce qu’il soit rentré, le blanc en dessous."
+    },
+    "right": {
+      "title": "Le blanc à droite",
+      "text": "Une seule fois suffit."
+    },
+    "up": {
+      "title": "Le blanc en haut",
+      "text": "Trois fois."
+    },
+    "front": {
+      "title": "Le blanc devant",
+      "text": "Cinq fois. C’est long, mais il n’y a rien de nouveau à retenir."
+    },
+    "match": {
+      "title": "Vérifie les côtés",
+      "text": "Le blanc en dessous ne suffit pas : deux coins voisins doivent montrer **la même couleur** sur le côté qu’ils partagent. S’ils ne correspondent pas, ce coin va ailleurs dans la couche."
+    },
+    "stuck": {
+      "title": "Un coin est mal placé",
+      "text": "Tiens-le devant à droite et fais `R U R' U'` une fois. Il remonte dans la couche du haut, et tu peux le placer comme d’habitude."
+    },
+    "check": {
+      "question": "Deux coins blancs sont côte à côte en bas. Comment sais-tu qu’ils sont bien placés ?",
+      "a": "Le blanc est en dessous, ça suffit",
+      "b": "Ils montrent deux couleurs différentes sur le côté",
+      "c": "Le blanc est en dessous et ils montrent la même couleur sur le côté qu’ils partagent",
+      "why": "Sinon, tu aurais une face blanche, mais pas une couche résolue."
+    }
+  },
+  "yellow-face": {
+    "title": "La face jaune",
+    "summary": "Une seule suite, le Sune, une à trois fois.",
+    "sune": {
+      "title": "Le Sune",
+      "text": "Le blanc est en dessous. On rend maintenant le dessus tout jaune, sans regarder les côtés pour l’instant. Une seule suite fait tout le travail."
+    },
+    "one": {
+      "title": "Un seul coin jaune en haut",
+      "text": "Ici, le coin jaune est **devant à gauche**. Le Sune finit la face d’un coup. Si elle n’est pas finie, tu étais dans le cas miroir : compte à nouveau et continue."
+    },
+    "rule": {
+      "title": "Comment tenir le cube",
+      "text": "Compte les coins jaunes sur le dessus, tourne la couche du haut, puis fais le Sune :\n\n- **Un seul** : mets ce coin devant à gauche.\n- **Aucun** : mets devant à gauche un coin dont le jaune regarde **à gauche**.\n- **Deux** : mets devant à gauche un coin dont le jaune **te regarde**.\n\nCompte à nouveau après chaque Sune. Il en faut trois au plus."
+    },
+    "check": {
+      "question": "Deux coins sont jaunes en haut. Que mets-tu devant à gauche ?",
+      "a": "L’un des deux coins jaunes",
+      "b": "Un coin dont le jaune te regarde",
+      "c": "Un coin dont le jaune regarde à gauche",
+      "why": "Après ce Sune, un seul coin est jaune en haut, et tu connais ce cas."
+    }
+  },
+  "last-corners": {
+    "title": "Les derniers coins",
+    "summary": "Une dernière suite et le 2x2 est résolu.",
+    "lights": {
+      "title": "Cherche des phares",
+      "text": "Le dessus est jaune. Regarde la couche du haut sur chaque côté : deux autocollants de la même couleur forment des **phares**.\n\nSi les quatre côtés en ont, tourne la couche du haut et c’est fini."
+    },
+    "swap": {
+      "title": "Des phares sur un côté",
+      "text": "Tiens-les **à gauche** et fais cette suite. Tourne ensuite la couche du haut pour l’aligner."
+    },
+    "none": {
+      "title": "Aucun phare",
+      "text": "Fais la suite une fois, de n’importe quel côté. Des phares apparaissent. Mets-les à gauche et recommence."
+    },
+    "done": {
+      "title": "Tu sais résoudre le 2x2",
+      "text": "Recommence jusqu’à ne plus avoir besoin des leçons, puis chronomètre-toi. Quand il te faut moins de trente secondes, passe à la méthode Ortega."
+    },
+    "timer": {
+      "text": "Chronométrer mes premières résolutions"
+    }
+  },
+  "one-face": {
+    "title": "Une face, pas une couche",
+    "summary": "Le début de la méthode Ortega.",
+    "idea": {
+      "title": "En faire moins pour aller plus vite",
+      "text": "Dans la méthode débutant, les côtés de la première couche doivent correspondre. Avec Ortega, on veut seulement **une couleur sur une face**, sans regarder les côtés. Ça demande environ deux fois moins de mouvements."
+    },
+    "build": {
+      "title": "Construis la face",
+      "text": "1. Cherche la couleur qui a déjà deux ou trois autocollants ensemble.\n2. Mets ces coins en dessous.\n3. Amène les autres avec des suites courtes : `R U R'`, `R U' R'`, `F' U' F`.\n\nTu n’es pas obligé de commencer par le blanc : prends la face la plus facile. S’habituer à plusieurs couleurs vaut le coup."
+    },
+    "plan": {
+      "title": "Prévois-la dans ta tête",
+      "text": "Une face est assez courte pour être prévue en entier pendant l’inspection. Cherche-la, fais-la les yeux fermés, puis vérifie. C’est le meilleur exercice de 2x2 à ce niveau."
+    },
+    "check": {
+      "question": "Avec Ortega, les côtés de la première face doivent-ils correspondre ?",
+      "a": "Oui, toujours",
+      "b": "Non, seule la couleur de la face compte",
+      "c": "Seulement sur deux côtés",
+      "why": "La dernière étape met les deux couches en place en même temps."
+    }
+  },
+  "ortega-oll": {
+    "title": "Ortega : la face opposée",
+    "summary": "Sept algorithmes courts.",
+    "idea": {
+      "title": "Orienter d’un coup",
+      "text": "La première face est en dessous. Finis maintenant la couleur opposée sur le dessus. Au lieu de répéter le Sune, il y a un algorithme pour chacun des sept cas."
+    },
+    "all": {
+      "title": "Les sept cas"
+    },
+    "tips": {
+      "title": "Reconnais-les vite",
+      "text": "Compte les coins déjà bons sur le dessus.\n\n- **Un seul** : Sune ou Antisune.\n- **Deux** : U, T ou L.\n- **Aucun** : Pi ou H.\n\nRegarde ensuite les autocollants des côtés pour les distinguer. Tu les connais peut-être du 3x3, où ils portent les mêmes noms."
+    },
+    "train": {
+      "text": "Apprendre ces cas"
+    }
+  },
+  "ortega-pbl": {
+    "title": "Ortega : les deux couches à la fois",
+    "summary": "Cinq algorithmes pour finir.",
+    "idea": {
+      "title": "Placer les huit coins",
+      "text": "Les deux faces ont leur couleur. Dans chaque couche, il y a trois possibilités :\n\n- **Résolue** : les quatre côtés ont deux autocollants identiques.\n- **Voisins échangés** : un seul côté en a. C’est une barre.\n- **Opposés échangés** : aucun côté n’en a.\n\nEn tout, ça fait cinq cas."
+    },
+    "all": {
+      "title": "Les cinq cas"
+    },
+    "bars": {
+      "title": "Tiens-le dans le bon sens",
+      "text": "L’image montre les deux couches : la rangée extérieure est la couche du bas. Tourne la couche du haut et celle du bas séparément pour amener les barres là où l’image les montre.\n\nSi la couche résolue est en haut, retourne le cube."
+    },
+    "check": {
+      "question": "Aucun côté n’a de barre, ni en haut ni en bas. Quel algorithme fais-tu ?",
+      "a": "`R2 F2 R2`",
+      "b": "Le Sune",
+      "c": "Aucun, c’est résolu",
+      "why": "Deux coins opposés sont échangés dans les deux couches. Trois mouvements suffisent."
+    },
+    "train": {
+      "text": "Apprendre ces cas"
+    }
+  },
+  "cll": {
+    "title": "CLL",
+    "summary": "Finir en un algorithme après une couche complète.",
+    "idea": {
+      "title": "Un algorithme au lieu de deux",
+      "text": "Si la première **couche** est résolue, côtés compris, tu peux orienter et placer les quatre derniers coins d’un coup. C’est la CLL : une quarantaine de cas."
+    },
+    "read": {
+      "title": "Lire un cas",
+      "text": "1. Reconnais la forme du dessus, comme avec Ortega : Sune, Antisune, U, T, L, Pi ou H.\n2. Compare les couleurs des côtés : lesquelles sont identiques, lesquelles sont opposées, comme le rouge et l’orange.\n\nTiens toujours la forme dans le même sens, pour regarder toujours les mêmes autocollants."
+    },
+    "order": {
+      "title": "Dans quel ordre",
+      "text": "Apprends une forme à la fois : ses cas se ressemblent, et tu les compareras plus facilement. Commence par Sune, dont tu connais le premier cas, puis Antisune. Tant que tu ne connais pas un cas, continue avec Ortega."
+    },
+    "check": {
+      "question": "Quand peux-tu faire une CLL ?",
+      "a": "Dès qu’une face est d’une seule couleur",
+      "b": "À tout moment",
+      "c": "Quand une couche complète est résolue, côtés compris",
+      "why": "Si seule la face est faite, il faut un algorithme EG ou Ortega."
+    },
+    "train": {
+      "text": "Apprendre les CLL"
+    }
+  },
+  "eg": {
+    "title": "EG-1 et EG-2",
+    "summary": "La même fin, même quand la première couche n’est pas en place.",
+    "idea": {
+      "title": "D’une face à la fin",
+      "text": "Avec EG, tu pars d’une simple **face**, comme avec Ortega, et tu finis tout en un algorithme.\n\n- **CLL** : la première couche est résolue.\n- **EG-1** : deux coins voisins y sont échangés.\n- **EG-2** : deux coins opposés y sont échangés."
+    },
+    "odds": {
+      "title": "Laquelle d’abord",
+      "text": "Quand tu fais une face sans regarder les côtés, tu tombes sur EG-1 environ deux fois sur trois, et sur CLL ou EG-2 une fois sur six chacune. EG-1 est donc de loin la plus utile."
+    },
+    "learn": {
+      "title": "Sers-toi de ce que tu sais",
+      "text": "Les formes du dessus sont les mêmes qu’en CLL et se reconnaissent de la même façon. Apprends EG-1 forme par forme. Pour les cas que tu ne connais pas, Ortega marche toujours."
+    },
+    "train": {
+      "text": "Voir les cas EG-1"
+    }
+  },
+  "inspection": {
+    "title": "Prévoir toute la résolution",
+    "summary": "À haut niveau, le 2x2 se gagne avant le premier mouvement.",
+    "layer": {
+      "title": "Trouve plusieurs solutions",
+      "text": "En 15 secondes, ne prends pas la première face que tu vois. Compare deux ou trois couleurs, et choisis le départ qui mène à un cas que tu connais bien."
+    },
+    "predict": {
+      "title": "Suis les quatre autres coins",
+      "text": "Une fois le départ choisi, suis dans ta tête où vont les coins du haut et comment ils se tournent. Devine d’abord la forme : Sune, T, Pi. Puis le cas exact. Toute la résolution est alors connue avant de commencer, ce que les cubeurs appellent « one-look »."
+    },
+    "practice": {
+      "title": "Exerce-toi sans chrono",
+      "text": "1. Prends un mélange, sans limite de temps.\n2. Prévois la face et devine la forme du dessus.\n3. Fais la face, et vérifie.\n\nCommence par des faces en trois ou quatre mouvements. N’accélère que si tu as raison plus d’une fois sur deux."
+    },
+    "timer": {
+      "text": "M’exercer sur des mélanges"
+    }
+  }
+}

@@ -4,11 +4,12 @@
     "label": "Main menu",
     "coach": "Coach",
     "timer": "Timer",
-    "algs": "Algorithms",
+    "algs": "Algs",
     "train": "Practice",
-    "stats": "Statistics",
+    "stats": "Stats",
     "settings": "Settings",
-    "puzzle": "Cube"
+    "puzzle": "Cube",
+    "learn": "Learn"
   },
   "welcome": {
     "title": "Where are you with the {{puzzle}}?",
@@ -19,7 +20,7 @@
     "333": {
       "new": {
         "title": "I can't solve it yet",
-        "text": "Start with a guide to your first solve."
+        "text": "We start with your first solve, step by step."
       },
       "beginner": {
         "title": "I solve it layer by layer",
@@ -36,8 +37,8 @@
     },
     "222": {
       "new": {
-        "title": "I solve it like a small 3x3, or not yet",
-        "text": "Start with the Ortega method: 12 algorithms in all."
+        "title": "I can’t solve it yet",
+        "text": "We start with your first solve, in four short lessons."
       },
       "ortega": {
         "title": "I know Ortega",
@@ -46,13 +47,17 @@
       "cll": {
         "title": "I know CLL",
         "text": "Add EG-1, then EG-2."
+      },
+      "layers": {
+        "title": "I solve it layer by layer, like a small 3x3",
+        "text": "We move on to the Ortega method: 12 algorithms in all."
       }
     }
   },
   "stages": {
     "first-solve": {
       "title": "Your first solve",
-      "text": "Read the guide with a cube in hand, at your own pace. It is in English for now."
+      "text": "Learn it step by step, with a cube in hand. Each lesson has positions to practise on."
     },
     "f2l-basics": {
       "title": "F2L: first pairs",
@@ -97,9 +102,14 @@
     "eg2": {
       "title": "EG-2",
       "text": "Same idea when the first layer has a diagonal swap."
+    },
+    "first-solve-2x2": {
+      "title": "Your first solve",
+      "text": "Four short lessons, with two sequences to remember."
     }
   },
   "today": {
+    "canDo": "I can do it",
     "title": "Today",
     "finished": "Done for today",
     "reviews_zero": "No reviews due",
@@ -114,7 +124,8 @@
     "solvesText": "To use it all in real conditions.",
     "start": "Start the session",
     "toTimer": "Go to the timer",
-    "more": "Solve some more"
+    "more": "Solve some more",
+    "openCourse": "Open the course"
   },
   "advice": {
     "start": "Let's start with your first session. It only takes a few minutes.",
@@ -131,12 +142,8 @@
     "learned": "{{n}} of {{total}} learned",
     "see": "See the cases",
     "work": "Work on this now",
-    "level": "Change my level"
-  },
-  "guide": {
-    "open": "Open the guide",
-    "read": "Guide (in English)",
-    "done": "I can do it"
+    "level": "Change my level",
+    "lesson": "Lesson"
   },
   "session": {
     "done": "Session finished",
@@ -200,6 +207,14 @@
     "2x2-oll": "Look at the yellow stickers on top, then on the sides. The bottom face is white.",
     "2x2-solved": "Look at the yellow stickers, then the colours on the sides. An outer row, when there is one, is the bottom layer."
   },
+  "trainTabs": {
+    "label": "Kind of training",
+    "algs": "Algorithms",
+    "quiz": "Recognition",
+    "cross": "Cross",
+    "f2l": "F2L",
+    "lookahead": "Look-ahead"
+  },
   "train": {
     "title": "Free practice",
     "set": "Algorithms",
@@ -219,9 +234,48 @@
     "tryAll": "Practise all cases",
     "toCoach": "Learn with the coach"
   },
+  "quiz": {
+    "title": "Recognition quiz",
+    "text": "A case shows up, seen from any side. Tell which one it is, as fast as you can.",
+    "kind": "Answer",
+    "kinds": {
+      "name": "Give the name",
+      "alg": "Give the algorithm"
+    },
+    "count_one": "{{count}} question. Cases you miss or find slowly come back more often.",
+    "count_other": "{{count}} questions. Cases you miss or find slowly come back more often.",
+    "start": "Start",
+    "stop": "Stop",
+    "progress": "Quiz progress",
+    "ask": {
+      "name": "Which case is this?",
+      "alg": "Which algorithm solves this case?"
+    },
+    "picture": "The case to recognise",
+    "unknown": "I don't know",
+    "right": "Right in {{time}} s",
+    "wrong": "It was {{name}}",
+    "answer": "The right answer",
+    "yours": "Your answer",
+    "next": "Continue",
+    "done": "Quiz finished",
+    "score": "Right answers",
+    "scoreValue": "{{n}} out of {{total}}",
+    "time": "Usual time",
+    "seconds": "{{time}} s",
+    "before": "{{time}} s before this quiz",
+    "revisit": "To go over",
+    "revisitText": "The cases you missed, then those that took you much longer than the others.",
+    "perfect": "No missed or slow case. You can move on to a bigger set.",
+    "again": "Take another quiz",
+    "redo_one": "Practise this case again",
+    "redo_other": "Practise these {{count}} cases again",
+    "change": "Change set"
+  },
   "algs": {
     "sets": "Sets",
     "train": "Practise this set",
+    "quiz": "Recognise the cases",
     "allKnown": "I already know them all",
     "confirmKnown_one": "Mark {{count}} case as known? It will come back for a check this week.",
     "confirmKnown_other": "Mark {{count}} cases as known? They will come back for a check this week.",
@@ -384,7 +438,8 @@
     "confirmDelete": "Delete {{time}}?",
     "solves_one": "{{count}} solve",
     "solves_other": "{{count}} solves",
-    "showMore": "Show more"
+    "showMore": "Show more",
+    "replay": "Replay in 3D"
   },
   "sessions": {
     "label": "Session",
@@ -467,5 +522,239 @@
   "notFound": {
     "title": "This page does not exist",
     "back": "Back to the coach"
+  },
+  "steps": {
+    "only3x3": "This training is for the 3x3.",
+    "switch": "Switch to the 3x3",
+    "colour": "Cross colour",
+    "colours": {
+      "white": "White",
+      "yellow": "Yellow",
+      "green": "Green",
+      "blue": "Blue",
+      "red": "Red",
+      "orange": "Orange"
+    },
+    "hold": "Once scrambled, turn the cube: {{bottom}} at the bottom, {{front}} in front.",
+    "any": "Random",
+    "show": "Show a solution",
+    "watch": "Watch in 3D",
+    "peeked": "You looked at the solution, so this time will not be saved.",
+    "next": "Next",
+    "delete": "Delete this time",
+    "last5": "Average of 5",
+    "best": "Best",
+    "count": "Tries",
+    "levelUp": "You are comfortable at this level: your latest times are around {{time}} s.",
+    "levelUpButton": "Go to the next level",
+    "cross": {
+      "title": "The cross",
+      "text": "Take your time to plan the whole cross before you start, then do it without stopping. Begin with short ones.",
+      "level": "Moves needed",
+      "solution_one": "Can be done in {{count}} move",
+      "solution_other": "Can be done in {{count}} moves",
+      "others": "Other solutions just as short",
+      "stop": "Stop the timer when the cross is done"
+    },
+    "f2l": {
+      "title": "F2L",
+      "text": "The cross is already done. Insert the pairs with as few pauses as you can between them.",
+      "level": "Pairs to insert",
+      "splits": "Time each pair",
+      "splitsText": "Press once after each pair. The last one stops the timer.",
+      "stop": "Stop the timer when the pairs are in",
+      "now": "Pair {{n}} of {{total}}: press when it is in",
+      "solution": "An example solution",
+      "solutionText": "With the algorithms of your library. It is not the only good way.",
+      "pair": "Pair {{n}}",
+      "rescue": "Take out a badly placed piece",
+      "slowest": "Your slowest pair is number {{n}}. Look for its pieces while you insert the one before."
+    },
+    "lookahead": {
+      "title": "Look-ahead with a metronome",
+      "text": "Do one move per beat and never stop. Your hands are slow on purpose: while they turn, your eyes already look for the next pair.",
+      "tempo": "Tempo",
+      "slower": "Slower",
+      "faster": "Faster",
+      "perMinute": "beats per minute",
+      "start": "Start",
+      "startHint": "Four beats to get ready, then go",
+      "ready": "Get ready",
+      "stop": "Press anywhere when the pairs are in",
+      "ask": "How many times did you have to stop and search?",
+      "pauses": {
+        "none": "Never",
+        "some": "1 or 2 times",
+        "many": "More often"
+      },
+      "result": {
+        "none": "Well done. A little faster now: {{bpm}}.",
+        "some": "This is the right speed to improve. Staying at {{bpm}}.",
+        "many": "Still too fast to look ahead. Slowing down: {{bpm}}."
+      },
+      "beats_one": "{{count}} beat",
+      "beats_other": "{{count}} beats",
+      "bestTempo": "Best tempo without stopping"
+    }
+  },
+  "cube": {
+    "title": "3D cube",
+    "lead": "See how to solve any scramble step by step, or replay one of your own solves.",
+    "scramble": "Scramble",
+    "hold": "White on top, green in front.",
+    "apply": "Use",
+    "random": "Random scramble",
+    "paint": "Enter my cube's colours",
+    "badScramble": {
+      "333": "I can't read these moves. Use U, R, F, D, L, B, with ' or 2.",
+      "222": "I can't read these moves. On a 2x2, use U, R, F, D, L, B, with ' or 2."
+    },
+    "solved": "This cube is already solved.",
+    "searching": "Looking for a solution…",
+    "failed": "The solution could not be found. Try again, or use another scramble.",
+    "retry": "Try again",
+    "mode": "What to watch",
+    "modes": {
+      "method": "Step by step",
+      "short": "Short",
+      "own": "My solve"
+    },
+    "methodText": {
+      "333": "The usual method, with the algorithms you chose in the library.",
+      "222": "The Ortega method, with the algorithms you chose in the library."
+    },
+    "shortText": {
+      "333": "Few moves, but not something you would find by hand: good for checking a position, not for learning.",
+      "222": "No solution has fewer moves than this one."
+    },
+    "firstColour": {
+      "333": "Cross colour",
+      "222": "First face"
+    },
+    "lastLayer": "Last layer",
+    "looks": {
+      "four": "4 steps",
+      "two": "2 steps"
+    },
+    "colours": {
+      "white": "White",
+      "yellow": "Yellow",
+      "green": "Green",
+      "blue": "Blue",
+      "red": "Red",
+      "orange": "Orange"
+    },
+    "steps": {
+      "cross": "Cross",
+      "pair": "Pair",
+      "eoll": "Top cross",
+      "oll": "OLL",
+      "cpll": "Corners",
+      "pll": "PLL",
+      "face": "First face",
+      "pbl": "Both layers",
+      "auf": "Last turn",
+      "rest": "Other moves",
+      "all": "Solution"
+    },
+    "turns_one": "{{count}} move",
+    "turns_other": "{{count}} moves",
+    "speed": "{{tps}} moves per second",
+    "goTo": "Go to {{move}}",
+    "ownLabel": "Your moves",
+    "ownHelp": "Write the moves you did, or tap them below. The cube follows, and the solve is cut into steps.",
+    "ownEmpty": "Your moves will show up here, step by step.",
+    "ownSolved": "Solved.",
+    "ownUnsolved": "The cube is not solved after these moves.",
+    "ownBad": "I can't read some of these moves.",
+    "saved": "Kept with your solve of {{time}}.",
+    "keypad": "Moves",
+    "erase": "Erase the last move",
+    "clear": "Clear all",
+    "painter": {
+      "title": "Your cube's colours",
+      "text": {
+        "333": "Hold your cube with the white centre on top and the green one in front. Pick a colour, then tap the squares.",
+        "222": "Hold your cube as you like, without turning it as you go. Pick a colour, then tap the squares."
+      },
+      "palette": "Colour",
+      "square": "{{face}}, square {{n}}: {{colour}}",
+      "blank": "empty",
+      "done": "Solve this cube",
+      "cancel": "Cancel",
+      "faces": {
+        "U": "Top",
+        "D": "Bottom",
+        "F": "Front",
+        "B": "Back",
+        "R": "Right",
+        "L": "Left"
+      },
+      "errors": {
+        "missing": "Some squares are still empty.",
+        "piece": "The outlined piece does not exist on a cube. Check its colours.",
+        "double": "The outlined pieces are the same one. Check their colours.",
+        "twist": "This cube cannot be solved: a corner is twisted on itself. Check the colours, or twist the corner back.",
+        "flip": "This cube cannot be solved: an edge is flipped. Check the colours, or take the edge out and flip it.",
+        "swap": "This cube cannot be solved: two pieces are swapped. Check the colours."
+      }
+    },
+    "total_one": "Total: {{count}} move",
+    "total_other": "Total: {{count}} moves"
+  },
+  "course": {
+    "title": "Learn the {{puzzle}}",
+    "lead": "Short lessons to follow with a cube in hand, from the first solve to advanced methods.",
+    "start": "Start:",
+    "continue": "Continue:",
+    "finished": "Finished",
+    "back": "All lessons",
+    "nav": "Lessons",
+    "place": "{{puzzle}} · {{level}} · lesson {{n}} of {{total}}",
+    "next": "Got it, next lesson",
+    "end": "Got it, finish the course",
+    "previous": "Previous lesson",
+    "play": "Play in 3D",
+    "quiz": "Quick check",
+    "right": "That’s right.",
+    "wrong": "Not quite, try another answer.",
+    "levels": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "about": {
+      "333": {
+        "beginner": "Solve the whole cube, one step at a time.",
+        "intermediate": "Move to CFOP, the method most fast cubers use.",
+        "advanced": "Fewer pauses, more algorithms, better choices."
+      },
+      "222": {
+        "beginner": "Solve the 2x2 with two sequences.",
+        "intermediate": "The Ortega method: a face, then two short algorithms.",
+        "advanced": "Finish in one algorithm and plan it during inspection."
+      }
+    },
+    "drill": {
+      "title": "Your turn",
+      "text": "Do these moves on a solved cube, yellow on top and green in front. You land right at this step.",
+      "show": "Show me how",
+      "again": "Another position",
+      "turnCube": "Turn the whole cube:",
+      "turnTop": "Turn the top layer:",
+      "times_one": "{{count}} time",
+      "times_other": "{{count}} times",
+      "goal": {
+        "corners": "Goal: finish the white layer without breaking the cross.",
+        "middle": "Goal: finish the second layer.",
+        "yellow-cross": "Goal: make the yellow cross on top.",
+        "yellow-edges": "Goal: match the four yellow edges with the sides.",
+        "corner-place": "Goal: bring each corner to its place, even if it is twisted.",
+        "corner-twist": "Goal: twist the last corners and finish the cube.",
+        "2x2-layer": "Goal: finish the white layer.",
+        "2x2-orient": "Goal: make the top face all yellow.",
+        "2x2-permute": "Goal: put the last corners in place and finish."
+      }
+    }
   }
 }

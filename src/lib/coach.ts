@@ -1,4 +1,5 @@
 import { getSet, type AlgCase, type Puzzle, type SetId } from '../algs/catalog.ts';
+import { getLesson, type Level } from '../courses/courses.ts';
 import type { Attempt, CaseProgress, Solve } from './db.ts';
 import { isDue, masteryOf } from './review.ts';
 import { averageOf } from './stats.ts';
@@ -6,31 +7,32 @@ import { finalTime, startOfDay } from './time.ts';
 
 export interface Stage {
   id: string;
-  /** Set to learn from. A stage without one is a written guide to read. */
+  /** Set to learn from. A stage without one is the beginner course. */
   set?: SetId;
   /** Only these groups of the set. */
   groups?: string[];
-  /** Page of the written guides that goes with this stage. */
-  guide?: string;
+  /** Lesson that explains this stage. */
+  lesson?: string;
 }
 
 /** What to learn, in order. Titles and descriptions are in the translations under "stages". */
 export const ROADMAP: Record<Puzzle, Stage[]> = {
   '333': [
-    { id: 'first-solve', guide: 'beginner-method' },
-    { id: 'f2l-basics', set: 'f2l', groups: ['free-pairs'], guide: 'beginner-cfop/intuitive-f2l' },
-    { id: 'oll2', set: 'oll2', guide: 'beginner-cfop/look-oll' },
-    { id: 'pll2', set: 'pll2', guide: 'beginner-cfop/look-pll' },
-    { id: 'f2l', set: 'f2l' },
-    { id: 'pll', set: 'pll' },
-    { id: 'oll', set: 'oll' },
+    { id: 'first-solve', lesson: 'the-cube' },
+    { id: 'f2l-basics', set: 'f2l', groups: ['free-pairs'], lesson: 'first-pairs' },
+    { id: 'oll2', set: 'oll2', lesson: 'two-look-oll' },
+    { id: 'pll2', set: 'pll2', lesson: 'two-look-pll' },
+    { id: 'f2l', set: 'f2l', lesson: 'any-pair' },
+    { id: 'pll', set: 'pll', lesson: 'full-pll' },
+    { id: 'oll', set: 'oll', lesson: 'full-oll' },
   ],
   '222': [
-    { id: 'ortega-oll', set: 'ortega-oll' },
-    { id: 'ortega-pbl', set: 'ortega-pbl' },
-    { id: 'cll', set: 'cll' },
-    { id: 'eg1', set: 'eg1' },
-    { id: 'eg2', set: 'eg2' },
+    { id: 'first-solve-2x2', lesson: 'the-2x2' },
+    { id: 'ortega-oll', set: 'ortega-oll', lesson: 'ortega-oll' },
+    { id: 'ortega-pbl', set: 'ortega-pbl', lesson: 'ortega-pbl' },
+    { id: 'cll', set: 'cll', lesson: 'cll' },
+    { id: 'eg1', set: 'eg1', lesson: 'eg' },
+    { id: 'eg2', set: 'eg2', lesson: 'eg' },
   ],
 };
 
@@ -43,11 +45,18 @@ export const LEVELS: Record<Puzzle, { id: string; stage: string }[]> = {
     { id: 'pll', stage: 'oll' },
   ],
   '222': [
-    { id: 'new', stage: 'ortega-oll' },
+    { id: 'new', stage: 'first-solve-2x2' },
+    { id: 'layers', stage: 'ortega-oll' },
     { id: 'ortega', stage: 'cll' },
     { id: 'cll', stage: 'eg1' },
   ],
 };
+
+/** Level of the course to suggest to someone who starts from this stage. */
+export function startLevel(puzzle: Puzzle, startStage: string | null): Level {
+  const first = getLesson(ROADMAP[puzzle].find((s) => s.id === startStage)?.lesson);
+  return first?.level ?? 'beginner';
+}
 
 export function casesOfStage(stage: Stage): AlgCase[] {
   const cases = getSet(stage.set)?.cases ?? [];

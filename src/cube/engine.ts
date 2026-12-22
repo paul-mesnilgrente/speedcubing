@@ -105,7 +105,7 @@ function parse(alg: string | Move[]): Move[] {
 }
 
 export const invert = (alg: string | Move[]): Move[] =>
-  parse(alg).reverse().map((m) => ({ ...m, amount: (4 - m.amount) as Move['amount'] }));
+  parse(alg).toReversed().map((m) => ({ ...m, amount: (4 - m.amount) as Move['amount'] }));
 
 export function apply(state: State, alg: string | Move[]): State {
   let s = state;

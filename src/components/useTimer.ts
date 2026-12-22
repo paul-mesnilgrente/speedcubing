@@ -7,7 +7,10 @@ interface Options {
   enabled: boolean;
   inspection: boolean;
   holdMs: number;
-  onStop: (ms: number, penalty: Penalty) => void;
+  /** Number of presses it takes to stop. The ones before the last only mark the time. */
+  laps?: number;
+  /** Gets the total, and the time of each lap. */
+  onStop: (ms: number, penalty: Penalty, laps: number[]) => void;
   /** Called at 8 and 12 seconds of inspection. */
   onWarning?: (seconds: number) => void;
 }
@@ -19,12 +22,14 @@ const isTyping = (target: EventTarget | null) =>
  * Timer driven by the space bar or by touch: hold, release to start, press anything to stop.
  * With inspection, a first press and release starts the 15 seconds.
  */
-export function useTimer({ enabled, inspection, holdMs, onStop, onWarning }: Options) {
+export function useTimer({ enabled, inspection, holdMs, laps = 1, onStop, onWarning }: Options) {
   const [phase, setPhaseState] = useState<Phase>('idle');
   const [elapsed, setElapsed] = useState(0);
   const phaseRef = useRef<Phase>('idle');
   const startedAt = useRef(0);
   const inspectedFrom = useRef<number | null>(null);
+  const marks = useRef<number[]>([]);
+  const [lap, setLap] = useState(0);
   const warned = useRef(0);
   const penalty = useRef<Penalty>('ok');
   const holdTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -46,9 +51,12 @@ export function useTimer({ enabled, inspection, holdMs, onStop, onWarning }: Opt
     if (phaseRef.current === 'running') {
       released.current = false;
       const ms = Math.max(0, at - startedAt.current);
+      marks.current.push(ms);
+      setLap(marks.current.length);
+      if (marks.current.length < laps) return;
       setElapsed(ms);
       setPhase('idle');
-      onStop(ms, penalty.current);
+      onStop(ms, penalty.current, marks.current.map((m, i, all) => m - (all[i - 1] ?? 0)));
       return;
     }
     if (!released.current || !enabled || phaseRef.current === 'holding' || phaseRef.current === 'ready') return;
@@ -77,6 +85,8 @@ export function useTimer({ enabled, inspection, holdMs, onStop, onWarning }: Opt
       penalty.current = inspectedFrom.current === null ? 'ok' : inspectionPenalty(at - inspectedFrom.current);
       inspectedFrom.current = null;
       startedAt.current = at;
+      marks.current = [];
+      setLap(0);
       setElapsed(0);
       setPhase('running');
     }
@@ -176,5 +186,5 @@ export function useTimer({ enabled, inspection, holdMs, onStop, onWarning }: Opt
     onPointerCancel: cancel,
     onContextMenu: (e: React.MouseEvent) => e.preventDefault(),
   };
-  return { phase, elapsed, inspecting: live && phase !== 'running', pad };
+  return { phase, elapsed, lap, inspecting: live && phase !== 'running', pad };
 }

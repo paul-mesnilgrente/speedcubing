@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router';
 import { getSet, SETS, type AlgCase, type SetId } from '../algs/catalog.ts';
 import { ReviewCard } from '../components/ReviewCard.tsx';
+import { TrainTabs } from '../components/TrainTabs.tsx';
 import { Segmented } from '../components/ui.tsx';
 import { weakCases } from '../lib/coach.ts';
 import { useSettings } from '../lib/settings.ts';
@@ -46,6 +47,7 @@ export function TrainPage() {
   if (!ready) return null;
   return (
     <div className="page narrow">
+      <TrainTabs />
       <h1>{t('train.title')}</h1>
       <div className="filters">
         <label className="field">

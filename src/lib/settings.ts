@@ -1,7 +1,9 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { Puzzle } from '../algs/catalog.ts';
+import type { Colour } from '../cube/hold.ts';
 import { defaultSessionId } from './db.ts';
+import type { CrossLevel, F2lLevel } from './steps.ts';
 
 export type Theme = 'system' | 'light' | 'dark';
 interface Values {
@@ -13,12 +15,20 @@ interface Values {
   startStage: Record<Puzzle, string | null>;
   newPerDay: number;
   solvesPerDay: number;
+  /** Ids of the lessons the user has finished. */
+  lessonsDone: string[];
   goal: Record<Puzzle, number | null>;
   session: Record<Puzzle, string>;
   inspection: boolean;
   inspectionSound: boolean;
   holdMs: number;
   hideTime: boolean;
+  crossColour: Colour;
+  crossLevel: CrossLevel;
+  f2lLevel: F2lLevel;
+  /** Press after each pair, to time them one by one. */
+  f2lSplits: boolean;
+  tempo: number;
 }
 interface Settings extends Values {
   set: (patch: Partial<Values>) => void;
@@ -34,12 +44,18 @@ export const useSettings = create<Settings>()(
       startStage: { '333': null, '222': null },
       newPerDay: 2,
       solvesPerDay: 12,
+      lessonsDone: [],
       goal: { '333': null, '222': null },
       session: { '333': defaultSessionId('333'), '222': defaultSessionId('222') },
       inspection: false,
       inspectionSound: true,
       holdMs: 300,
       hideTime: false,
+      crossColour: 'white',
+      crossLevel: '3',
+      f2lLevel: '4',
+      f2lSplits: false,
+      tempo: 60,
       set: (patch) => set(patch),
       setFor: (key, puzzle, value) => set((s) => ({ [key]: { ...s[key], [puzzle]: value } }) as Partial<Settings>),
     }),
