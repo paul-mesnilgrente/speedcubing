@@ -1,41 +1,32 @@
-# Website
+# Speedcubing
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
+Free training for the 2x2 and the 3x3: a coach that says what to work on each day, a timer,
+the algorithms and statistics. English and French, on computers and phones, and offline.
 
-### Installation
-
-```
-$ yarn
-```
-
-### Local Development
+It is a static site (React, TypeScript, Vite) with no server and no account. Times and progress are
+kept in the browser (IndexedDB), with backup files and csTimer import and export.
 
 ```
-$ yarn start
+npm install
+npm run dev          # http://localhost:5173/speedcubing/
+npm test
+npm run build        # into dist/
+npm run build:guides # the written guides, into dist/guides/
 ```
 
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
+A push to `main` tests, builds and publishes to GitHub Pages.
 
-### Build
+| Folder | What is in it |
+| --- | --- |
+| `src/cube` | Cube simulation, and the check that an algorithm solves a case |
+| `src/algs` | The algorithm library. `npm run algs` rebuilds its data |
+| `src/lib` | Averages, spaced reviews, daily plan, storage, csTimer files |
+| `src/pages`, `src/components` | The interface |
+| `src/locales` | One file per language. [How to add one](src/locales/README.md) |
+| `guides` | The written guides (Docusaurus), published under `/guides/` |
 
-```
-$ yarn build
-```
+## Credits
 
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
-
-### Deployment
-
-Using SSH:
-
-```
-$ USE_SSH=true yarn deploy
-```
-
-Not using SSH:
-
-```
-$ GIT_USER=<Your GitHub username> yarn deploy
-```
-
-If you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+- Scrambles and 3D cube: [cubing.js](https://js.cubing.net/cubing/) (MPL-2.0)
+- 3x3 algorithms: [moishy-cubing](https://github.com/moishy-r/moishy-cubing) (MIT), collected from SpeedCubeDB
+- CLL, EG-1 and EG-2 algorithms: computed by `scripts/build-algs.ts`

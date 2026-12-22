@@ -13,7 +13,7 @@ const config: Config = {
   url: 'https://paul-mesnilgrente.com',
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/speedcubing/',
+  baseUrl: '/speedcubing/guides/',
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
@@ -60,6 +60,12 @@ const config: Config = {
         src: 'img/logo.svg',
       },
       items: [
+        {
+          href: 'https://paul-mesnilgrente.com/speedcubing/',
+          target: '_self',
+          label: 'Training',
+          position: 'left',
+        },
         {
           type: 'docSidebar',
           sidebarId: '3x3Sidebar',
@@ -128,7 +134,7 @@ const config: Config = {
     {
       tagName: "link",
       attributes: {
-        href: "/speedcubing/favicons/apple-touch-icon.png",
+        href: "/speedcubing/guides/img/favicons/apple-touch-icon.png",
         sizes: "180x180",
         type: "image/png",
         rel: "apple-touch-icon",
@@ -137,7 +143,7 @@ const config: Config = {
     {
       tagName: "link",
       attributes: {
-        href: "/speedcubing/favicons/favicon-32x32.png",
+        href: "/speedcubing/guides/img/favicons/favicon-32x32.png",
         sizes: "32x32",
         type: "image/png",
       }
@@ -145,7 +151,7 @@ const config: Config = {
     {
       tagName: "link",
       attributes: {
-        href: "/speedcubing/favicons/favicon-16x16.png",
+        href: "/speedcubing/guides/img/favicons/favicon-16x16.png",
         sizes: "16x16",
         type: "image/png",
       }
@@ -153,7 +159,7 @@ const config: Config = {
     {
       tagName: "link",
       attributes: {
-        href: "/speedcubing/favicons/site.webmanifest",
+        href: "/speedcubing/guides/img/favicons/site.webmanifest",
         rel: "manifest",
       }
     }

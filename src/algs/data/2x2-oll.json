@@ -1,0 +1,60 @@
+[
+ {
+  "id": "2x2-oll-sune",
+  "name": "sune",
+  "group": "ortega-oll",
+  "algs": [
+   "R U R' U R U2 R'"
+  ]
+ },
+ {
+  "id": "2x2-oll-antisune",
+  "name": "antisune",
+  "group": "ortega-oll",
+  "algs": [
+   "R U2 R' U' R U' R'"
+  ]
+ },
+ {
+  "id": "2x2-oll-h",
+  "name": "h",
+  "group": "ortega-oll",
+  "algs": [
+   "R2 U2 R U2 R2"
+  ]
+ },
+ {
+  "id": "2x2-oll-u",
+  "name": "u",
+  "group": "ortega-oll",
+  "algs": [
+   "F R U R' U' F'"
+  ]
+ },
+ {
+  "id": "2x2-oll-t",
+  "name": "t",
+  "group": "ortega-oll",
+  "algs": [
+   "R U R' U' R' F R F'"
+  ]
+ },
+ {
+  "id": "2x2-oll-l",
+  "name": "l",
+  "group": "ortega-oll",
+  "algs": [
+   "F R' F' R U R U' R'",
+   "F R U' R' U' R U R' F'"
+  ]
+ },
+ {
+  "id": "2x2-oll-pi",
+  "name": "pi",
+  "group": "ortega-oll",
+  "algs": [
+   "F R U R' U' R U R' U' F'",
+   "R U2 R2 U' R2 U' R2 U2 R"
+  ]
+ }
+]

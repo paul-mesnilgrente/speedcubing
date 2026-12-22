@@ -1,0 +1,56 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { countTurns, type AlgCase } from '../algs/catalog.ts';
+import { formatAlg, parseAlg } from '../cube/engine.ts';
+import { checkAlg, type AlgCheck } from '../cube/goals.ts';
+import { db } from '../lib/db.ts';
+import { Alg } from './ui.tsx';
+
+/** Lets the user pick their algorithm for a case or type their own, which is checked on a virtual cube. */
+export function AlgChooser({ c, current }: { c: AlgCase; current: string }) {
+  const { t } = useTranslation();
+  const [text, setText] = useState('');
+  const [check, setCheck] = useState<AlgCheck | null>(null);
+  const algs = c.algs.includes(current) ? c.algs : [...c.algs, current];
+  const choose = (alg: string) =>
+    alg === c.algs[0] ? db.choices.delete(c.id) : db.choices.put({ caseId: c.id, alg });
+
+  return (
+    <div className="chooser">
+      <fieldset>
+        <legend className="sr-only">{t('alg.choose')}</legend>
+        {algs.map((alg) => (
+          <label key={alg} className="choice">
+            <input type="radio" name={`alg-${c.id}`} checked={alg === current} onChange={() => void choose(alg)} />
+            <Alg text={alg} />
+            <span className="muted small">{t('alg.turns', { count: countTurns(alg) })}</span>
+          </label>
+        ))}
+      </fieldset>
+      <form
+        className="own"
+        onSubmit={(e) => {
+          e.preventDefault();
+          const result = checkAlg(c.state, text, c.goal);
+          setCheck(result);
+          if (result !== 'ok') return;
+          void choose(formatAlg(parseAlg(text)!));
+          setText('');
+        }}
+      >
+        <label htmlFor={`own-${c.id}`}>{t('alg.own')}</label>
+        <div className="row">
+          <input
+            id={`own-${c.id}`} value={text} placeholder="R U R' U'" autoComplete="off" autoCapitalize="off" spellCheck={false}
+            onChange={(e) => {
+              setText(e.target.value);
+              setCheck(null);
+            }}
+          />
+          <button type="submit" className="button">{t('alg.check')}</button>
+        </div>
+        {check && <p role="status" className={check === 'ok' ? 'good' : 'bad'}>{t(`alg.result.${check}`)}</p>}
+      </form>
+    </div>
+  );
+}

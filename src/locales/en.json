@@ -1,0 +1,471 @@
+{
+  "language": "English",
+  "nav": {
+    "label": "Main menu",
+    "coach": "Coach",
+    "timer": "Timer",
+    "algs": "Algorithms",
+    "train": "Practice",
+    "stats": "Statistics",
+    "settings": "Settings",
+    "puzzle": "Cube"
+  },
+  "welcome": {
+    "title": "Where are you with the {{puzzle}}?",
+    "text": "Your answer sets where the coach starts. It then tells you every day what to review, what to learn and how much to solve.",
+    "free": "No account needed. Your times and progress stay in this browser."
+  },
+  "levels": {
+    "333": {
+      "new": {
+        "title": "I can't solve it yet",
+        "text": "Start with a guide to your first solve."
+      },
+      "beginner": {
+        "title": "I solve it layer by layer",
+        "text": "Move on to CFOP: pairs first, then the last layer in four short steps."
+      },
+      "twolook": {
+        "title": "I know 2-look OLL and PLL",
+        "text": "Get better F2L, then learn every PLL."
+      },
+      "pll": {
+        "title": "I know every PLL",
+        "text": "Learn the 57 OLL cases."
+      }
+    },
+    "222": {
+      "new": {
+        "title": "I solve it like a small 3x3, or not yet",
+        "text": "Start with the Ortega method: 12 algorithms in all."
+      },
+      "ortega": {
+        "title": "I know Ortega",
+        "text": "Learn CLL, to finish in one algorithm once a layer is built."
+      },
+      "cll": {
+        "title": "I know CLL",
+        "text": "Add EG-1, then EG-2."
+      }
+    }
+  },
+  "stages": {
+    "first-solve": {
+      "title": "Your first solve",
+      "text": "Read the guide with a cube in hand, at your own pace. It is in English for now."
+    },
+    "f2l-basics": {
+      "title": "F2L: first pairs",
+      "text": "Insert a corner and its edge together. These four cases are the base of all the others."
+    },
+    "oll2": {
+      "title": "2-look OLL",
+      "text": "Make the top face yellow in two steps, with 10 algorithms."
+    },
+    "pll2": {
+      "title": "2-look PLL",
+      "text": "Finish the cube in two steps, corners then edges, with 6 algorithms."
+    },
+    "f2l": {
+      "title": "All of F2L",
+      "text": "Find a short solution for each of the 41 pairs."
+    },
+    "pll": {
+      "title": "Full PLL",
+      "text": "Finish the cube with a single algorithm, whatever the case."
+    },
+    "oll": {
+      "title": "Full OLL",
+      "text": "Make the top face yellow in one go: 57 cases, a few each day."
+    },
+    "ortega-oll": {
+      "title": "Ortega: orient",
+      "text": "Once a face is done, solve the colour of the opposite face."
+    },
+    "ortega-pbl": {
+      "title": "Ortega: permute",
+      "text": "Put both layers in place at the same time."
+    },
+    "cll": {
+      "title": "CLL",
+      "text": "With one layer solved, finish in a single algorithm."
+    },
+    "eg1": {
+      "title": "EG-1",
+      "text": "Same idea when two neighbouring corners of the first layer are swapped."
+    },
+    "eg2": {
+      "title": "EG-2",
+      "text": "Same idea when the first layer has a diagonal swap."
+    }
+  },
+  "today": {
+    "title": "Today",
+    "finished": "Done for today",
+    "reviews_zero": "No reviews due",
+    "reviews_one": "{{count}} case to review",
+    "reviews_other": "{{count}} cases to review",
+    "reviewsText": "They come back just before you forget.",
+    "lessons_one": "{{count}} new case to learn",
+    "lessons_other": "{{count}} new cases to learn",
+    "lessonsDone": "New cases learned",
+    "lessonsPaused": "No new cases today",
+    "solves": "{{n}} of {{total}} solves",
+    "solvesText": "To use it all in real conditions.",
+    "start": "Start the session",
+    "toTimer": "Go to the timer",
+    "more": "Solve some more"
+  },
+  "advice": {
+    "start": "Let's start with your first session. It only takes a few minutes.",
+    "backlog": "Reviews have piled up, so new cases wait until you catch up.",
+    "steady": "Your times are steady. Regular practice will bring them down.",
+    "keepSolving": "After 24 solves, I can tell you how your times are changing.",
+    "weakCase": "{{name}} slows you down: about {{time}}, well above your other cases.",
+    "trainWeak": "Practise your weak cases",
+    "faster": "You are getting faster: your last average of 12 is {{now}}, down from {{before}}.",
+    "slower": "Your last average of 12 is {{now}}, up from {{before}}. Slow down and look for the next pair while you turn."
+  },
+  "roadmap": {
+    "title": "Your path",
+    "learned": "{{n}} of {{total}} learned",
+    "see": "See the cases",
+    "work": "Work on this now",
+    "level": "Change my level"
+  },
+  "guide": {
+    "open": "Open the guide",
+    "read": "Guide (in English)",
+    "done": "I can do it"
+  },
+  "session": {
+    "done": "Session finished",
+    "empty": "Nothing left to review or learn today",
+    "reviewed_one": "{{count}} case reviewed",
+    "reviewed_other": "{{count}} cases reviewed",
+    "learned_one": "{{count}} new case learned",
+    "learned_other": "{{count}} new cases learned",
+    "tomorrow": "New cases come back tomorrow for a first check.",
+    "solve_one": "Do {{count}} solve",
+    "solve_other": "Do {{count}} solves",
+    "back": "Back to the coach",
+    "progress": "Session progress",
+    "stop": "Stop",
+    "review": "Review",
+    "retry": "Once more"
+  },
+  "practice": {
+    "setup": "Set up the case on a solved cube",
+    "hold": "Yellow on top, green in front.",
+    "reveal": "I don't know, show me",
+    "howWas": "How did it go?",
+    "next": "Next case"
+  },
+  "grades": {
+    "again": "Missed",
+    "hard": "Hesitant",
+    "good": "Smooth"
+  },
+  "lesson": {
+    "steps": "Lesson steps",
+    "progress": "{{n}} of {{total}} done",
+    "discover": {
+      "title": "Watch",
+      "text": "Learn to spot the case, then play the moves and follow them on your cube.",
+      "done": "Now I try"
+    },
+    "follow": {
+      "title": "Repeat",
+      "text": "Do it {{count}} times slowly, with the moves in view. Speed comes later.",
+      "solve": "Then solve it",
+      "done": "Done ({{n}} of {{total}})",
+      "loop": "Start again from a solved cube each time."
+    },
+    "recall": {
+      "title": "From memory",
+      "text": "The moves are hidden. Get it right {{count}} times in a row.",
+      "peek": "Show the moves",
+      "failed": "Missed",
+      "passed": "Got it",
+      "again": "Try without looking",
+      "back": "Repeat with the moves in view"
+    }
+  },
+  "recognise": {
+    "f2l": "Look at the coloured corner and edge. The grey pieces do not matter.",
+    "eoll": "Look only at the yellow edges on top: a line, an L or nothing.",
+    "oll": "Look at the yellow stickers on top, then on the sides.",
+    "cpll": "Look only at the corners: two of the same colour on one side are headlights.",
+    "pll": "Look at the colours on the sides: headlights, blocks and full bars.",
+    "2x2-oll": "Look at the yellow stickers on top, then on the sides. The bottom face is white.",
+    "2x2-solved": "Look at the yellow stickers, then the colours on the sides. An outer row, when there is one, is the bottom layer."
+  },
+  "train": {
+    "title": "Free practice",
+    "set": "Algorithms",
+    "any": "All sets",
+    "pick": "Cases",
+    "picks": {
+      "learned": "Learned",
+      "weak": "Weak",
+      "all": "All"
+    },
+    "count_one": "{{count}} case, drawn at random. Your spaced reviews stay as they are.",
+    "count_other": "{{count}} cases, drawn at random. Your spaced reviews stay as they are.",
+    "empty": {
+      "learned": "You have not learned any case here yet.",
+      "weak": "No weak cases. They show up here when one takes you much longer than the others, or when you miss it twice."
+    },
+    "tryAll": "Practise all cases",
+    "toCoach": "Learn with the coach"
+  },
+  "algs": {
+    "sets": "Sets",
+    "train": "Practise this set",
+    "allKnown": "I already know them all",
+    "confirmKnown_one": "Mark {{count}} case as known? It will come back for a check this week.",
+    "confirmKnown_other": "Mark {{count}} cases as known? They will come back for a check this week.",
+    "computed": "These algorithms were computed for this site, looking for short solutions that turn well. If you already use others, open a case and enter yours."
+  },
+  "sets": {
+    "f2l": {
+      "short": "F2L",
+      "title": "F2L",
+      "text": "Join a corner and an edge, and insert them together."
+    },
+    "oll2": {
+      "short": "2-look OLL",
+      "title": "2-look OLL",
+      "text": "First the yellow cross, then the corners."
+    },
+    "oll": {
+      "short": "OLL",
+      "title": "Full OLL",
+      "text": "Orient the last layer in one algorithm."
+    },
+    "pll2": {
+      "short": "2-look PLL",
+      "title": "2-look PLL",
+      "text": "First the corners, then the edges."
+    },
+    "pll": {
+      "short": "PLL",
+      "title": "Full PLL",
+      "text": "Put the last layer in place in one algorithm."
+    },
+    "ortega-oll": {
+      "short": "Ortega OLL",
+      "title": "Ortega: orient",
+      "text": "Solve the colour of the top face."
+    },
+    "ortega-pbl": {
+      "short": "Ortega PBL",
+      "title": "Ortega: permute both layers",
+      "text": "Both faces are done, put the pieces in place."
+    },
+    "cll": {
+      "short": "CLL",
+      "title": "CLL",
+      "text": "One layer is solved, finish in one algorithm."
+    },
+    "eg1": {
+      "short": "EG-1",
+      "title": "EG-1",
+      "text": "One face is done and two neighbouring corners are swapped in its layer."
+    },
+    "eg2": {
+      "short": "EG-2",
+      "title": "EG-2",
+      "text": "One face is done and two opposite corners are swapped in its layer."
+    }
+  },
+  "groups": {
+    "free-pairs": "First pairs",
+    "disconnected-pairs": "Separate pairs",
+    "connected-pairs": "Joined pairs",
+    "corner-in-slot": "Corner in the slot",
+    "edge-in-slot": "Edge in the slot",
+    "pieces-in-slot": "Both in the slot",
+    "edges": "Edges: make the cross",
+    "cross": "Cross done",
+    "dot": "Dot",
+    "square": "Squares",
+    "lightning-bolt": "Lightning bolts",
+    "fish-shape": "Fish",
+    "knight-shape": "Knight moves",
+    "corners-oriented": "Corners done",
+    "awkward-shape": "Awkward shapes",
+    "p-shape": "P shapes",
+    "t-shape": "T shapes",
+    "c-shape": "C shapes",
+    "w-shape": "W shapes",
+    "l-shape": "Small L shapes",
+    "i-shape": "Lines",
+    "corners": "Corners",
+    "epll": "Edges only",
+    "edge-swap": "Corners only",
+    "adjacent-swap": "Neighbouring corners swapped",
+    "diagonal-swap": "Opposite corners swapped",
+    "ortega-oll": "Cases",
+    "ortega-pbl": "Cases",
+    "oriented": "Top face done",
+    "sune": "Sune",
+    "antisune": "Antisune",
+    "u": "U",
+    "t": "T",
+    "l": "L",
+    "pi": "Pi",
+    "h": "H"
+  },
+  "caseNames": {
+    "eoll-line": "Line",
+    "eoll-l-shape": "L shape",
+    "eoll-dot": "Dot",
+    "cpll-adjacent": "Headlights on one side",
+    "cpll-diagonal": "No headlights",
+    "adjacent-solved": "Top headlights, bottom solved",
+    "diagonal-solved": "Top diagonal, bottom solved",
+    "adjacent-adjacent": "Headlights on both layers",
+    "diagonal-diagonal": "Diagonal on both layers",
+    "adjacent-diagonal": "Top headlights, bottom diagonal",
+    "oriented": "Top done",
+    "sune": "Sune",
+    "antisune": "Antisune",
+    "u": "U",
+    "t": "T",
+    "l": "L",
+    "pi": "Pi",
+    "h": "H"
+  },
+  "mastery": {
+    "new": "Not learned",
+    "learning": "Learning",
+    "mastered": "Mastered"
+  },
+  "alg": {
+    "choose": "Your algorithm",
+    "change": "Choose another algorithm",
+    "turns_one": "{{count}} move",
+    "turns_other": "{{count}} moves",
+    "own": "Or enter your own",
+    "check": "Check and use",
+    "result": {
+      "ok": "It solves this case. It is now your algorithm.",
+      "wrong": "It does not solve this case.",
+      "invalid": "I can't read these moves. Use U, R, F, D, L, B, with ' or 2."
+    },
+    "playerFailed": "The 3D cube could not be loaded."
+  },
+  "case": {
+    "dueToday": "Review due",
+    "due": "Next review on {{date}}",
+    "setup": "To set it up:",
+    "times": "Usual time {{usual}}, best {{best}}",
+    "learn": "Learn this case",
+    "relearn": "Go over the lesson",
+    "known": "I already know it",
+    "forget": "Forget my progress",
+    "confirmForget": "Remove this case from your reviews?",
+    "around": "Other cases"
+  },
+  "timer": {
+    "hintKey": "Hold the space bar, then release to start",
+    "hintTouch": "Hold, then release to start",
+    "hintInspectKey": "Press the space bar to start inspection",
+    "hintInspectTouch": "Tap to start inspection",
+    "inspecting": "Inspection",
+    "solving": "Solving",
+    "scrambling": "Preparing the scramble…",
+    "scrambleFailed": "The scramble could not be generated. You can still time a solve with your own.",
+    "newScramble": "New scramble",
+    "copy": "Copy the scramble",
+    "copied": "Copied",
+    "delete": "Delete this solve",
+    "confirmDelete": "Delete {{time}}?",
+    "solves_one": "{{count}} solve",
+    "solves_other": "{{count}} solves",
+    "showMore": "Show more"
+  },
+  "sessions": {
+    "label": "Session",
+    "numbered": "Session {{n}}",
+    "add": "New session",
+    "rename": "Rename the session",
+    "delete": "Delete the session",
+    "newName": "Session name",
+    "confirmDelete_zero": "Delete “{{name}}”? It is empty.",
+    "confirmDelete_one": "Delete “{{name}}” and its {{count}} time? This cannot be undone.",
+    "confirmDelete_other": "Delete “{{name}}” and its {{count}} times? This cannot be undone."
+  },
+  "stats": {
+    "title": "{{puzzle}} statistics",
+    "single": "Single",
+    "current": "Current",
+    "best": "Best",
+    "allSessions": "All sessions",
+    "period": "Period",
+    "periods": {
+      "0": "All time",
+      "7": "7 days",
+      "30": "30 days",
+      "365": "1 year"
+    },
+    "goalField": "Goal, in seconds",
+    "goal": "Goal",
+    "goalTitle": "Under {{time}}",
+    "goalText": "{{n}} solves out of {{total}} are under your goal.",
+    "empty": "No times for this period yet.",
+    "bestSingle": "Best single",
+    "bestAverage": "Best ao{{n}}",
+    "now": "now {{time}}",
+    "mean": "Mean",
+    "count": "Solves",
+    "dnfs_one": "{{count}} DNF",
+    "dnfs_other": "{{count}} DNFs",
+    "progress": "Progress",
+    "progressLabel": "Solve times with averages of 5 and 12",
+    "spread": "Spread of times",
+    "solveNumber": "Solve {{n}}",
+    "range": "{{from}} to {{to}}",
+    "solveCount_one": "{{count}} solve",
+    "solveCount_other": "{{count}} solves",
+    "algs": "Algorithms learned",
+    "algsDetail": "{{learned}} of {{total}}, {{mastered}} mastered"
+  },
+  "settings": {
+    "title": "Settings",
+    "display": "Display",
+    "language": "Language",
+    "theme": "Theme",
+    "themes": {
+      "system": "Auto",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "newPerDay": "New cases per day",
+    "solvesPerDay": "Solves per day",
+    "inspection": "15-second inspection",
+    "inspectionSound": "Sound at 8 and 12 seconds of inspection",
+    "hideTime": "Hide the time while solving",
+    "hold": "Hold before starting",
+    "data": "Your data",
+    "dataText": "Everything stays in this browser. Make a backup from time to time, and use it to move to another device.",
+    "backup": "Save a backup",
+    "restore": "Restore a backup",
+    "restored_one": "Backup restored: {{count}} item.",
+    "restored_other": "Backup restored: {{count}} items.",
+    "csTimerText": "Bring your times from csTimer, or take them back. In csTimer, use Export, then Export to file.",
+    "csTimerImport": "Import from csTimer",
+    "csTimerExport": "Export to csTimer",
+    "imported_zero": "No times found in this file.",
+    "imported_one": "{{count}} time imported.",
+    "imported_other": "{{count}} times imported.",
+    "skipped": "Left out, as they are for other puzzles: {{names}}.",
+    "badFile": "This file could not be read.",
+    "credits": "Scrambles and 3D cube by cubing.js. 3x3 algorithms from the moishy-cubing library, originally from SpeedCubeDB."
+  },
+  "notFound": {
+    "title": "This page does not exist",
+    "back": "Back to the coach"
+  }
+}

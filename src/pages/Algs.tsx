@@ -1,0 +1,79 @@
+import { useTranslation } from 'react-i18next';
+import { Link, useNavigate, useParams } from 'react-router';
+import { COMPUTED_SETS, getSet, SETS, type AlgCase, type AlgSet } from '../algs/catalog.ts';
+import { CaseView } from '../components/CubeView.tsx';
+import { Alg, Bar, Segmented, useCaseName } from '../components/ui.tsx';
+import { db } from '../lib/db.ts';
+import { alreadyKnown, masteryOf } from '../lib/review.ts';
+import { useSettings } from '../lib/settings.ts';
+import { algFor, useChoices, useProgress } from '../lib/useData.ts';
+
+export function AlgsPage() {
+  const { t } = useTranslation();
+  const { puzzle } = useSettings();
+  const { setId } = useParams();
+  const navigate = useNavigate();
+  const progress = useProgress();
+  const choices = useChoices();
+  const name = useCaseName();
+  const sets = SETS.filter((s) => s.puzzle === puzzle);
+  const asked = getSet(setId);
+  const set = asked?.puzzle === puzzle ? asked : sets[0]!;
+  if (!progress || !choices) return null;
+
+  const groups = new Map<string, AlgCase[]>();
+  for (const c of set.cases) groups.set(c.group, [...(groups.get(c.group) ?? []), c]);
+  const learned = set.cases.filter((c) => progress.has(c.id)).length;
+
+  return (
+    <div className="page">
+      <Segmented label={t('algs.sets')} value={set.id} onChange={(id) => navigate(`/algs/${id}`, { replace: true })}
+        options={sets.map((s) => ({ value: s.id, label: t(`sets.${s.id}.short`) }))} />
+      <header className="set-head">
+        <div>
+          <h1>{t(`sets.${set.id}.title`)}</h1>
+          <p className="lead">{t(`sets.${set.id}.text`)}</p>
+          {COMPUTED_SETS.includes(set.id) && <p className="muted small">{t('algs.computed')}</p>}
+        </div>
+        <div className="set-progress">
+          <Bar value={learned} total={set.cases.length} label={t(`sets.${set.id}.title`)} />
+          <span className="muted small">{t('roadmap.learned', { n: learned, total: set.cases.length })}</span>
+          <Link to={`/train?set=${set.id}&pick=all`} className="button">{t('algs.train')}</Link>
+          {learned < set.cases.length && (
+            <button type="button" className="link" onClick={() => void markAllKnown(set, new Set(progress.keys()), t('algs.confirmKnown', { count: set.cases.length - learned }))}>
+              {t('algs.allKnown')}
+            </button>
+          )}
+        </div>
+      </header>
+      {[...groups].map(([group, cases]) => (
+        <section key={group}>
+          <h2>{t(`groups.${group}`)}</h2>
+          <ul className="cases">
+            {cases.map((c) => {
+              const mastery = masteryOf(progress.get(c.id));
+              return (
+                <li key={c.id}>
+                  <Link to={`/algs/${set.id}/${c.id}`} className="panel case">
+                    <CaseView c={c} />
+                    <span className="case-text">
+                      <strong>{name(c)}</strong>
+                      <Alg text={algFor(c, choices)} />
+                    </span>
+                    {mastery !== 'new' && <span className={`pip pip-${mastery}`} title={t(`mastery.${mastery}`)}><span className="sr-only">{t(`mastery.${mastery}`)}</span></span>}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+async function markAllKnown(set: AlgSet, known: Set<string>, question: string) {
+  if (!confirm(question)) return;
+  const missing = set.cases.filter((c) => !known.has(c.id));
+  await db.cases.bulkPut(missing.map((c, i) => alreadyKnown(c.id, c.puzzle, Date.now(), i)));
+}

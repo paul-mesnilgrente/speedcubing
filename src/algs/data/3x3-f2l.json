@@ -1,0 +1,444 @@
+[
+ {
+  "id": "3x3-f2l-1",
+  "name": "F2L 1",
+  "group": "free-pairs",
+  "algs": [
+   "U R U' R'",
+   "R' F R F'",
+   "y' r' U' R U M'",
+   "y U F' L F L2 U L"
+  ]
+ },
+ {
+  "id": "3x3-f2l-2",
+  "name": "F2L 2",
+  "group": "free-pairs",
+  "algs": [
+   "F R' F' R",
+   "y' U' R' U R",
+   "U' F' U F",
+   "y U' L' U L"
+  ]
+ },
+ {
+  "id": "3x3-f2l-3",
+  "name": "F2L 3",
+  "group": "free-pairs",
+  "algs": [
+   "F' U' F",
+   "y' R' U' R",
+   "y L' U' L",
+   "S U R U' R' S'"
+  ]
+ },
+ {
+  "id": "3x3-f2l-4",
+  "name": "F2L 4",
+  "group": "free-pairs",
+  "algs": [
+   "R U R'",
+   "y' f R f'",
+   "y F U F'",
+   "y2 L U L'"
+  ]
+ },
+ {
+  "id": "3x3-f2l-5",
+  "name": "F2L 5",
+  "group": "disconnected-pairs",
+  "algs": [
+   "U' R U R' U2 R U' R'",
+   "F2 L' U' L U F2",
+   "U' R U R' U' R U2 R'",
+   "U' R U R' U R' F R F'"
+  ]
+ },
+ {
+  "id": "3x3-f2l-6",
+  "name": "F2L 6",
+  "group": "disconnected-pairs",
+  "algs": [
+   "U' r U' R' U R U r'",
+   "y' U R' U' R U2 R' U R",
+   "U F' U' F U2 F' U F"
+  ]
+ },
+ {
+  "id": "3x3-f2l-7",
+  "name": "F2L 7",
+  "group": "disconnected-pairs",
+  "algs": [
+   "U' R U2 R' U' R U2 R'",
+   "M' U' M U2 r U' r'",
+   "U' R U2 R' U2 R U' R'",
+   "U' R U2 R' U R' F R F'"
+  ]
+ },
+ {
+  "id": "3x3-f2l-8",
+  "name": "F2L 8",
+  "group": "disconnected-pairs",
+  "algs": [
+   "r' U2 R2 U R2 U r",
+   "y' U R' U2 R U2 R' U R",
+   "y U L' U2 L U2 L' U L"
+  ]
+ },
+ {
+  "id": "3x3-f2l-9",
+  "name": "F2L 9",
+  "group": "disconnected-pairs",
+  "algs": [
+   "U' R U' R' U F' U' F",
+   "F R U R' U' F' R U' R'"
+  ]
+ },
+ {
+  "id": "3x3-f2l-10",
+  "name": "F2L 10",
+  "group": "disconnected-pairs",
+  "algs": [
+   "U' R U R' U R U R'",
+   "U2 R U' R' U' R U R'",
+   "y' U R' U R U' f R f'"
+  ]
+ },
+ {
+  "id": "3x3-f2l-11",
+  "name": "F2L 11",
+  "group": "connected-pairs",
+  "algs": [
+   "U' R U2 R' U F' U' F",
+   "y' R U2 R2 U' R2 U' R'",
+   "F' U L' U2 L U2 F"
+  ]
+ },
+ {
+  "id": "3x3-f2l-12",
+  "name": "F2L 12",
+  "group": "connected-pairs",
+  "algs": [
+   "R U' R' U R U' R' U2 R U' R'",
+   "R' U2 R2 U R2 U R",
+   "U F' U2 F U' R U R'",
+   "U R U' R' U' R U R' U' R U R'"
+  ]
+ },
+ {
+  "id": "3x3-f2l-13",
+  "name": "F2L 13",
+  "group": "connected-pairs",
+  "algs": [
+   "y' U R' U R U' R' U' R",
+   "M' U' R U R' U2 R U' r'",
+   "R U' R' U R' F R F' R U' R'"
+  ]
+ },
+ {
+  "id": "3x3-f2l-14",
+  "name": "F2L 14",
+  "group": "connected-pairs",
+  "algs": [
+   "U' R U' R' U R U R'",
+   "R U2 R' U2 R U R' U2 R U' R'",
+   "U' R2 D R' U R D' R2",
+   "U2 R2 U R' U R U2 R2"
+  ]
+ },
+ {
+  "id": "3x3-f2l-15",
+  "name": "F2L 15",
+  "group": "connected-pairs",
+  "algs": [
+   "M U r U' r' U' M'",
+   "R' D' R U' R' D R U R U' R'",
+   "R U R' U2 R U' R' U R U' R'",
+   "F' U F U2 R U R'"
+  ]
+ },
+ {
+  "id": "3x3-f2l-16",
+  "name": "F2L 16",
+  "group": "connected-pairs",
+  "algs": [
+   "R U' R' U2 F' U' F",
+   "R U' R' U2 y' R' U' R",
+   "U M' U R U' r' U' R U R'",
+   "U F U R U' R' F' R U R'"
+  ]
+ },
+ {
+  "id": "3x3-f2l-17",
+  "name": "F2L 17",
+  "group": "connected-pairs",
+  "algs": [
+   "R U2 R' U' R U R'",
+   "y2 L U2 L' U' L U L'",
+   "R U R' U' R U2 R' U2 R U R'",
+   "y L F' L' F L' U L U' L' U L"
+  ]
+ },
+ {
+  "id": "3x3-f2l-18",
+  "name": "F2L 18",
+  "group": "connected-pairs",
+  "algs": [
+   "y' R' U2 R U R' U' R",
+   "y L' U2 L U L' U' L",
+   "F' U2 F U F' U' F",
+   "R' F R F' R U' R' U R U' R'"
+  ]
+ },
+ {
+  "id": "3x3-f2l-19",
+  "name": "F2L 19",
+  "group": "disconnected-pairs",
+  "algs": [
+   "U R U2 R' U R U' R'",
+   "U R U2 R2 F R F'",
+   "R U' R' U R U' R' U R U R'"
+  ]
+ },
+ {
+  "id": "3x3-f2l-20",
+  "name": "F2L 20",
+  "group": "disconnected-pairs",
+  "algs": [
+   "y' U' R' U2 R U' R' U R",
+   "U' R U' R2 F R F' R U' R'",
+   "y U' L' U2 L U' L' U L",
+   "U' F' U2 F U' F' U F"
+  ]
+ },
+ {
+  "id": "3x3-f2l-21",
+  "name": "F2L 21",
+  "group": "disconnected-pairs",
+  "algs": [
+   "U2 R U R' U R U' R'",
+   "R U' R' U2 R U R'",
+   "R B U2 B' R'",
+   "y' f R' f' U2 f R f'"
+  ]
+ },
+ {
+  "id": "3x3-f2l-22",
+  "name": "F2L 22",
+  "group": "disconnected-pairs",
+  "algs": [
+   "r U' r' U2 r U r'",
+   "F' L' U2 L F",
+   "y' U2 R' U' R U' R' U R",
+   "y U2 L' U' L U' L' U L"
+  ]
+ },
+ {
+  "id": "3x3-f2l-23",
+  "name": "F2L 23",
+  "group": "connected-pairs",
+  "algs": [
+   "U R U' R' U' R U' R' U R U' R'",
+   "R U R' U2 R U R' U' R U R'",
+   "U2 R2 U2 R' U' R U' R2",
+   "R U' R2 D' R U2 R' D R"
+  ]
+ },
+ {
+  "id": "3x3-f2l-24",
+  "name": "F2L 24",
+  "group": "connected-pairs",
+  "algs": [
+   "F U R U' R' F' R U' R'",
+   "U' R U R2 F R F' R U' R'",
+   "y' R' U' R U2 R' U' R U R' U' R",
+   "y U' L' U L U L' U L U' L' U L"
+  ]
+ },
+ {
+  "id": "3x3-f2l-25",
+  "name": "F2L 25",
+  "group": "corner-in-slot",
+  "algs": [
+   "U' R' F R F' R U R'",
+   "R' F' R U R U' R' F",
+   "U' F' R U R' U' R' F R",
+   "U' F' U F U R U' R'"
+  ]
+ },
+ {
+  "id": "3x3-f2l-26",
+  "name": "F2L 26",
+  "group": "corner-in-slot",
+  "algs": [
+   "U R U' R' F R' F' R",
+   "R S' R' U R S R'",
+   "U R U R' U' y L' U' L",
+   "U R U' R' U' F' U F"
+  ]
+ },
+ {
+  "id": "3x3-f2l-27",
+  "name": "F2L 27",
+  "group": "corner-in-slot",
+  "algs": [
+   "R U' R' U R U' R'",
+   "F' U' F U2 R U' R'",
+   "y' f R' f' U f R' f'",
+   "y' f R' f' r' U' R U M'"
+  ]
+ },
+ {
+  "id": "3x3-f2l-28",
+  "name": "F2L 28",
+  "group": "corner-in-slot",
+  "algs": [
+   "R U R' U' F R' F' R",
+   "y L' U L U' L' U L",
+   "F' U F U' F' U F",
+   "y' R' U R U' R' U R"
+  ]
+ },
+ {
+  "id": "3x3-f2l-29",
+  "name": "F2L 29",
+  "group": "corner-in-slot",
+  "algs": [
+   "R' F R F' U R U' R'",
+   "y L' U' L U L' U' L",
+   "y' R' U' R U R' U' R",
+   "R' F R F' R' F R F'"
+  ]
+ },
+ {
+  "id": "3x3-f2l-30",
+  "name": "F2L 30",
+  "group": "corner-in-slot",
+  "algs": [
+   "R U R' U' R U R'",
+   "U' R U2 R' U2 R U R'",
+   "U' F R' F' R2 U R'",
+   "U2 F' U F R U R'"
+  ]
+ },
+ {
+  "id": "3x3-f2l-31",
+  "name": "F2L 31",
+  "group": "edge-in-slot",
+  "algs": [
+   "U' R' F R F' R U' R'",
+   "R U' R' U y' R' U R",
+   "F' U F R U2 R'",
+   "R U' R' U y L' U L"
+  ]
+ },
+ {
+  "id": "3x3-f2l-32",
+  "name": "F2L 32",
+  "group": "edge-in-slot",
+  "algs": [
+   "U R U' R' U R U' R' U R U' R'",
+   "R U R' U' R U R' U' R U R'",
+   "R2 U R2 U R2 U2 R2",
+   "U' F R' F' R U' R U R'"
+  ]
+ },
+ {
+  "id": "3x3-f2l-33",
+  "name": "F2L 33",
+  "group": "edge-in-slot",
+  "algs": [
+   "U' R U' R' U2 R U' R'",
+   "y R' D R U' R' D' R",
+   "R U R' U' R U' R' U R U' R'",
+   "U' R U' R' U' R U2 R'"
+  ]
+ },
+ {
+  "id": "3x3-f2l-34",
+  "name": "F2L 34",
+  "group": "edge-in-slot",
+  "algs": [
+   "U R U R' U2 R U R'",
+   "U' R U2 R' U R U R'",
+   "U R' D' R U' R' D R",
+   "y U L' U L U2 L' U L"
+  ]
+ },
+ {
+  "id": "3x3-f2l-35",
+  "name": "F2L 35",
+  "group": "edge-in-slot",
+  "algs": [
+   "U' R U R' U F' U' F",
+   "U2 R U R' F R' F' R",
+   "U' R U R' U y' R' U' R"
+  ]
+ },
+ {
+  "id": "3x3-f2l-36",
+  "name": "F2L 36",
+  "group": "edge-in-slot",
+  "algs": [
+   "U F' U' F U' R U R'",
+   "U2 R' F R F' U2 R U R'",
+   "R2 u R U R' U' u' R' U R'",
+   "R2 D r' U r D' R' U R'"
+  ]
+ },
+ {
+  "id": "3x3-f2l-37",
+  "name": "F2L 37",
+  "group": "pieces-in-slot",
+  "algs": [
+   "R2 U2 F R2 F' U2 R' U R'",
+   "R' F R F' R U' R' U R U' R' U2 R U' R'",
+   "R U2 R' U R U2 R' U F' U' F",
+   "R U R' U2 R U2 R' U y' R' U' R"
+  ]
+ },
+ {
+  "id": "3x3-f2l-38",
+  "name": "F2L 38",
+  "group": "pieces-in-slot",
+  "algs": [
+   "R U' R' U' R U R' U2 R U' R'",
+   "R U R' U' R U2 R' U' R U R'",
+   "R2 U2 R' U' R U' R' U2 R'",
+   "R U' R' U' R U R' U' R U2 R'"
+  ]
+ },
+ {
+  "id": "3x3-f2l-39",
+  "name": "F2L 39",
+  "group": "pieces-in-slot",
+  "algs": [
+   "R U' R' U R U2 R' U R U' R'",
+   "R U2 R U R' U R U2 R2",
+   "R U R' U2 R U' R' U R U R'",
+   "R U2 R' U R U' R' U R U R'"
+  ]
+ },
+ {
+  "id": "3x3-f2l-40",
+  "name": "F2L 40",
+  "group": "pieces-in-slot",
+  "algs": [
+   "r U' r' U2 r U r' R U R'",
+   "F' L' U2 L F R U R'",
+   "R U' R' F R U R' U' F' R U' R'",
+   "R U' R' U' R U' R' U y' R' U' R"
+  ]
+ },
+ {
+  "id": "3x3-f2l-41",
+  "name": "F2L 41",
+  "group": "pieces-in-slot",
+  "algs": [
+   "R U' R' r U' r' U2 r U r'",
+   "R U' R' F' L' U2 L F",
+   "R U R' U' y M U' R' F R U M'",
+   "R U R' U' R U' R' U2 y' R' U' R"
+  ]
+ }
+]
