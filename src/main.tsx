@@ -6,6 +6,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Route, Routes } from 'react-router';
 import { Shell } from './components/Shell.tsx';
 import { db } from './lib/db.ts';
+import { watchForUpdates } from './lib/update.ts';
 import { AlgsPage } from './pages/Algs.tsx';
 import { CasePage } from './pages/Case.tsx';
 import { CoachPage } from './pages/Coach.tsx';
@@ -24,6 +25,8 @@ const LessonPage = lazy(() => import('./pages/LessonPage.tsx'));
 
 // Asks the browser not to clear the user's times when it runs low on space.
 void db.solves.count().then((n) => n > 0 && navigator.storage?.persist?.()).catch(() => {});
+
+watchForUpdates();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
