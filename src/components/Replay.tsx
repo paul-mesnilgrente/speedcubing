@@ -2,6 +2,7 @@ import type { TwistyPlayer } from 'cubing/twisty';
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Puzzle } from '../algs/catalog.ts';
+import { createPlayer } from '../lib/twisty.ts';
 
 export interface ReplayHandle {
   /** Shows the cube just after this move, or before the first one with -1. */
@@ -26,14 +27,10 @@ export default function Replay({ setup, alg, puzzle, atEnd, onMove, ref }: {
   useEffect(() => {
     let stop = false;
     let created: TwistyPlayer | undefined;
-    import('cubing/twisty')
-      .then(({ TwistyPlayer }) => {
+    createPlayer(puzzle)
+      .then((player) => {
         if (stop || !box.current) return;
-        created = new TwistyPlayer({
-          puzzle: puzzle === '222' ? '2x2x2' : '3x3x3',
-          background: 'none', hintFacelets: 'none', controlPanel: 'bottom-row', viewerLink: 'none',
-          tempoScale: 1.5, cameraLatitude: 32, cameraLongitude: 28,
-        });
+        created = player;
         box.current.append(created);
         setPlayer(created);
       })

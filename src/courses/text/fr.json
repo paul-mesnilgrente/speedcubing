@@ -35,7 +35,7 @@
     },
     "try": {
       "title": "Essaie chaque mouvement",
-      "text": "Appuie sur un mouvement pour le voir, et fais-le en même temps sur ton cube."
+      "text": "Appuie sur un mouvement pour le voir, et fais-le en même temps sur ton cube. Les mouvements s’enchaînent."
     },
     "hold": {
       "title": "Comment tenir le cube",
@@ -607,7 +607,7 @@
     },
     "try": {
       "title": "Essaie chaque mouvement",
-      "text": "Appuie sur un mouvement pour le voir, et fais-le en même temps sur ton cube."
+      "text": "Appuie sur un mouvement pour le voir, et fais-le en même temps sur ton cube. Les mouvements s’enchaînent."
     },
     "check": {
       "question": "Comment sais-tu quelle couleur va sur un côté ?",
