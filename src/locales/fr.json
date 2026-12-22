@@ -19,7 +19,7 @@
     "333": {
       "new": {
         "title": "Je ne sais pas encore le résoudre",
-        "text": "On commence par un guide pour ta première résolution."
+        "text": "On commence par ta première résolution."
       },
       "beginner": {
         "title": "Je le résous couche par couche",
@@ -52,7 +52,7 @@
   "stages": {
     "first-solve": {
       "title": "Ta première résolution",
-      "text": "Lis le guide avec un cube en main, à ton rythme. Il est en anglais pour l’instant."
+      "text": "Des leçons pas à pas arrivent bientôt sur le site. Si tu sais déjà résoudre le cube, passe à la suite."
     },
     "f2l-basics": {
       "title": "F2L : les premières paires",
@@ -100,6 +100,7 @@
     }
   },
   "today": {
+    "canDo": "J’y arrive",
     "title": "Aujourd’hui",
     "finished": "C’est tout pour aujourd’hui",
     "reviews_zero": "Aucune révision à faire",
@@ -132,11 +133,6 @@
     "see": "Voir les cas",
     "work": "Travailler ça maintenant",
     "level": "Changer mon niveau"
-  },
-  "guide": {
-    "open": "Ouvrir le guide",
-    "read": "Guide (en anglais)",
-    "done": "J’y arrive"
   },
   "session": {
     "done": "Séance terminée",

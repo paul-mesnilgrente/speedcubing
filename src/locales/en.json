@@ -19,7 +19,7 @@
     "333": {
       "new": {
         "title": "I can't solve it yet",
-        "text": "Start with a guide to your first solve."
+        "text": "Start with your first solve."
       },
       "beginner": {
         "title": "I solve it layer by layer",
@@ -52,7 +52,7 @@
   "stages": {
     "first-solve": {
       "title": "Your first solve",
-      "text": "Read the guide with a cube in hand, at your own pace. It is in English for now."
+      "text": "Step-by-step lessons are coming to this site soon. If you can already solve the cube, move on."
     },
     "f2l-basics": {
       "title": "F2L: first pairs",
@@ -100,6 +100,7 @@
     }
   },
   "today": {
+    "canDo": "I can do it",
     "title": "Today",
     "finished": "Done for today",
     "reviews_zero": "No reviews due",
@@ -132,11 +133,6 @@
     "see": "See the cases",
     "work": "Work on this now",
     "level": "Change my level"
-  },
-  "guide": {
-    "open": "Open the guide",
-    "read": "Guide (in English)",
-    "done": "I can do it"
   },
   "session": {
     "done": "Session finished",

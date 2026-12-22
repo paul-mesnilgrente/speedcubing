@@ -204,7 +204,7 @@ input[role='switch']:checked::after { translate: 18px 0; }
 .pad-inspecting .digits { color: var(--ao5); }
 .pad-late .digits { color: var(--hold); }
 .only-touch { display: none; }
-.timer-page { display: grid; grid-template-columns: minmax(0, 1fr) 320px; min-height: calc(100dvh - var(--top)); }
+.timer-page { display: grid; grid-template-columns: minmax(0, 1fr) 320px; min-height: calc(100svh - var(--top)); }
 .timer-main { display: grid; grid-template-rows: auto 1fr auto; padding: 24px; gap: 12px; }
 .timer-main .pad { height: 100%; }
 .scramble { min-height: 104px; display: grid; justify-items: center; align-content: start; gap: 6px; text-align: center; }
@@ -322,17 +322,19 @@ details[open] > summary { margin-bottom: 14px; }
 @media (max-width: 1000px) {
   .nav a svg { display: none; }
   .timer-page { grid-template-columns: 1fr; }
-  .timer-main { min-height: calc(100dvh - var(--top) - var(--bottom-nav) - 70px); }
+  .timer-main { min-height: calc(100svh - var(--top) - var(--bottom-nav) - 70px); }
   .timer-side { border: 0; grid-template-columns: 1fr 1fr; align-items: start; }
   .session-bar { grid-column: 1 / -1; }
   .coach { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
-  :root { --bottom-nav: calc(62px + env(safe-area-inset-bottom)); }
+  /* Phone browsers change safe-area-inset-bottom while their own bar slides away. Sizing the menu with it
+     makes the menu jump, so its size uses the maximum and only its position follows the current value. */
+  :root { --safe-bottom: env(safe-area-max-inset-bottom, 36px); --bottom-nav: calc(62px + var(--safe-bottom)); }
   main { padding-bottom: var(--bottom-nav); }
   .top { padding: 0 8px 0 16px; gap: 8px; }
   .top .segmented { margin-left: auto; }
-  .nav { position: fixed; inset: auto 0 0; height: var(--bottom-nav); padding: 0 4px env(safe-area-inset-bottom); justify-content: space-around; background: var(--panel); border-top: 1px solid var(--line); }
+  .nav { position: fixed; inset: auto 0 calc(env(safe-area-inset-bottom, 0px) - var(--safe-bottom)); height: var(--bottom-nav); padding: 0 4px var(--safe-bottom); justify-content: space-around; background: var(--panel); border-top: 1px solid var(--line); }
   .nav a { flex: 1; min-width: 0; flex-direction: column; justify-content: center; gap: 3px; padding: 4px 0; font-size: 0.72rem; border-radius: 0; }
   .nav a svg { display: block; }
   .nav a.active { box-shadow: inset 0 3px 0 var(--accent); border-radius: 0; }

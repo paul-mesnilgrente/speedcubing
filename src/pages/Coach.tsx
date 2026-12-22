@@ -9,8 +9,6 @@ import { useSettings } from '../lib/settings.ts';
 import { formatTime } from '../lib/time.ts';
 import { useCaseTimes, usePuzzleSolves, useProgress } from '../lib/useData.ts';
 
-export const guideUrl = (page: string) => `${import.meta.env.BASE_URL}guides/docs/${page}`;
-
 export function CoachPage() {
   const { puzzle, startStage } = useSettings();
   return startStage[puzzle] ? <Today key={puzzle} startStage={startStage[puzzle]} /> : <Welcome key={puzzle} />;
@@ -67,12 +65,9 @@ function Today({ startStage }: { startStage: string }) {
                 <strong>{t(`stages.${reading.id}.title`)}</strong>
                 <span className="muted">{t(`stages.${reading.id}.text`)}</span>
               </div>
-              <div className="row">
-                <a className="button" href={guideUrl(reading.guide!)}>{t('guide.open')}</a>
-                <button type="button" className="button primary" onClick={() => setFor('startStage', puzzle, nextStage(puzzle, reading))}>
-                  {t('guide.done')}
-                </button>
-              </div>
+              <button type="button" className="button primary" onClick={() => setFor('startStage', puzzle, nextStage(puzzle, reading))}>
+                {t('today.canDo')}
+              </button>
             </li>
           )}
           <Task done={!plan.reviews.length} icon={<RotateCcw aria-hidden="true" />} title={t('today.reviews', { count: plan.reviews.length })} text={t('today.reviewsText')} />
@@ -112,7 +107,6 @@ function Today({ startStage }: { startStage: string }) {
                 )}
                 <div className="links">
                   {stage.set && <Link to={`/algs/${stage.set}`}>{t('roadmap.see')}</Link>}
-                  {stage.guide && state !== 'next' && <a href={guideUrl(stage.guide)}>{t('guide.read')}</a>}
                   {state !== 'current' && learned < Math.max(1, casesOfStage(stage).length) && (
                     <button type="button" className="link" onClick={() => setFor('startStage', puzzle, stage.id)}>{t('roadmap.work')}</button>
                   )}

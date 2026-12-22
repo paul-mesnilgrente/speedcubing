@@ -6,21 +6,19 @@ import { finalTime, startOfDay } from './time.ts';
 
 export interface Stage {
   id: string;
-  /** Set to learn from. A stage without one is a written guide to read. */
+  /** Set to learn from. A stage without one is done when the user says so. */
   set?: SetId;
   /** Only these groups of the set. */
   groups?: string[];
-  /** Page of the written guides that goes with this stage. */
-  guide?: string;
 }
 
 /** What to learn, in order. Titles and descriptions are in the translations under "stages". */
 export const ROADMAP: Record<Puzzle, Stage[]> = {
   '333': [
-    { id: 'first-solve', guide: 'beginner-method' },
-    { id: 'f2l-basics', set: 'f2l', groups: ['free-pairs'], guide: 'beginner-cfop/intuitive-f2l' },
-    { id: 'oll2', set: 'oll2', guide: 'beginner-cfop/look-oll' },
-    { id: 'pll2', set: 'pll2', guide: 'beginner-cfop/look-pll' },
+    { id: 'first-solve' },
+    { id: 'f2l-basics', set: 'f2l', groups: ['free-pairs'] },
+    { id: 'oll2', set: 'oll2' },
+    { id: 'pll2', set: 'pll2' },
     { id: 'f2l', set: 'f2l' },
     { id: 'pll', set: 'pll' },
     { id: 'oll', set: 'oll' },

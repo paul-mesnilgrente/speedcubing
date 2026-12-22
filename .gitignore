@@ -1,9 +1,6 @@
 node_modules
 /dist
 /dev-dist
-/guides/build
-.docusaurus
-.cache-loader
 *.tsbuildinfo
 .DS_Store
 .env*.local

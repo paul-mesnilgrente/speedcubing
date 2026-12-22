@@ -11,7 +11,6 @@ npm install
 npm run dev          # http://localhost:5173/speedcubing/
 npm test
 npm run build        # into dist/
-npm run build:guides # the written guides, into dist/guides/
 ```
 
 A push to `main` tests, builds and publishes to GitHub Pages.
@@ -23,7 +22,6 @@ A push to `main` tests, builds and publishes to GitHub Pages.
 | `src/lib` | Averages, spaced reviews, daily plan, storage, csTimer files |
 | `src/pages`, `src/components` | The interface |
 | `src/locales` | One file per language. [How to add one](src/locales/README.md) |
-| `guides` | The written guides (Docusaurus), published under `/guides/` |
 
 ## Credits
 

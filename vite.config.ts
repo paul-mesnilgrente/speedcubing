@@ -27,9 +27,6 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,wasm}'],
         maximumFileSizeToCacheInBytes: 6_000_000,
-        // The written guides are a separate site under the same address.
-        globIgnores: ['guides/**'],
-        navigateFallbackDenylist: [/\/speedcubing\/(guides|docs)(\/|$)/],
       },
     }),
   ],
