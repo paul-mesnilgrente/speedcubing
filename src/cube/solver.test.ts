@@ -17,7 +17,8 @@ const many = (n: number, faces?: string) => Array.from({ length: n }, () => scra
 const none = new Map<string, string>();
 const paintOf = (state: State) => state.map(faceOf);
 
-it('solves any 3x3 step by step, from any colour', () => {
+// 60 full solves: past the usual 5 s limit on a slow machine.
+it('solves any 3x3 step by step, from any colour', { timeout: 60_000 }, () => {
   let turns = 0;
   many(60).forEach((s, i) => {
     const start = apply(SOLVED, s);
