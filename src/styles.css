@@ -146,7 +146,7 @@ input[role='switch']:checked::after { translate: 18px 0; }
 .nav a { display: flex; align-items: center; gap: 8px; padding: 9px 13px; border-radius: 10px; color: var(--muted); text-decoration: none; font-weight: 500; white-space: nowrap; }
 .nav a:hover { color: var(--text); background: var(--raised); }
 .nav a.active { color: var(--text); box-shadow: inset 0 -3px 0 var(--accent); border-radius: 10px 10px 4px 4px; }
-.page { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; display: grid; gap: 22px; }
+.page { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
 .page > * { min-width: 0; }
 .page.narrow { max-width: 740px; }
 .back { display: inline-flex; align-items: center; gap: 6px; width: fit-content; color: var(--muted); }
@@ -388,23 +388,28 @@ details[open] > summary { margin-bottom: 14px; }
   .nav a svg { display: none; }
 }
 @media (max-width: 1000px) {
-  .timer-page { grid-template-columns: 1fr; }
+  .timer-page { grid-template-columns: minmax(0, 1fr); }
   .timer-main { min-height: calc(100svh - var(--top) - var(--bottom-nav) - 70px); }
   .timer-side { border: 0; grid-template-columns: 1fr 1fr; align-items: start; }
   .session-bar { grid-column: 1 / -1; }
-  .coach { grid-template-columns: 1fr; }
+  .coach { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
   /* Phone browsers change safe-area-inset-bottom while their own bar slides away. Sizing the menu with it
      makes the menu jump, so its size uses the maximum and only its position follows the current value. */
-  :root { --safe-bottom: env(safe-area-max-inset-bottom, 36px); --bottom-nav: calc(62px + var(--safe-bottom)); }
+  :root { --safe-now: env(safe-area-inset-bottom, 0px); --safe-bottom: env(safe-area-max-inset-bottom, 36px); --bottom-nav: calc(62px + var(--safe-bottom)); }
+  /* Firefox on Android counts the phone's own buttons in the inset although the page stops above them
+     (https://bugzilla.mozilla.org/show_bug.cgi?id=2057232), which left a gap under the menu. */
+  @supports (-moz-appearance: none) {
+    :root { --safe-now: 0px; --safe-bottom: 0px; }
+  }
   main { padding-bottom: var(--bottom-nav); }
   .top { padding: 0 8px 0 16px; gap: 8px; }
   .top .segmented { margin-left: auto; flex: none; }
   /* Every option stays in sight: a menu cut off at the edge looks broken on a phone. */
   main .segmented { flex-wrap: wrap; overflow: visible; }
   main .segmented :is(button, a) { flex: 1 0 auto; }
-  .nav { position: fixed; inset: auto 0 calc(env(safe-area-inset-bottom, 0px) - var(--safe-bottom)); height: var(--bottom-nav); padding: 0 4px var(--safe-bottom); justify-content: space-around; background: var(--panel); border-top: 1px solid var(--line); }
+  .nav { position: fixed; inset: auto 0 min(0px, var(--safe-now) - var(--safe-bottom)); height: var(--bottom-nav); padding: 0 4px var(--safe-bottom); justify-content: space-around; background: var(--panel); border-top: 1px solid var(--line); }
   .nav a { flex: 1; min-width: 0; flex-direction: column; justify-content: center; gap: 3px; padding: 4px 0; font-size: 0.72rem; border-radius: 0; }
   .nav a svg { display: block; }
   .nav a.active { box-shadow: inset 0 3px 0 var(--accent); border-radius: 0; }
