@@ -16,6 +16,8 @@ export interface Solve {
   ms: number;
   penalty: Penalty;
   scramble: string;
+  /** The moves of the solve, when the user has written them down to replay it. */
+  solution?: string;
   comment?: string;
 }
 /** Where the user stands with one case. There is no row for a case never started. */

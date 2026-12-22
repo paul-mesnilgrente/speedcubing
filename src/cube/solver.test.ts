@@ -1,0 +1,135 @@
+import { cube3x3x3 } from 'cubing/puzzles';
+import { describe, expect, it } from 'vitest';
+import { getCase } from '../algs/catalog.ts';
+import { analyse } from './analyse.ts';
+import { apply, FACES, faceOf, formatAlg, parseAlg, SOLVED, type State } from './engine.ts';
+import { isSolved, view } from './frame.ts';
+import { movesOf, solveCfop, solveOrtega, turnsIn } from './method.ts';
+import { orbitsOf, readPaint } from './pieces.ts';
+import { scrambleTo, shortest222 } from './shortest.ts';
+
+/** Always the same scrambles, so that a failure can be repeated. */
+let seed = 7;
+const random = (n: number) => (seed = (seed * 48271) % 2147483647) % n;
+const scramble = (faces = 'URFDLB', length = 25) =>
+  Array.from({ length }, () => faces[random(faces.length)] + ['', "'", '2'][random(3)]!).join(' ');
+const many = (n: number, faces?: string) => Array.from({ length: n }, () => scramble(faces));
+const none = new Map<string, string>();
+const paintOf = (state: State) => state.map(faceOf);
+
+it('solves any 3x3 step by step, from any colour', () => {
+  let turns = 0;
+  many(60).forEach((s, i) => {
+    const start = apply(SOLVED, s);
+    const steps = solveCfop(start, { colour: FACES[i % 6]!, lastLayer: i % 2 ? 'two' : 'four', choices: none });
+    expect(isSolved(apply(start, movesOf(steps)), 3), s).toBe(true);
+    turns += turnsIn(movesOf(steps));
+  });
+  expect(turns / 60).toBeLessThan(70);
+});
+
+it('solves any 2x2 step by step, from any colour', () => {
+  many(120).forEach((s, i) => {
+    const start = apply(SOLVED, `${['', 'x', 'y z'][i % 3]} ${s}`);
+    const steps = solveOrtega(start, { colour: FACES[i % 6]!, choices: none });
+    expect(isSolved(apply(start, movesOf(steps)), 2), s).toBe(true);
+  });
+});
+
+it('uses the algorithms the user chose', () => {
+  const c = getCase('3x3-oll-27')!;
+  for (const alg of c.algs.slice(0, 3)) {
+    const [step] = solveCfop(c.state, { colour: 'D', lastLayer: 'two', choices: new Map([[c.id, alg]]) });
+    expect(step).toMatchObject({ kind: 'oll', caseId: c.id });
+    expect(formatAlg(step!.moves)).toContain(formatAlg(parseAlg(alg)!.slice(1)));
+  }
+});
+
+it('has nothing to do on a solved cube', () => {
+  expect(solveCfop(apply(SOLVED, 'x y'), { colour: 'U', lastLayer: 'two', choices: none })).toEqual([]);
+  expect(shortest222(apply(SOLVED, 'x y'))).toEqual([]);
+});
+
+it('finds the shortest 2x2 solutions', () => {
+  for (const s of ['R', "R U'", "R U' F2", "R U R' U'"]) expect(shortest222(apply(SOLVED, s))).toHaveLength(parseAlg(s)!.length);
+  for (const s of many(25)) {
+    const start = apply(SOLVED, s);
+    const moves = shortest222(start);
+    expect(moves.length).toBeLessThanOrEqual(11);
+    expect(isSolved(apply(start, moves), 2), s).toBe(true);
+  }
+});
+
+it('describes positions as cubing.js does', async () => {
+  const solved = (await cube3x3x3.kpuzzle()).defaultPattern();
+  for (const s of many(20)) {
+    const { CORNERS, EDGES } = solved.applyAlg(s).patternData;
+    const { corners, edges } = orbitsOf(apply(SOLVED, s));
+    expect(corners).toEqual({ pieces: [...CORNERS!.pieces], orientation: [...CORNERS!.orientation] });
+    expect(edges).toEqual({ pieces: [...EDGES!.pieces], orientation: [...EDGES!.orientation] });
+  }
+});
+
+describe('a painted cube', () => {
+  it('is read back', async () => {
+    for (const s of many(20)) {
+      const state = apply(SOLVED, s);
+      expect(readPaint(paintOf(state), '333')).toEqual({ state });
+    }
+    for (const s of many(5)) {
+      const state = apply(SOLVED, `x y ${s}`);
+      const read = readPaint(paintOf(state), '222');
+      if ('error' in read) throw new Error(read.error);
+      const again = apply(SOLVED, await scrambleTo(read.state, '222'));
+      const corners = SOLVED.filter((i) => ![1, 3, 4, 5, 7].includes(i % 9));
+      expect(corners.map((i) => faceOf(again[i]!))).toEqual(corners.map((i) => faceOf(state[i]!)));
+    }
+  });
+  it('is refused when it cannot be solved', () => {
+    const paint = paintOf(SOLVED);
+    const swap = (...pairs: [number, number][]) => {
+      const p = [...paint];
+      for (const [a, b] of pairs) [p[a], p[b]] = [p[b]!, p[a]!];
+      return readPaint(p, '333');
+    };
+    const flipped = swap([7, 19]);
+    expect(flipped).toMatchObject({ error: 'flip' });
+    expect(swap([8, 9])).toMatchObject({ error: 'piece' });
+    expect(swap([19, 10])).toMatchObject({ error: 'swap' });
+    const twisted = [...paint];
+    [twisted[8], twisted[9], twisted[20]] = [paint[9]!, paint[20]!, paint[8]!];
+    expect(readPaint(twisted, '333')).toMatchObject({ error: 'twist' });
+    expect(readPaint(paint.map((c, i) => (i === 7 ? null : c)), '333')).toMatchObject({ error: 'missing', slots: [7] });
+  });
+});
+
+describe('a replayed solve', () => {
+  it('is cut into the steps it was made of', () => {
+    for (const s of many(20)) {
+      const start = apply(SOLVED, s);
+      const steps = solveCfop(start, { colour: 'U', lastLayer: 'two', choices: none });
+      const seen = analyse(start, movesOf(steps), 3);
+      expect(seen.solved).toBe(true);
+      expect(seen.rest).toEqual([]);
+      expect(formatAlg(movesOf(seen.steps))).toBe(formatAlg(movesOf(steps)));
+      expect(seen.steps.at(0)!.kind).toBe('cross');
+    }
+  });
+  it('keeps the moves of an unfinished solve', () => {
+    const seen = analyse(apply(SOLVED, 'R U F'), parseAlg("F' U'")!, 3);
+    expect(seen.solved).toBe(false);
+    expect([...movesOf(seen.steps), ...seen.rest]).toHaveLength(2);
+  });
+  it('works on a 2x2', () => {
+    for (const s of many(20)) {
+      const start = apply(SOLVED, s);
+      const steps = solveOrtega(start, { colour: 'U', choices: none });
+      const seen = analyse(start, movesOf(steps), 2);
+      expect(seen.solved && seen.rest.length === 0, s).toBe(true);
+    }
+  });
+});
+
+it('renames colours without turning the cube', () => {
+  expect(view(apply(SOLVED, 'x y2'))).toEqual(SOLVED);
+});
