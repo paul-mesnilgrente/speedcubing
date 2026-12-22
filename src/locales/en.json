@@ -1,5 +1,9 @@
 {
   "language": "English",
+  "preview": {
+    "label": "Preview of PR {{number}}, with its own times.",
+    "leave": "Go to the real site"
+  },
   "nav": {
     "label": "Main menu",
     "coach": "Coach",

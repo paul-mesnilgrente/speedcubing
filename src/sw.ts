@@ -23,6 +23,7 @@ async function page(): Promise<Response> {
   return (await matchPrecache(PAGE)) ?? fetch(PAGE);
 }
 // Before the kept files, which would otherwise answer for the home page.
-registerRoute(new NavigationRoute(page));
+// Previews of pull requests sit in folders of the site, and are other versions of it: they go to the network.
+registerRoute(new NavigationRoute(page, { denylist: [new RegExp(`^${import.meta.env.BASE_URL}pr-`)] }));
 precacheAndRoute(self.__WB_MANIFEST);
 cleanupOutdatedCaches();
