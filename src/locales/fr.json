@@ -200,6 +200,11 @@
     "2x2-oll": "Regarde les autocollants jaunes du dessus, puis ceux des côtés. La face du bas est blanche.",
     "2x2-solved": "Regarde les autocollants jaunes, puis les couleurs des côtés. S’il y a une rangée extérieure, c’est la couche du bas."
   },
+  "trainTabs": {
+    "label": "Type d’entraînement",
+    "algs": "Exécution",
+    "quiz": "Reconnaissance"
+  },
   "train": {
     "title": "Entraînement libre",
     "set": "Algorithmes",
@@ -219,9 +224,48 @@
     "tryAll": "Travailler tous les cas",
     "toCoach": "Apprendre avec le coach"
   },
+  "quiz": {
+    "title": "Quiz de reconnaissance",
+    "text": "Un cas s’affiche, vu de n’importe quel côté. Trouve lequel c’est, le plus vite possible.",
+    "kind": "Réponse",
+    "kinds": {
+      "name": "Donner le nom",
+      "alg": "Donner l’algorithme"
+    },
+    "count_one": "{{count}} question. Les cas ratés ou lents reviennent plus souvent.",
+    "count_other": "{{count}} questions. Les cas ratés ou lents reviennent plus souvent.",
+    "start": "Commencer",
+    "stop": "Arrêter",
+    "progress": "Avancement du quiz",
+    "ask": {
+      "name": "Quel est ce cas ?",
+      "alg": "Quel algorithme résout ce cas ?"
+    },
+    "picture": "Le cas à reconnaître",
+    "unknown": "Je ne sais pas",
+    "right": "Bonne réponse en {{time}} s",
+    "wrong": "C’était {{name}}",
+    "answer": "La bonne réponse",
+    "yours": "Ta réponse",
+    "next": "Continuer",
+    "done": "Quiz terminé",
+    "score": "Bonnes réponses",
+    "scoreValue": "{{n}} sur {{total}}",
+    "time": "Temps habituel",
+    "seconds": "{{time}} s",
+    "before": "{{time}} s avant ce quiz",
+    "revisit": "À revoir",
+    "revisitText": "Les cas ratés, puis ceux qui t’ont pris bien plus de temps que les autres.",
+    "perfect": "Aucun cas raté ni lent. Tu peux passer à une série plus grande.",
+    "again": "Refaire un quiz",
+    "redo_one": "Retravailler ce cas",
+    "redo_other": "Retravailler ces {{count}} cas",
+    "change": "Changer de série"
+  },
   "algs": {
     "sets": "Séries",
     "train": "Travailler cette série",
+    "quiz": "Reconnaître les cas",
     "allKnown": "Je les connais déjà tous",
     "confirmKnown_one": "Marquer {{count}} cas comme connu ? Il reviendra cette semaine pour vérification.",
     "confirmKnown_other": "Marquer {{count}} cas comme connus ? Ils reviendront cette semaine pour vérification.",

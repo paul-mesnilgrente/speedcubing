@@ -10,6 +10,7 @@ import { AlgsPage } from './pages/Algs.tsx';
 import { CasePage } from './pages/Case.tsx';
 import { CoachPage } from './pages/Coach.tsx';
 import { NotFoundPage } from './pages/NotFound.tsx';
+import { QuizPage } from './pages/Quiz.tsx';
 import { SessionPage } from './pages/Session.tsx';
 import { SettingsPage } from './pages/Settings.tsx';
 import { StatsPage } from './pages/Stats.tsx';
@@ -29,6 +30,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="algs/:setId?" element={<AlgsPage />} />
           <Route path="algs/:setId/:caseId" element={<CasePage />} />
           <Route path="train" element={<TrainPage />} />
+          <Route path="train/quiz" element={<QuizPage />} />
           <Route path="session" element={<SessionPage />} />
           <Route path="stats" element={<StatsPage />} />
           <Route path="settings" element={<SettingsPage />} />

@@ -200,6 +200,11 @@
     "2x2-oll": "Look at the yellow stickers on top, then on the sides. The bottom face is white.",
     "2x2-solved": "Look at the yellow stickers, then the colours on the sides. An outer row, when there is one, is the bottom layer."
   },
+  "trainTabs": {
+    "label": "Kind of practice",
+    "algs": "Execution",
+    "quiz": "Recognition"
+  },
   "train": {
     "title": "Free practice",
     "set": "Algorithms",
@@ -219,9 +224,48 @@
     "tryAll": "Practise all cases",
     "toCoach": "Learn with the coach"
   },
+  "quiz": {
+    "title": "Recognition quiz",
+    "text": "A case shows up, seen from any side. Tell which one it is, as fast as you can.",
+    "kind": "Answer",
+    "kinds": {
+      "name": "Give the name",
+      "alg": "Give the algorithm"
+    },
+    "count_one": "{{count}} question. Cases you miss or find slowly come back more often.",
+    "count_other": "{{count}} questions. Cases you miss or find slowly come back more often.",
+    "start": "Start",
+    "stop": "Stop",
+    "progress": "Quiz progress",
+    "ask": {
+      "name": "Which case is this?",
+      "alg": "Which algorithm solves this case?"
+    },
+    "picture": "The case to recognise",
+    "unknown": "I don't know",
+    "right": "Right in {{time}} s",
+    "wrong": "It was {{name}}",
+    "answer": "The right answer",
+    "yours": "Your answer",
+    "next": "Continue",
+    "done": "Quiz finished",
+    "score": "Right answers",
+    "scoreValue": "{{n}} out of {{total}}",
+    "time": "Usual time",
+    "seconds": "{{time}} s",
+    "before": "{{time}} s before this quiz",
+    "revisit": "To go over",
+    "revisitText": "The cases you missed, then those that took you much longer than the others.",
+    "perfect": "No missed or slow case. You can move on to a bigger set.",
+    "again": "Take another quiz",
+    "redo_one": "Practise this case again",
+    "redo_other": "Practise these {{count}} cases again",
+    "change": "Change set"
+  },
   "algs": {
     "sets": "Sets",
     "train": "Practise this set",
+    "quiz": "Recognise the cases",
     "allKnown": "I already know them all",
     "confirmKnown_one": "Mark {{count}} case as known? It will come back for a check this week.",
     "confirmKnown_other": "Mark {{count}} cases as known? They will come back for a check this week.",

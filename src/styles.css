@@ -126,8 +126,8 @@ input[role='switch']::after { content: ''; position: absolute; inset: 3px auto 3
 input[role='switch']:checked { background: var(--go); }
 input[role='switch']:checked::after { translate: 18px 0; }
 .segmented { display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--raised); width: fit-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
-.segmented button { border: 0; background: none; min-height: 38px; padding: 4px 14px; border-radius: 9px; font-weight: 500; color: var(--muted); cursor: pointer; white-space: nowrap; }
-.segmented button[aria-pressed='true'] { background: var(--panel); color: var(--text); box-shadow: 0 1px 2px rgb(0 0 0 / 0.16); }
+.segmented :is(button, a) { display: grid; place-items: center; flex: none; text-decoration: none; border: 0; background: none; min-height: 38px; padding: 4px 14px; border-radius: 9px; font-weight: 500; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.segmented :is([aria-pressed='true'], [aria-current='page']) { background: var(--panel); color: var(--text); box-shadow: 0 1px 2px rgb(0 0 0 / 0.16); }
 .field { display: grid; gap: 4px; font-size: 0.875rem; color: var(--muted); }
 .field select, .field input { color: var(--text); font-size: 1rem; }
 .filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; }

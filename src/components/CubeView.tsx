@@ -76,14 +76,15 @@ function TopView({ state, paint, size, depth }: { state: State; paint: Paint; si
   );
 }
 
-export function CaseView({ c, className = '' }: { c: AlgCase; className?: string }) {
+/** A case as in the library, or as `state` when it is seen from another side. */
+export function CaseView({ c, state = c.state, className = '' }: { c: AlgCase; state?: State; className?: string }) {
   const paint = PAINT[c.goal];
   const size = c.puzzle === '222' ? 2 : 3;
   // EG and Ortega cases also depend on the bottom layer, so show it when it is not solved.
   const bottom = c.goal === '2x2-solved' && !SLOTS.every((s, i) => s.pos[1] === 1 || pieceSize(i) !== 3 || c.state[i] === i);
   return (
     <span className={`cube ${className}`}>
-      {c.goal === 'f2l' ? <CornerView state={c.state} paint={paint} /> : <TopView state={c.state} paint={paint} size={size} depth={bottom ? 2 : 1} />}
+      {c.goal === 'f2l' ? <CornerView state={state} paint={paint} /> : <TopView state={state} paint={paint} size={size} depth={bottom ? 2 : 1} />}
     </span>
   );
 }
