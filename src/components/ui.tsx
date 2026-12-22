@@ -7,7 +7,7 @@ export function useCaseName() {
   const { t, i18n } = useTranslation();
   return (c: AlgCase): string => {
     if (i18n.exists(`caseNames.${c.name}`)) return t(`caseNames.${c.name}`);
-    // Computed 2x2 cases are called "group number".
+    // Many 2x2 cases are called "group number".
     const [, group, n] = /^([a-z]+) (\d+)$/.exec(c.name) ?? [];
     return group ? `${t(`caseNames.${group}`)} ${n}` : c.name;
   };

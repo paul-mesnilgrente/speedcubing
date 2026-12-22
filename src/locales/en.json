@@ -283,7 +283,22 @@
     "allKnown": "I already know them all",
     "confirmKnown_one": "Mark {{count}} case as known? It will come back for a check this week.",
     "confirmKnown_other": "Mark {{count}} cases as known? They will come back for a check this week.",
-    "computed": "These algorithms were computed for this site, looking for short solutions that turn well. If you already use others, open a case and enter yours."
+    "source": "Algorithms from <a>SpeedCubeDB</a>, with its author’s permission."
+  },
+  "slots": {
+    "where": "Where does the pair go?",
+    "names": {
+      "fr": "Front right",
+      "fl": "Front left",
+      "br": "Back right",
+      "bl": "Back left"
+    },
+    "seen": {
+      "fr": "The same case, with the pair going in at the front right. The picture shows the cube from that side, but hold it as it is to do the algorithm.",
+      "fl": "The same case, with the pair going in at the front left. The picture shows the cube from that side, but hold it as it is to do the algorithm.",
+      "br": "The same case, with the pair going in at the back right. The picture shows the cube from that side, but hold it as it is to do the algorithm.",
+      "bl": "The same case, with the pair going in at the back left. The picture shows the cube from that side, but hold it as it is to do the algorithm."
+    }
   },
   "sets": {
     "f2l": {
@@ -521,7 +536,7 @@
     "imported_other": "{{count}} times imported.",
     "skipped": "Left out, as they are for other puzzles: {{names}}.",
     "badFile": "This file could not be read.",
-    "credits": "Scrambles and 3D cube by cubing.js. 3x3 algorithms from the moishy-cubing library, originally from SpeedCubeDB."
+    "credits": "Scrambles and 3D cube by cubing.js. Algorithms from SpeedCubeDB, with its author’s permission."
   },
   "notFound": {
     "title": "This page does not exist",

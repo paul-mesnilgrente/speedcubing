@@ -29,7 +29,7 @@ for (const puzzle of ['3x3', '2x2'] as const) {
     const sets = SETS.filter((s) => s.puzzle === (puzzle === '3x3' ? '333' : '222'));
     const pages = [
       '', ...PAGES, 'train?pick=all',
-      ...sets.flatMap((s) => [`algs/${s.id}`, `algs/${s.id}/${s.cases[0]!.id}`, `train/quiz?set=${s.id}`]),
+      ...sets.flatMap((s) => [`algs/${s.id}`, `algs/${s.id}/${s.cases[0]!.id}`, ...(s.cases[0]!.slots ? [`algs/${s.id}?slot=bl`, `algs/${s.id}/${s.cases[0]!.id}?slot=bl`] : []), `train/quiz?set=${s.id}`]),
       ...LESSONS.map((l) => `learn/${l.id}`),
     ];
     for (const width of phone() ? [320, 384] : [780, 1280]) {

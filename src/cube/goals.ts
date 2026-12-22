@@ -1,4 +1,4 @@
-import { apply, faceOf, invert, normalise, parseAlg, pieceSize, SLOTS, SOLVED, type State } from './engine.ts';
+import { apply, faceOf, invert, normalise, ORIENTATIONS, parseAlg, pieceSize, SLOTS, SOLVED, type State } from './engine.ts';
 
 export type Goal = 'f2l' | 'eoll' | 'oll' | 'cpll' | 'pll' | '2x2-oll' | '2x2-solved';
 
@@ -24,8 +24,12 @@ export const GOALS: Record<Goal, (s: State) => boolean> = {
 };
 
 /** Whether the algorithm takes the state to the goal, whatever way the cube ends up being held. */
-export const solves = (state: State, alg: string, goal: Goal) =>
-  GOALS[goal](normalise(apply(state, alg)));
+export function solves(state: State, alg: string, goal: Goal): boolean {
+  const end = apply(state, alg);
+  // With no centres to go by, a 2x2 is done as soon as it is from any side.
+  if (goal.startsWith('2x2')) return ORIENTATIONS.some((o) => GOALS[goal](apply(end, o)));
+  return GOALS[goal](normalise(end));
+}
 
 export type AlgCheck = 'ok' | 'invalid' | 'wrong';
 

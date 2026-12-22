@@ -138,6 +138,7 @@ export const ORIENTATIONS = ['', 'x', 'x2', "x'", 'z', "z'"].flatMap((a) =>
 
 const CENTRES = [4, 13, 22, 31, 40, 49];
 const centresHome = (s: State) => CENTRES.every((c) => s[c] === c);
+const BOTTOM_CORNERS = SOLVED.filter((i) => faceOf(i) === 'D' && pieceSize(i) === 3);
 
 /** Turns the whole cube back to its usual orientation. */
 export function normalise(state: State): State {
@@ -148,12 +149,25 @@ export function normalise(state: State): State {
   throw new Error('Centres are not in a reachable position');
 }
 
-/** The state, held in the usual orientation, that the algorithm solves. */
-export function stateSolvedBy(alg: string): State {
+/**
+ * How to hold a solved cube, before undoing the algorithm, to get the case it solves with the last
+ * layer on top. A 2x2 has no centres, so it is held by its bottom face, which every 2x2 case has done.
+ */
+export function holdBefore(alg: string, size: 2 | 3 = 3): string {
   const undo = invert(alg);
+  let best = '';
+  let most = -1;
   for (const o of ORIENTATIONS) {
     const s = apply(apply(SOLVED, o), undo);
-    if (centresHome(s)) return s;
+    if (size === 3 && centresHome(s)) return o;
+    if (size === 3 || !BOTTOM_CORNERS.every((c) => faceOf(s[c]!) === 'D')) continue;
+    const home = BOTTOM_CORNERS.filter((c) => s[c] === c).length;
+    if (home > most) [best, most] = [o, home];
   }
-  throw new Error('Centres are not in a reachable position');
+  if (size === 3 || most < 0) throw new Error(`Not an algorithm for a case with the bottom done: ${alg}`);
+  return best;
 }
+
+/** The state, held in the usual orientation, that the algorithm solves. */
+export const stateSolvedBy = (alg: string, size: 2 | 3 = 3): State =>
+  apply(apply(SOLVED, holdBefore(alg, size)), invert(alg));

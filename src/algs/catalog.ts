@@ -1,4 +1,4 @@
-import { invert, formatAlg, ORIENTATIONS, parseAlg, apply, simplify, SOLVED, stateSolvedBy, type State } from '../cube/engine.ts';
+import { formatAlg, holdBefore, invert, parseAlg, simplify, stateSolvedBy, type State } from '../cube/engine.ts';
 import { aufBefore, type Goal } from '../cube/goals.ts';
 import f2l from './data/3x3-f2l.json' with { type: 'json' };
 import eoll from './data/3x3-eoll.json' with { type: 'json' };
@@ -24,7 +24,14 @@ export interface AlgCase {
   puzzle: Puzzle;
   goal: Goal;
   state: State;
+  /** For F2L, the same case with the pair to insert in another slot. The case itself is for the front right one. */
+  slots?: Record<OtherSlot, Pick<AlgCase, 'algs' | 'state'>>;
+  /** Set by `inSlot`. */
+  slot?: PairSlot;
 }
+export const PAIR_SLOTS = ['fr', 'fl', 'br', 'bl'] as const;
+export type PairSlot = (typeof PAIR_SLOTS)[number];
+type OtherSlot = Exclude<PairSlot, 'fr'>;
 export type SetId = 'f2l' | 'oll2' | 'oll' | 'pll2' | 'pll' | 'ortega-oll' | 'ortega-pbl' | 'cll' | 'eg1' | 'eg2';
 export interface AlgSet {
   id: SetId;
@@ -32,9 +39,22 @@ export interface AlgSet {
   cases: AlgCase[];
 }
 
-type Raw = { id: string; name: string; group: string; algs: string[] }[];
+type Raw = { id: string; name: string; group: string; algs: string[]; slots?: Record<OtherSlot, string[]> }[];
+const sizeOf = (puzzle: Puzzle) => (puzzle === '222' ? 2 : 3);
 const load = (raw: Raw, puzzle: Puzzle, goal: Goal): AlgCase[] =>
-  raw.map((c) => ({ ...c, puzzle, goal, state: stateSolvedBy(c.algs[0]!) }));
+  raw.map(({ slots, ...c }) => {
+    const at = (algs: string[]) => ({ algs, state: stateSolvedBy(algs[0]!, sizeOf(puzzle)) });
+    return { ...c, puzzle, goal, ...at(c.algs), ...(slots && { slots: { fl: at(slots.fl), bl: at(slots.bl), br: at(slots.br) } }) };
+  });
+
+/**
+ * The case with its pair in another slot. It has its own id, under which the chosen algorithm is saved.
+ * Progress and reviews stay with the case itself.
+ */
+export function inSlot(c: AlgCase, slot: PairSlot): AlgCase {
+  if (slot === 'fr' || !c.slots) return c;
+  return { ...c, ...c.slots[slot], id: `${c.id}@${slot}`, slots: undefined, slot };
+}
 
 /** Everyday names of the cases with the cross already done. */
 const OLL_NAMES: Record<string, string> = {
@@ -72,20 +92,14 @@ const byId = new Map(SETS.flatMap((s) => s.cases).map((c) => [c.id, c]));
 export const getCase = (id: string | undefined) => (id ? byId.get(id) : undefined);
 export const ALL_CASES = [...byId.values()];
 
-/** Sets whose 2x2 algorithms were searched by scripts/build-algs.ts, not collected from cubers. */
-export const COMPUTED_SETS: SetId[] = ['cll', 'eg1', 'eg2'];
+/** The id that progress is saved under, whatever the slot. */
+export const progressId = (c: AlgCase) => c.id.split('@')[0]!;
 
 export const countTurns = (alg: string) => (parseAlg(alg) ?? []).filter((m) => !'xyz'.includes(m.family)).length;
 
 /** Moves to do on a solved cube, last layer on top, so that `alg` is what solves it. */
-export function setupFor(alg: string): string {
-  const undo = invert(alg);
-  const hold = ORIENTATIONS.find((o) => {
-    const s = apply(apply(SOLVED, o), undo);
-    return [4, 13, 22, 31, 40, 49].every((c) => s[c] === c);
-  })!;
-  return formatAlg(simplify([...(parseAlg(hold) ?? []), ...undo]));
-}
+export const setupFor = (alg: string, puzzle: Puzzle): string =>
+  formatAlg(simplify([...parseAlg(holdBefore(alg, sizeOf(puzzle)))!, ...invert(alg)]));
 
 const pickRandom = <T,>(items: T[]) => items[Math.floor(Math.random() * items.length)]!;
 
@@ -99,5 +113,5 @@ export function practiceSetup(c: AlgCase, practised: string, anyAngle: boolean):
   const alg = pickRandom(others.length ? others : plain.length ? plain : [practised]);
   const auf = aufBefore(c.state, alg, c.goal) ?? '';
   const end = anyAngle ? pickRandom(['', 'U', 'U2', "U'"]) : '';
-  return formatAlg(simplify(parseAlg(`${setupFor(`${auf} ${alg}`)} ${end}`)!));
+  return formatAlg(simplify(parseAlg(`${setupFor(`${auf} ${alg}`, c.puzzle)} ${end}`)!));
 }

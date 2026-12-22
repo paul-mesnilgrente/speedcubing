@@ -15,7 +15,7 @@ describe('questions', () => {
         const { state, choices } = makeQuestion(c, cases, cases);
         expect(new Set(choices).size).toBe(Math.min(4, cases.filter((o) => o.goal === c.goal).length));
         // F2L questions change the colours, not the pieces' places: undo that before checking.
-        const held = c.goal === 'f2l' ? unshift(state) : normalise(state);
+        const held = c.goal === 'f2l' ? unshift(state) : c.puzzle === '222' ? state : normalise(state);
         expect(GOALS[c.goal](held)).toBe(false);
         const right = choices.filter((o) => checkAlg(held, o.algs[0]!, c.goal) === 'ok' || (c.goal !== 'f2l' && ['y', 'y2', "y'"].some((y) => checkAlg(held, `${y} ${o.algs[0]}`, c.goal) === 'ok')));
         expect(right.map((o) => o.id), c.id).toEqual([c.id]);
