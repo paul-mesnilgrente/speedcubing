@@ -5,7 +5,9 @@
   "group": "corners",
   "algs": [
    "R U R' U' R' F R2 U' R' U' R U R' F'",
-   "R U R' F' R U R' U' R' F R2 U' R'"
+   "l b d' L' U' F U2 L' U' L' U L U' f' S M r u E U' R'",
+   "R U R' F' R U R' U' R' F R2 U' R'",
+   "R U2 R' U' R U2 L' U R' U' L"
   ]
  },
  {
@@ -13,7 +15,8 @@
   "name": "cpll-diagonal",
   "group": "corners",
   "algs": [
-   "F R U' R' U' R U R' F' R U R' U' R' F R F'"
+   "F R U' R' U' R U R' F' R U R' U' R' F R F'",
+   "F R' F R2 U' R' U' R U R' F' R U R' U' F'"
   ]
  }
 ]

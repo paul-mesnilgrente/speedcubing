@@ -1,5 +1,5 @@
-import { getSet, type AlgCase, type SetId } from '../algs/catalog.ts';
-import { apply, faceOf, parseAlg, pieceSize, simplify, SLOTS, SOLVED, stateSolvedBy, type Face, type Move, type State } from './engine.ts';
+import { getSet, inSlot, type AlgCase, type PairSlot, type SetId } from '../algs/catalog.ts';
+import { apply, faceOf, formatAlg, invert, parseAlg, pieceSize, simplify, SLOTS, SOLVED, stateSolvedBy, type Face, type Move, type State } from './engine.ts';
 import { CENTRE, holdWithBottom, isSolved, view, view222 } from './frame.ts';
 import { GOALS, solves, type Goal } from './goals.ts';
 
@@ -17,6 +17,8 @@ export type Choices = ReadonlyMap<string, string>;
 
 const TURNS = ['', 'U', 'U2', "U'"];
 const HOLDS = ['', 'y', "y'", 'y2'];
+/** The slot that turning the whole cube this way brings to the front right. */
+const SLOT_OF_HOLD: Record<string, PairSlot> = { y: 'br', "y'": 'fl', y2: 'bl' };
 const parse = (alg: string) => parseAlg(alg)!;
 const join = (...algs: string[]) => simplify(parse(algs.join(' ')));
 
@@ -107,10 +109,22 @@ function insertsFor(choices: Choices): Inserts {
   }
   return HOLDS.map((hold) => {
     const best = new Map<number, Insert>();
-    for (const { key, caseId, alg } of all) {
-      const moves = join(hold, alg);
+    const add = (key: number, caseId: string, moves: Move[]) => {
       const cost = effort(moves);
       if (cost < (best.get(key)?.cost ?? Infinity)) best.set(key, { caseId, moves, cost });
+    };
+    for (const { key, caseId, alg } of all) add(key, caseId, join(hold, alg));
+    // The same pair can also go in where it is, with the algorithms for its slot.
+    const slot = SLOT_OF_HOLD[hold];
+    if (slot) {
+      const back = formatAlg(invert(hold));
+      for (const c of getSet('f2l')!.cases) {
+        const other = inSlot(c, slot);
+        const chosen = choices.get(other.id);
+        for (const alg of chosen ? [chosen] : other.algs.filter((a) => !/[MESudfbl]/.test(a))) {
+          for (const u of TURNS) add(pairKey(stateSolvedBy(`${back} ${u} ${alg}`)), c.id, join(u, alg));
+        }
+      }
     }
     return best;
   });

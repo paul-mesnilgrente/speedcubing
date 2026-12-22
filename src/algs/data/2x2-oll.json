@@ -4,7 +4,10 @@
   "name": "sune",
   "group": "ortega-oll",
   "algs": [
-   "R U R' U R U2 R'"
+   "R U R' U R U2 R'",
+   "R U R2 U' R2 U R",
+   "R U' L' U R' U' L",
+   "U' R' U2 R U R' U R"
   ]
  },
  {
@@ -12,40 +15,10 @@
   "name": "antisune",
   "group": "ortega-oll",
   "algs": [
-   "R U2 R' U' R U' R'"
-  ]
- },
- {
-  "id": "2x2-oll-h",
-  "name": "h",
-  "group": "ortega-oll",
-  "algs": [
-   "R2 U2 R U2 R2"
-  ]
- },
- {
-  "id": "2x2-oll-u",
-  "name": "u",
-  "group": "ortega-oll",
-  "algs": [
-   "F R U R' U' F'"
-  ]
- },
- {
-  "id": "2x2-oll-t",
-  "name": "t",
-  "group": "ortega-oll",
-  "algs": [
-   "R U R' U' R' F R F'"
-  ]
- },
- {
-  "id": "2x2-oll-l",
-  "name": "l",
-  "group": "ortega-oll",
-  "algs": [
-   "F R' F' R U R U' R'",
-   "F R U' R' U' R U R' F'"
+   "R U2 R' U' R U' R'",
+   "U L' U' L U' L' U2 L",
+   "U' R' U' R U' R' U2 R",
+   "U R' F R F' R U R'"
   ]
  },
  {
@@ -54,7 +27,52 @@
   "group": "ortega-oll",
   "algs": [
    "F R U R' U' R U R' U' F'",
-   "R U2 R2 U' R2 U' R2 U2 R"
+   "R U' R2 U R2 U R2 U' R",
+   "R U2 R2 U' R2 U' R2 U2 R",
+   "U' R' F R2 U' R2 F R"
+  ]
+ },
+ {
+  "id": "2x2-oll-u",
+  "name": "u",
+  "group": "ortega-oll",
+  "algs": [
+   "F R U R' U' F'",
+   "U2 F U R U' R' F'",
+   "U' R2 D R' U2 R D' R' U2 R'",
+   "U R2 D' R U2 R' D R U2 R"
+  ]
+ },
+ {
+  "id": "2x2-oll-l",
+  "name": "l",
+  "group": "ortega-oll",
+  "algs": [
+   "F' R U R' U' R' F R",
+   "U' F R U' R' U' R U R' F'",
+   "U' F R' F' R U R U' R'"
+  ]
+ },
+ {
+  "id": "2x2-oll-t",
+  "name": "t",
+  "group": "ortega-oll",
+  "algs": [
+   "R U R' U' R' F R F'",
+   "U R U R' U' F' U' F",
+   "U2 x U' L' U R' U' L U R",
+   "x L U R' U' L' U R U'"
+  ]
+ },
+ {
+  "id": "2x2-oll-h",
+  "name": "h",
+  "group": "ortega-oll",
+  "algs": [
+   "R2 U2 R' U2 R2",
+   "R2 U2 R U2 R2",
+   "F R U R' U' R U R' U' R U R' U' F'",
+   "U R U R' U R U' R' U R U2 R'"
   ]
  }
 ]

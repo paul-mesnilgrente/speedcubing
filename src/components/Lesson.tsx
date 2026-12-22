@@ -1,7 +1,7 @@
 import { Check } from 'lucide-react';
 import { lazy, Suspense, useEffect, useEffectEvent, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { practiceSetup, setupFor, type AlgCase } from '../algs/catalog.ts';
+import { practiceSetup, progressId, setupFor, type AlgCase } from '../algs/catalog.ts';
 import { db, newId } from '../lib/db.ts';
 import { formatTime } from '../lib/time.ts';
 import { AlgChooser } from './AlgChooser.tsx';
@@ -69,7 +69,7 @@ export function Lesson({ c, alg, onDone }: { c: AlgCase; alg: string; onDone: ()
           <div className="discover">
             <section className="panel center">
               <CaseView c={c} className="cube-large" />
-              <p className="muted small">{t(`recognise.${c.goal}`)}</p>
+              <p className="muted small">{t(c.slot ? `slots.seen.${c.slot}` : `recognise.${c.goal}`)}</p>
             </section>
             <section className="panel">
               <Suspense fallback={<div className="player" />}>
@@ -89,7 +89,7 @@ export function Lesson({ c, alg, onDone }: { c: AlgCase; alg: string; onDone: ()
       {step === 'follow' && (
         <section className="panel follow">
           <h2 className="label">{t('practice.setup')}</h2>
-          <Alg text={setupFor(alg)} />
+          <Alg text={setupFor(alg, c.puzzle)} />
           <h2 className="label">{t('lesson.follow.solve')}</h2>
           <Alg text={alg} big />
           <Repeats done={count} />
@@ -113,7 +113,7 @@ export function Lesson({ c, alg, onDone }: { c: AlgCase; alg: string; onDone: ()
                 shown={formatTime(0)}
                 onStop={(ms) => {
                   setTime(ms);
-                  void db.attempts.add({ id: newId(), caseId: c.id, at: Date.now(), ms });
+                  void db.attempts.add({ id: newId(), caseId: progressId(c), at: Date.now(), ms });
                 }}
               />
               {peek ? <p className="center"><Alg text={alg} big /></p> : (

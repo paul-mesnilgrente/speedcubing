@@ -1,4 +1,4 @@
-import { faceOf, pieceSize, SLOTS, type Face, type State } from '../cube/engine.ts';
+import { apply, faceOf, pieceSize, SLOTS, type Face, type State } from '../cube/engine.ts';
 import type { Goal } from '../cube/goals.ts';
 import type { AlgCase } from '../algs/catalog.ts';
 
@@ -77,6 +77,9 @@ export function TopView({ state, paint, size, depth }: { state: State; paint: Pa
   );
 }
 
+/** Turns the whole cube so that the slot is seen at the front right. */
+const FACE_SLOT = { fr: '', fl: "y'", bl: 'y2', br: 'y' };
+
 /** A case as in the library, or as `state` when it is seen from another side. */
 export function CaseView({ c, state = c.state, className = '' }: { c: AlgCase; state?: State; className?: string }) {
   const paint = PAINT[c.goal];
@@ -85,7 +88,7 @@ export function CaseView({ c, state = c.state, className = '' }: { c: AlgCase; s
   const bottom = c.goal === '2x2-solved' && !SLOTS.every((s, i) => s.pos[1] === 1 || pieceSize(i) !== 3 || c.state[i] === i);
   return (
     <span className={`cube ${className}`}>
-      {c.goal === 'f2l' ? <CornerView state={state} paint={paint} /> : <TopView state={state} paint={paint} size={size} depth={bottom ? 2 : 1} />}
+      {c.goal === 'f2l' ? <CornerView state={apply(state, FACE_SLOT[c.slot ?? 'fr'])} paint={paint} /> : <TopView state={state} paint={paint} size={size} depth={bottom ? 2 : 1} />}
     </span>
   );
 }

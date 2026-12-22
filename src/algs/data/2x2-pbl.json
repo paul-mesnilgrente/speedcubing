@@ -5,6 +5,8 @@
   "group": "ortega-pbl",
   "algs": [
    "R U R' F' R U R' U' R' F R2 U' R'",
+   "R' F R F' R U2 R' U R U2 R'",
+   "R U R' U' R' F R2 U' R' U' R U R' F'",
    "U R' F R' F2 R U' R' F2 R2"
   ]
  },
@@ -13,15 +15,10 @@
   "name": "diagonal-solved",
   "group": "ortega-pbl",
   "algs": [
-   "F R U' R' U' R U R' F' R U R' U' R' F R F'"
-  ]
- },
- {
-  "id": "2x2-pbl-adjacent-adjacent",
-  "name": "adjacent-adjacent",
-  "group": "ortega-pbl",
-  "algs": [
-   "R2 U' R2 U2 F2 U' R2"
+   "R U' R' U' F2 U' R U R' U F2",
+   "F R U' R' U' R U R' F' R U R' U' R' F R F'",
+   "R U' R' U' F2 U' R U R' D R2",
+   "F R' F R2 U' R' U' R U R' F' R U R' U' F'"
   ]
  },
  {
@@ -29,7 +26,21 @@
   "name": "diagonal-diagonal",
   "group": "ortega-pbl",
   "algs": [
-   "R2 F2 R2"
+   "R2 F2 R2",
+   "R2 B2 R2",
+   "x R2 U2 R2",
+   "x' R2 U2 R2"
+  ]
+ },
+ {
+  "id": "2x2-pbl-adjacent-adjacent",
+  "name": "adjacent-adjacent",
+  "group": "ortega-pbl",
+  "algs": [
+   "R2 U' B2 U2 R2 U' R2",
+   "y2 R2 U' R2 U2 F2 U' R2",
+   "R2 U R2 U2 F2 U F2",
+   "R2 U' F2 U2 R2 U' B2"
   ]
  },
  {
@@ -37,7 +48,10 @@
   "name": "adjacent-diagonal",
   "group": "ortega-pbl",
   "algs": [
-   "R U' R F2 R' U R'"
+   "R U' R F2 R' U R'",
+   "R' F R' F2 R U' R",
+   "U2 R' U R' F2 R F' R",
+   "z2 y R2 U R2 U' R2 U R2 U' R2"
   ]
  }
 ]

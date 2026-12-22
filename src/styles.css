@@ -259,6 +259,7 @@ details[open] > summary { margin-bottom: 14px; }
 .choice { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
 .choice .alg { flex: 1; min-width: 0; }
 .choice .small { white-space: nowrap; }
+.slot-picker { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
 .own { display: grid; gap: 6px; }
 .own input { flex: 1 1 180px; min-width: 0; }
 

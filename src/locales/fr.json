@@ -283,7 +283,22 @@
     "allKnown": "Je les connais déjà tous",
     "confirmKnown_one": "Marquer {{count}} cas comme connu ? Il reviendra cette semaine pour vérification.",
     "confirmKnown_other": "Marquer {{count}} cas comme connus ? Ils reviendront cette semaine pour vérification.",
-    "computed": "Ces algorithmes ont été calculés pour ce site, en cherchant des solutions courtes et agréables à tourner. Si tu en utilises déjà d’autres, ouvre un cas et saisis le tien."
+    "source": "Algorithmes de <a>SpeedCubeDB</a>, avec l’accord de son auteur."
+  },
+  "slots": {
+    "where": "Où va la paire ?",
+    "names": {
+      "fr": "Avant droite",
+      "fl": "Avant gauche",
+      "br": "Arrière droite",
+      "bl": "Arrière gauche"
+    },
+    "seen": {
+      "fr": "Le même cas, avec la paire à insérer à l’avant droite. L’image montre le cube vu de ce côté, mais garde-le comme il est pour faire l’algorithme.",
+      "fl": "Le même cas, avec la paire à insérer à l’avant gauche. L’image montre le cube vu de ce côté, mais garde-le comme il est pour faire l’algorithme.",
+      "br": "Le même cas, avec la paire à insérer à l’arrière droite. L’image montre le cube vu de ce côté, mais garde-le comme il est pour faire l’algorithme.",
+      "bl": "Le même cas, avec la paire à insérer à l’arrière gauche. L’image montre le cube vu de ce côté, mais garde-le comme il est pour faire l’algorithme."
+    }
   },
   "sets": {
     "f2l": {
@@ -521,7 +536,7 @@
     "imported_other": "{{count}} temps importés.",
     "skipped": "Laissées de côté, car pour d’autres puzzles : {{names}}.",
     "badFile": "Ce fichier n’a pas pu être lu.",
-    "credits": "Mélanges et cube 3D : cubing.js. Algorithmes 3x3 : bibliothèque moishy-cubing, d’après SpeedCubeDB."
+    "credits": "Mélanges et cube 3D : cubing.js. Algorithmes : SpeedCubeDB, avec l’accord de son auteur."
   },
   "notFound": {
     "title": "Cette page n’existe pas",

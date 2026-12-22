@@ -1,7 +1,8 @@
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router';
-import { COMPUTED_SETS, getSet, SETS, type AlgCase, type AlgSet } from '../algs/catalog.ts';
+import { getSet, inSlot, SETS, type AlgCase, type AlgSet } from '../algs/catalog.ts';
 import { CaseView } from '../components/CubeView.tsx';
+import { SlotPicker, slotQuery, useSlot } from '../components/SlotPicker.tsx';
 import { Alg, Bar, Segmented, useCaseName } from '../components/ui.tsx';
 import { db } from '../lib/db.ts';
 import { alreadyKnown, masteryOf } from '../lib/review.ts';
@@ -16,6 +17,7 @@ export function AlgsPage() {
   const progress = useProgress();
   const choices = useChoices();
   const name = useCaseName();
+  const [askedSlot, setSlot] = useSlot();
   const sets = SETS.filter((s) => s.puzzle === puzzle);
   const asked = getSet(setId);
   const set = asked?.puzzle === puzzle ? asked : sets[0]!;
@@ -23,6 +25,8 @@ export function AlgsPage() {
 
   const groups = new Map<string, AlgCase[]>();
   for (const c of set.cases) groups.set(c.group, [...(groups.get(c.group) ?? []), c]);
+  const paired = set.cases.some((c) => c.slots);
+  const slot = paired ? askedSlot : 'fr';
   const learned = set.cases.filter((c) => progress.has(c.id)).length;
 
   return (
@@ -33,7 +37,9 @@ export function AlgsPage() {
         <div>
           <h1>{t(`sets.${set.id}.title`)}</h1>
           <p className="lead">{t(`sets.${set.id}.text`)}</p>
-          {COMPUTED_SETS.includes(set.id) && <p className="muted small">{t('algs.computed')}</p>}
+          <p className="muted small">
+            <Trans i18nKey="algs.source" components={{ a: <a href="https://speedcubedb.com/" target="_blank" rel="noreferrer" /> }} />
+          </p>
         </div>
         <div className="set-progress">
           <Bar value={learned} total={set.cases.length} label={t(`sets.${set.id}.title`)} />
@@ -47,6 +53,7 @@ export function AlgsPage() {
           )}
         </div>
       </header>
+      {paired && <SlotPicker value={slot} onChange={setSlot} />}
       {[...groups].map(([group, cases]) => (
         <section key={group}>
           <h2>{t(`groups.${group}`)}</h2>
@@ -55,11 +62,11 @@ export function AlgsPage() {
               const mastery = masteryOf(progress.get(c.id));
               return (
                 <li key={c.id}>
-                  <Link to={`/algs/${set.id}/${c.id}`} className="panel case">
-                    <CaseView c={c} />
+                  <Link to={`/algs/${set.id}/${c.id}${slotQuery(slot)}`} className="panel case">
+                    <CaseView c={inSlot(c, slot)} />
                     <span className="case-text">
                       <strong>{name(c)}</strong>
-                      <Alg text={algFor(c, choices)} />
+                      <Alg text={algFor(inSlot(c, slot), choices)} />
                     </span>
                     {mastery !== 'new' && <span className={`pip pip-${mastery}`} title={t(`mastery.${mastery}`)}><span className="sr-only">{t(`mastery.${mastery}`)}</span></span>}
                   </Link>

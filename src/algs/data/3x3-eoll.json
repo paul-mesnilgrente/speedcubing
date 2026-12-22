@@ -5,7 +5,6 @@
   "group": "edges",
   "algs": [
    "F R U R' U' F'",
-   "f U R U' R' f'",
    "R U R' U' M' U R U' r'"
   ]
  },
@@ -15,9 +14,7 @@
   "group": "edges",
   "algs": [
    "f R U R' U' f'",
-   "U2 F U R U' R' F'",
-   "M' U M U2 M' U M",
-   "U2 M U M' U2 M U M'"
+   "U2 F U R U' R' F'"
   ]
  },
  {
@@ -25,10 +22,7 @@
   "name": "eoll-dot",
   "group": "edges",
   "algs": [
-   "F R U R' U' F' f R U R' U' f'",
-   "F R U R' U' S R U R' U' f'",
-   "R U2 R2 F R F' U2 R' F R F'",
-   "M' U2 M U2 M' U M U2 M' U2 M"
+   "F R U R' U' F' f R U R' U' f'"
   ]
  }
 ]

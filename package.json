@@ -29,7 +29,6 @@
     "zustand": "^5.1.1"
   },
   "devDependencies": {
-    "@moishy/algsets": "^1.1.0",
     "@playwright/test": "1.63.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",

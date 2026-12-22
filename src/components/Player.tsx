@@ -24,7 +24,7 @@ export default function Player({ alg, puzzle, scramble, setup, mask }: {
     let player: TwistyPlayer | undefined;
     createPlayer(puzzle, {
       // z2 puts yellow on top, like the pictures.
-      experimentalSetupAlg: scramble ?? `z2 ${setup ?? setupFor(alg)}`,
+      experimentalSetupAlg: scramble ?? `z2 ${setup ?? setupFor(alg, puzzle)}`,
       alg,
       ...(mask && { experimentalStickeringMaskOrbits: mask }),
     })

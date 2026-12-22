@@ -15,10 +15,10 @@
   "name": "OLL 2",
   "group": "dot",
   "algs": [
-   "F R U R' U' F' f R U R' U' f'",
-   "U2 f U R U' R' f' F U R U' R' F'",
-   "U' R U' R2 D' r U r' D R2 U R'",
-   "F R U R' U' S R U R' U' f'"
+   "R U' R2 D' r U r' D R2 U R'",
+   "U F R U R' U' S R U R' U' f'",
+   "U2 r U r' U2 R U2 R' U2 r U' r'",
+   "U F R U R' U' F' f R U R' U' f'"
   ]
  },
  {
@@ -37,8 +37,8 @@
   "name": "OLL 4",
   "group": "dot",
   "algs": [
-   "f R U R' U' f' U F R U R' U' F'",
    "R' F2 R2 U2 R' F' R U2 R2 F2 R",
+   "f R U R' U' f' U F R U R' U' F'",
    "U R' F R F' U' S R' U' R U R S'",
    "U2 F U R U' R' F' U' F R U R' U' F'"
   ]
@@ -62,7 +62,7 @@
    "r U2 R' U' R U' r'",
    "F U' R2 D R' U' R D' R2 U F'",
    "U2 l U2 L' U' L U' l'",
-   "U' x' D R2 U' R' U R' D' x"
+   "L F2 l' U' l F' L'"
   ]
  },
  {
@@ -73,7 +73,7 @@
    "r U R' U R U2 r'",
    "S' R U R' U R U2 R' U S",
    "L' U2 L U2 L F' L' F",
-   "U2 l U L' U L U2 l'"
+   "U2 f R U R' U' f' y2 F R' F' r U R U' r'"
   ]
  },
  {
@@ -94,8 +94,8 @@
   "algs": [
    "R U R' U' R' F R2 U R' U' F'",
    "U' R U2 R' U' S' R U' R' S",
-   "U F' U' F r U' r' U r U r'",
-   "U2 L' U' L U' L F' L' F L' U2 L"
+   "U2 L' U' L U' L F' L' F L' U2 L",
+   "U F' U' F r U' r' U r U r'"
   ]
  },
  {
@@ -105,8 +105,8 @@
   "algs": [
    "R U R' U R' F R F' R U2 R'",
    "U F U F' R' F R U' R' F' R",
-   "U M' R' U2 R U R' U R U M",
-   "U2 L' U' L U L F' L2 U' L U F"
+   "U2 L' U' L U L F' L2 U' L U F",
+   "U M' R' U2 R U R' U R U M"
   ]
  },
  {
@@ -114,10 +114,10 @@
   "name": "OLL 11",
   "group": "lightning-bolt",
   "algs": [
-   "r U R' U R' F R F' R U2 r'",
-   "U2 M R U R' U R U2 R' U M'",
-   "U2 r' R2 U R' U R U2 R' U M'",
-   "U2 S R U R' U R U2 R' U2 S'"
+   "r' R2 U R' U R U2 R' U M'",
+   "U2 r U R' U R' F R F' R U2 r'",
+   "M R U R' U R U2 R' U M'",
+   "S R U R' U R U2 R' U2 S'"
   ]
  },
  {
@@ -136,9 +136,9 @@
   "name": "OLL 13",
   "group": "knight-shape",
   "algs": [
-   "r U' r' U' r U r' F' U F",
    "F U R U2 R' U' R U R' F'",
    "F U R U' R2 F' R U R U' R'",
+   "r U' r' U' r U r' F' U F",
    "U2 f R U R2 U' R' U R U' f'"
   ]
  },
@@ -150,7 +150,7 @@
    "R' F R U R' F' R F U' F'",
    "r U R' U' r' F R2 U R' U' F'",
    "l' U l U l' U' l F U' F'",
-   "F' U' L' U L2 F L' U' L' U L"
+   "S R U R' U' R' F R2 U R' U' f'"
   ]
  },
  {
@@ -191,10 +191,10 @@
   "name": "OLL 18",
   "group": "dot",
   "algs": [
-   "r U R' U R U2 r2 U' R U' R' U2 r",
-   "U R U2 R2 F R F' U2 M' U R U' r'",
-   "U F S' R U' R' S R U2 R' U' F'",
-   "R D r' U' r D' R' U' R2 F R F' R"
+   "R U2 R2 F R F' U2 M' U R U' r'",
+   "U' r U R' U R U2 r2 U' R U' R' U2 r",
+   "F S' R U' R' S R U2 R' U' F'",
+   "U' R D r' U' r D' R' U' R2 F R F' R"
   ]
  },
  {
@@ -202,10 +202,10 @@
   "name": "OLL 19",
   "group": "dot",
   "algs": [
-   "r' R U R U R' U' r R2 F R F'",
-   "M U R U R' U' M' R' F R F'",
-   "U S' R U R' S U' R' F R F'",
-   "R' U2 F R U R' U' F2 U2 F R"
+   "S' R U R' S U' R' F R F'",
+   "U' M U R U R' U' M' R' F R F'",
+   "U' R' U2 F R U R' U' F2 U2 F R",
+   "U' r' R U R U R' U' r R2 F R F'"
   ]
  },
  {
@@ -236,8 +236,8 @@
   "group": "cross",
   "algs": [
    "R U2 R2 U' R2 U' R2 U2 R",
-   "R' U2 R2 U R2 U R2 U2 R'",
    "f R U R' U' S' R U R' U' F'",
+   "R' U2 R2 U R2 U R2 U2 R'",
    "f R U R' U' f' F R U R' U' F'"
   ]
  },
@@ -259,8 +259,8 @@
   "algs": [
    "r U R' U' r' F R F'",
    "U2 R' F' r U R U' r' F",
-   "U' x' R U R' D R U' R' D' x",
-   "U R U R D R' U' R D' R2"
+   "U R U R D R' U' R D' R2",
+   "U' x' R U R' D R U' R' D' x"
   ]
  },
  {
@@ -268,10 +268,10 @@
   "name": "OLL 25",
   "group": "cross",
   "algs": [
-   "F' r U R' U' r' F R",
-   "U' R U2 R D R' U2 R D' R2",
-   "U' F R' F' r U R U' r'",
-   "U' x R' U R D' R' U' R D x'"
+   "R U2 R D R' U2 R D' R2",
+   "U F' r U R' U' r' F R",
+   "F R' F' r U R U' r'",
+   "x R' U R D' R' U' R D x'"
   ]
  },
  {
@@ -302,8 +302,8 @@
   "group": "corners-oriented",
   "algs": [
    "r U R' U' M U R U' R'",
-   "R' F R S R' F' R S'",
    "r U R' U' r' R U R U' R'",
+   "R' F R S R' F' R S'",
    "U2 M' U M U2 M' U M"
   ]
  },
@@ -312,10 +312,10 @@
   "name": "OLL 29",
   "group": "awkward-shape",
   "algs": [
-   "R U R' U' R U' R' F' U' F R U R'",
-   "U' r2 D' r U r' D r2 U' r' U' r",
-   "S' R U R' U' R' F R F' U S",
-   "U' M U R U R' U' R' F R F' M'"
+   "r2 D' r U r' D r2 U' r' U' r",
+   "U R U R' U' R U' R' F' U' F R U R'",
+   "U S' R U R' U' R' F R F' U S",
+   "M U R U R' U' R' F R F' M'"
   ]
  },
  {
@@ -323,9 +323,9 @@
   "name": "OLL 30",
   "group": "awkward-shape",
   "algs": [
-   "F R' F R2 U' R' U' R U R' F2",
    "F U R U2 R' U' R U2 R' U' F'",
    "U r' D' r U' r' D r2 U' r' U r U r'",
+   "F R' F R2 U' R' U' R U R' F2",
    "U' S' R' U' R f R' U R U' F'"
   ]
  },
@@ -335,8 +335,8 @@
   "group": "p-shape",
   "algs": [
    "R' U' F U R U' R' F' R",
-   "U2 S' L' U' L U L F' L' f",
    "U S R U R' U' f' U' F",
+   "U2 S' L' U' L U L F' L' f",
    "U' F R' F' R U R U R' U' R U' R'"
   ]
  },
@@ -367,10 +367,10 @@
   "name": "OLL 34",
   "group": "c-shape",
   "algs": [
-   "R U R2 U' R' F R U R U' F'",
-   "U' f R f' U' r' U' R U M'",
-   "U2 F R U R' U' R' F' r U R U' r'",
-   "R U R' U' B' R' F R F' B"
+   "f R f' U' r' U' R U M'",
+   "U R U R2 U' R' F R U R U' F'",
+   "U' F R U R' U' R' F' r U R U' r'",
+   "U R U R' U' B' R' F R F' B"
   ]
  },
  {
@@ -380,6 +380,7 @@
   "algs": [
    "R U2 R2 F R F' R U2 R'",
    "f R U R' U' f' R U R' U R U2 R'",
+   "R U2 R' d' R' F R U' R' F' R",
    "U L' U2 L2 F' L' F L' U2 L"
   ]
  },
@@ -388,10 +389,10 @@
   "name": "OLL 36",
   "group": "w-shape",
   "algs": [
-   "L' U' L U' L' U L U L F' L' F",
-   "U' R U R2 F' U' F U R2 U2 R'",
-   "R U R' F' R U R' U' R' F R U' R' F R F'",
-   "R' F' U' F2 U R U' R' F' R"
+   "R U R2 F' U' F U R2 U2 R'",
+   "U L' U' L U' L' U L U L F' L' F",
+   "U R U R' F' R U R' U' R' F R U' R' F R F'",
+   "U' R U R' U' F' U2 F U R U R'"
   ]
  },
  {
@@ -402,7 +403,7 @@
    "F R' F' R U R U' R'",
    "F R U' R' U' R U R' F'",
    "U F' r U r' U' r' F r",
-   "U2 r2 D' r U' r' D r U r"
+   "R F R2 F' R U R2 U' R2"
   ]
  },
  {
@@ -421,10 +422,10 @@
   "name": "OLL 39",
   "group": "lightning-bolt",
   "algs": [
-   "L F' L' U' L U F U' L'",
-   "U2 f' r U r' U' r' F r S",
-   "U2 R U R' F' U' F U R U2 R'",
-   "U2 f' L F L' U' L' U L S"
+   "f' r U r' U' r' F r S",
+   "R U R' F' U' F U R U2 R'",
+   "U2 L F' L' U' L U F U' L'",
+   "f' L F L' U' L' U L S"
   ]
  },
  {
@@ -457,7 +458,7 @@
    "R' U' R U' R' U2 R F R U R' U' F'",
    "U F S' R U R' U' F' U S",
    "U R' F R F' R' F R F' R U R' U' R U R'",
-   "U F R' F' R U2 R' U' R2 U' R2 U2 R"
+   "U R' U' F2 u' R U R' D R2 B"
   ]
  },
  {
@@ -509,10 +510,10 @@
   "name": "OLL 47",
   "group": "l-shape",
   "algs": [
-   "F' L' U' L U L' U' L U F",
-   "U' F R' F' R U2 R U' R' U R U2 R'",
-   "R' U' R' F R F' R' F R F' U R",
-   "U' R' F' U' F U F' U' F U R"
+   "F R' F' R U2 R U' R' U R U2 R'",
+   "U F' L' U' L U L' U' L U F",
+   "U R' U' R' F R F' R' F R F' U R",
+   "R' F' U' F U F' U' F U R"
   ]
  },
  {
@@ -522,8 +523,8 @@
   "algs": [
    "F R U R' U' R U R' U' F'",
    "U2 f U R U' R' U R U' R' f'",
-   "R U2 R' U' R U R' U2 R' F R F'",
-   "F R' F' U2 R U R' U R2 U2 R'"
+   "F l F l' U' l F l' U' F'",
+   "R U2 R' U' R U R' U2 R' F R F'"
   ]
  },
  {
@@ -553,10 +554,10 @@
   "name": "OLL 51",
   "group": "i-shape",
   "algs": [
-   "f R U R' U' R U R' U' f'",
-   "U2 F U R U' R' U R U' R' F'",
-   "U' R' U' R' F R F' R U' R' U2 R",
-   "U r' F' U' F U F' U' F U r"
+   "F U R U' R' U R U' R' F'",
+   "U2 f R U R' U' R U R' U' f'",
+   "U R' U' R' F R F' R U' R' U2 R",
+   "U' r' F' U' F U F' U' F U r"
   ]
  },
  {
@@ -564,10 +565,10 @@
   "name": "OLL 52",
   "group": "i-shape",
   "algs": [
-   "F R U R' d R' U' R U' R'",
-   "U' R' F' U' F U' R U R' U R",
-   "U R U R' U R U' B U' B' R'",
-   "U R U R' U R U' y R U' R' F'"
+   "R' F' U' F U' R U R' U R",
+   "U2 R U R' U R U' B U' B' R'",
+   "U2 R U R' U R d' R U' R' F'",
+   "U2 R U R' U R U' y R U' R' F'"
   ]
  },
  {
@@ -575,10 +576,10 @@
   "name": "OLL 53",
   "group": "l-shape",
   "algs": [
-   "r' U2 R U R' U' R U R' U r",
-   "U' r' U' R U' R' U R U' R' U2 r",
-   "U l' U' L U' L' U L U' L' U2 l",
-   "U2 l' U2 L U L' U' L U L' U l"
+   "r' U' R U' R' U R U' R' U2 r",
+   "U r' U2 R U R' U' R U R' U r",
+   "U2 l' U' L U' L' U L U' L' U2 l",
+   "U' l' U2 L U L' U' L U L' U l"
   ]
  },
  {
@@ -586,10 +587,10 @@
   "name": "OLL 54",
   "group": "l-shape",
   "algs": [
-   "r U2 R' U' R U R' U' R U' r'",
-   "U r U R' U R U' R' U R U2 r'",
-   "r U r' R U R' U' R U R' U' r U' r'",
-   "U' l U L' U L U' L' U L U2 l'"
+   "r U R' U R U' R' U R U2 r'",
+   "U' r U2 R' U' R U R' U' R U' r'",
+   "U' r U r' R U R' U' R U R' U' r U' r'",
+   "U2 l U L' U L U' L' U L U2 l'"
   ]
  },
  {
@@ -597,10 +598,10 @@
   "name": "OLL 55",
   "group": "i-shape",
   "algs": [
-   "R U2 R2 U' R U' R' U2 F R F'",
-   "U R' F U R U' R2 F' R2 U R' U' R",
-   "U R' F R U R U' R2 F' R2 U' R' U R U R'",
-   "r U2 R2 F R F' U2 r' F R F'"
+   "R' F U R U' R2 F' R2 U R' U' R",
+   "R' F R U R U' R2 F' R2 U' R' U R U R'",
+   "U R U2 R2 U' R U' R' U2 F R F'",
+   "U r U2 R2 F R F' U2 r' F R F'"
   ]
  },
  {

@@ -33,5 +33,4 @@ Pull requests from forks have no preview. See `.github/workflows/publish.yml`.
 ## Credits
 
 - Scrambles, 3D cube and short 3x3 solutions: [cubing.js](https://js.cubing.net/cubing/) (MPL-2.0)
-- 3x3 algorithms: [moishy-cubing](https://github.com/moishy-r/moishy-cubing) (MIT), collected from SpeedCubeDB
-- CLL, EG-1 and EG-2 algorithms: computed by `scripts/build-algs.ts`
+- Algorithms: [SpeedCubeDB](https://speedcubedb.com/) by Gil Zussman, used with the author's permission. They are not covered by any licence of this repository

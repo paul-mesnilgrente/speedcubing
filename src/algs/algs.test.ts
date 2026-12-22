@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { apply, faceOf, normalise, parseAlg, pieceSize, SOLVED, stateSolvedBy, type State } from '../cube/engine.ts';
+import { apply, faceOf, parseAlg, pieceSize, SOLVED, stateSolvedBy, type State } from '../cube/engine.ts';
 import { aufBefore, checkAlg, GOALS, solves } from '../cube/goals.ts';
-import { ALL_CASES, getCase, practiceSetup, SETS, setupFor, type AlgCase } from './catalog.ts';
+import { ALL_CASES, getCase, inSlot, practiceSetup, SETS, setupFor, type AlgCase } from './catalog.ts';
 
 const AUF = ['', 'U', 'U2', "U'"];
 const relabels = ['', 'y', 'y2', "y'"].map((y) => {
@@ -40,6 +40,16 @@ describe('algorithm library', () => {
     for (const alg of c.algs) expect(solves(c.state, alg, c.goal), alg).toBe(true);
   });
 
+  it('has F2L algorithms for every slot, for the same case turned round', () => {
+    for (const c of SETS.find((s) => s.id === 'f2l')!.cases) {
+      for (const [slot, turn] of [['fl', "y'"], ['bl', 'y2'], ['br', 'y']] as const) {
+        const other = inSlot(c, slot);
+        expect(solves(stateSolvedBy(`${turn} ${c.algs[0]}`), other.algs[0]!, 'f2l'), other.id).toBe(true);
+        for (const alg of other.algs) expect(solves(other.state, alg, 'f2l'), `${other.id}: ${alg}`).toBe(true);
+      }
+    }
+  });
+
   it('never lists the same case twice', () => {
     for (const id of ['f2l', 'oll', 'pll', 'cll']) {
       const { cases } = SETS.find((s) => s.id === id)!;
@@ -72,9 +82,9 @@ describe('algorithm library', () => {
 describe('setups', () => {
   it('lead to the pictured case', () => {
     for (const c of ALL_CASES) {
-      expect(normalise(apply(SOLVED, setupFor(c.algs[0]!)))).toEqual(c.state);
+      expect(aufBefore(apply(SOLVED, setupFor(c.algs[0]!, c.puzzle)), c.algs[0]!, c.goal), c.id).toBe('');
       for (let i = 0; i < 5; i++) {
-        const state = normalise(apply(SOLVED, practiceSetup(c, c.algs[0]!, true)));
+        const state = apply(SOLVED, practiceSetup(c, c.algs[0]!, true));
         expect(aufBefore(state, c.algs[0]!, c.goal), c.id).not.toBeNull();
       }
     }
@@ -82,6 +92,12 @@ describe('setups', () => {
 });
 
 describe('algorithms typed by the user', () => {
+  it('may turn any face of a 2x2, which has no centres', () => {
+    const swap = getCase('2x2-pbl-diagonal-diagonal')!;
+    expect(checkAlg(swap.state, 'R2 B2 R2', swap.goal)).toBe('ok');
+    expect(checkAlg(swap.state, 'R2 B2 L2', swap.goal)).toBe('ok');
+    expect(checkAlg(swap.state, 'R2 U2 R2', swap.goal)).toBe('wrong');
+  });
   const sune = getCase('3x3-oll-27')!;
   it('accepts one that works, from any angle and in any notation', () => {
     expect(checkAlg(sune.state, "(R U R' U) (R U2 R’)", 'oll')).toBe('ok');
