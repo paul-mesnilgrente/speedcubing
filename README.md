@@ -11,6 +11,7 @@ npm install
 npm run dev          # http://localhost:5173/speedcubing/
 npm test
 npm run build        # into dist/
+npm run e2e          # layout checks of dist/ in Chrome, Firefox and Safari (first: npx playwright install)
 ```
 
 A push to `main` tests, builds and publishes to GitHub Pages.

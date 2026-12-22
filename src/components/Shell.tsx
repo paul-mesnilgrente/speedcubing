@@ -1,9 +1,10 @@
 import { BookOpen, Box, ChartLine, Compass, Dumbbell, GraduationCap, Settings, Timer } from 'lucide-react';
-import { Suspense, useEffect } from 'react';
+import { Suspense, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { PUZZLE_NAMES, PUZZLES } from '../algs/catalog.ts';
 import { useSettings } from '../lib/settings.ts';
+import { updateReady } from '../lib/update.ts';
 import { Segmented } from './ui.tsx';
 
 const NAV = [
@@ -24,6 +25,12 @@ export function Shell() {
     if (theme === 'system') delete document.documentElement.dataset.theme;
     else document.documentElement.dataset.theme = theme;
   }, [theme]);
+  // A new version waits for the user to change page, so that it never cuts a solve or a quiz short.
+  const shown = useRef(pathname);
+  useEffect(() => {
+    if (shown.current !== pathname && updateReady()) window.location.reload();
+    shown.current = pathname;
+  }, [pathname]);
   useEffect(() => {
     window.scrollTo(0, 0);
     const page = NAV.find((n) => (n.to === '/' ? pathname === '/' : pathname.startsWith(n.to)));
