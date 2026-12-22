@@ -755,6 +755,7 @@
         "2x2-orient": "Goal: make the top face all yellow.",
         "2x2-permute": "Goal: put the last corners in place and finish."
       }
-    }
+    },
+    "reset": "Back to solved"
   }
 }

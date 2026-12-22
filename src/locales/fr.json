@@ -755,6 +755,7 @@
         "2x2-orient": "But : rendre la face du haut toute jaune.",
         "2x2-permute": "But : placer les derniers coins et finir."
       }
-    }
+    },
+    "reset": "Remettre le cube résolu"
   }
 }
