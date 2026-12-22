@@ -377,8 +377,13 @@ details[open] > summary { margin-bottom: 14px; }
   .only-mouse, kbd { display: none; }
   .only-touch { display: inline; }
 }
-@media (max-width: 1000px) {
+@media (max-width: 460px), (min-width: 761px) and (max-width: 900px) {
+  .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 1100px) {
   .nav a svg { display: none; }
+}
+@media (max-width: 1000px) {
   .timer-page { grid-template-columns: 1fr; }
   .timer-main { min-height: calc(100svh - var(--top) - var(--bottom-nav) - 70px); }
   .timer-side { border: 0; grid-template-columns: 1fr 1fr; align-items: start; }
@@ -420,9 +425,6 @@ details[open] > summary { margin-bottom: 14px; }
 }
 @media (max-height: 600px) {
   .cube-stage { position: static; }
-}
-@media (max-width: 460px) {
-  .brand span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }

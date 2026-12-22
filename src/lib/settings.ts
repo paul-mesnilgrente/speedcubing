@@ -15,6 +15,8 @@ interface Values {
   startStage: Record<Puzzle, string | null>;
   newPerDay: number;
   solvesPerDay: number;
+  /** Ids of the lessons the user has finished. */
+  lessonsDone: string[];
   goal: Record<Puzzle, number | null>;
   session: Record<Puzzle, string>;
   inspection: boolean;
@@ -42,6 +44,7 @@ export const useSettings = create<Settings>()(
       startStage: { '333': null, '222': null },
       newPerDay: 2,
       solvesPerDay: 12,
+      lessonsDone: [],
       goal: { '333': null, '222': null },
       session: { '333': defaultSessionId('333'), '222': defaultSessionId('222') },
       inspection: false,

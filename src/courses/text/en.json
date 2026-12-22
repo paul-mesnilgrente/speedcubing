@@ -1,0 +1,831 @@
+{
+  "the-cube": {
+    "title": "Get to know the cube",
+    "summary": "What moves, what does not, and the road to a solved cube.",
+    "pieces": {
+      "title": "Three kinds of pieces",
+      "text": "The cube is made of pieces, not of stickers. You never move a colour alone: you move a piece with all its colours.\n\n- **6 centres**, with one colour. They stay in place.\n- **12 edges**, with two colours.\n- **8 corners**, with three colours."
+    },
+    "colours": {
+      "title": "The centres give the colours",
+      "text": "The white centre is always opposite the yellow one, green is opposite blue, and red is opposite orange. The colour of the centre is the colour its whole face will have.\n\nSo the green and white edge has one place only: between the green centre and the white centre."
+    },
+    "layers": {
+      "title": "Solve layers, not faces",
+      "text": "A face that is all white but whose sides do not match is not solved. We build the cube layer by layer, from bottom to top, and each piece goes to its real place."
+    },
+    "check": {
+      "question": "Which piece never changes place?",
+      "a": "A corner",
+      "b": "A centre",
+      "c": "An edge",
+      "why": "The centres are fixed to the core. They are what you look at to know where the other pieces go."
+    },
+    "plan": {
+      "title": "The road ahead",
+      "text": "1. The white cross\n2. The white corners, which finish the first layer\n3. The second layer\n4. The yellow cross\n5. The yellow edges in place\n6. The yellow corners in place\n7. The yellow corners twisted the right way\n\nTake your time. One or two lessons a day is a good pace, and nobody remembers it all the first time."
+    }
+  },
+  "moves": {
+    "title": "Read the moves",
+    "summary": "A few letters are enough to write any sequence.",
+    "letters": {
+      "title": "One letter per face",
+      "text": "Each letter is a face, named from where you are looking: `R` right, `L` left, `U` up, `D` down, `F` front, `B` back.\n\n- The letter alone is a quarter turn **clockwise**, as if you were looking straight at that face.\n- With an apostrophe, as in `R'`, the turn is **counter-clockwise**.\n- With a 2, as in `R2`, it is a half turn.\n- `y` turns the whole cube, in the same direction as `U`."
+    },
+    "try": {
+      "title": "Try each move",
+      "text": "Press a move to see it, and do it on your cube at the same time."
+    },
+    "hold": {
+      "title": "How to hold the cube",
+      "text": "After the white cross, you hold the cube with **yellow on top** all the time. The pictures and the 3D cubes on this site also show yellow on top and green in front."
+    },
+    "trigger": {
+      "title": "Your first sequence",
+      "text": "You will use these four moves everywhere. Do them six times in a row on a solved cube: it comes back to solved. Repeat until your hands know them."
+    },
+    "check": {
+      "question": "What does `R'` mean?",
+      "a": "Turn the right face twice",
+      "b": "Turn the left face clockwise",
+      "c": "Turn the right face counter-clockwise",
+      "why": "The apostrophe reverses the direction. `R` followed by `R'` changes nothing."
+    }
+  },
+  "white-cross": {
+    "title": "The white cross",
+    "summary": "First a daisy on top, then the cross below.",
+    "daisy": {
+      "title": "Start with a daisy",
+      "text": "Hold the cube with **yellow on top**. The goal is to bring the four white edges around the yellow centre, like petals. For now, ignore their other colour.\n\nFind a white edge and look which way its white sticker faces. Here are the four situations you will meet."
+    },
+    "side": {
+      "title": "White on the side of the middle layer",
+      "text": "The edge is in the middle layer. Turn the face next to it, the one that lifts it to the top. Here it is the right face."
+    },
+    "bottom": {
+      "title": "White underneath",
+      "text": "The white sticker faces down. A half turn of that face brings it to the top."
+    },
+    "flipped": {
+      "title": "White in front, at the bottom",
+      "text": "Turn the front face to move the edge to the middle layer, then lift it as in the first situation."
+    },
+    "flipped-top": {
+      "title": "White in front, at the top",
+      "text": "The edge is on top but the wrong way round. Same idea: move it down to the middle layer, then lift it from the side."
+    },
+    "make-room": {
+      "title": "Do not lose a petal",
+      "text": "Before you turn a face, look at the petal above it. If there is already a white one, turn the top layer first, to bring an empty spot there."
+    },
+    "down": {
+      "title": "Bring the petals down",
+      "text": "Look at the other colour of a petal. Turn the top layer until that colour touches the centre of the same colour. Then a half turn of that face sends the edge down to the white side. Do the same with the four petals."
+    },
+    "finish": {
+      "title": "Check the cross",
+      "text": "Look underneath: there is a white cross. Look at the sides: each edge has the colour of the centre above it. If one does not match, bring it back up with a half turn and start again with that edge."
+    },
+    "check": {
+      "question": "The petal in front has the same colour as the front centre. What do you do?",
+      "a": "`U`",
+      "b": "`F2`",
+      "c": "`R`",
+      "why": "The half turn takes it straight to its place, next to the white centre."
+    }
+  },
+  "white-corners": {
+    "title": "The white corners",
+    "summary": "Finish the first layer with four moves, repeated.",
+    "place": {
+      "title": "Put the corner above its place",
+      "text": "Keep yellow on top. Find a corner with white in the top layer and read its two other colours. Its place is between those two centres.\n\nTurn the top layer to bring the corner just above that place, and hold it in the **front right**. Then repeat `R U R' U'` until the corner is in, with white underneath."
+    },
+    "right": {
+      "title": "White on the right",
+      "text": "The quickest case: once is enough."
+    },
+    "up": {
+      "title": "White on top",
+      "text": "Three times. The corner goes down, comes back up, and goes in the right way."
+    },
+    "front": {
+      "title": "White in front",
+      "text": "Five times. It looks long, but there is nothing new to remember. Faster ways come later in the course."
+    },
+    "stuck": {
+      "title": "A corner is stuck below",
+      "text": "If a white corner is in the first layer but in the wrong place or badly twisted, hold it in the front right and do `R U R' U'` once. It moves up to the top layer, and you can place it as usual."
+    },
+    "result": {
+      "title": "What you should see",
+      "text": "The white face is complete, and on each side the bottom row has the same colour as the centre."
+    },
+    "check": {
+      "question": "The corner is above its place and white faces right. How many times do you do `R U R' U'`?",
+      "a": "Once",
+      "b": "Three times",
+      "c": "Five times",
+      "why": "In every case the rule is the same: repeat until the corner is in with white underneath."
+    }
+  },
+  "second-layer": {
+    "title": "The second layer",
+    "summary": "Four edges to insert, to the right or to the left.",
+    "find": {
+      "title": "Find an edge without yellow",
+      "text": "In the top layer, look for an edge that has **no yellow**. Turn the top layer until the colour on its side matches the centre below it. You see a vertical line.\n\nThen look at the colour on top of the edge: it is the centre on the right or on the left. That is the side it must go to."
+    },
+    "to-right": {
+      "title": "It goes to the right",
+      "text": "Move the edge away from its place with `U`, then insert the corner and edge together."
+    },
+    "to-left": {
+      "title": "It goes to the left",
+      "text": "The same thing in a mirror. It starts with `U'`, away from the left."
+    },
+    "stuck": {
+      "title": "No edge left on top",
+      "text": "If every edge on top has yellow but the second layer is not done, an edge is in the wrong place or the wrong way round. Hold it in the front right and do the sequence for the right once. It moves up to the top."
+    },
+    "check": {
+      "question": "The edge on top has yellow on one of its two stickers. What do you do?",
+      "a": "Insert it on the right",
+      "b": "Insert it on the left",
+      "c": "Leave it and look for another one",
+      "why": "An edge with yellow belongs to the last layer. It is already in the right layer."
+    }
+  },
+  "yellow-cross": {
+    "title": "The yellow cross",
+    "summary": "One sequence, up to three times.",
+    "look": {
+      "title": "Look only at the edges",
+      "text": "The first two layers are done. On top, look at the yellow **edges** and forget the corners. You see a line, an L, a dot, or the cross is already there. The sequence is the same every time, only the way to hold the cube changes."
+    },
+    "line": {
+      "title": "The line",
+      "text": "Hold it **horizontal**, from left to right. Do the sequence once."
+    },
+    "angle": {
+      "title": "The L",
+      "text": "Hold it at the **back left**. Do the sequence: you get a line, already horizontal. Do it again."
+    },
+    "dot": {
+      "title": "The dot",
+      "text": "No yellow edge on top. Do the sequence from any side: you get an L in the front right. Turn the top layer twice to bring it to the back left, and go on as before."
+    },
+    "check": {
+      "question": "You see an L. How do you hold it?",
+      "a": "In the front and on the right",
+      "b": "At the back and on the left",
+      "c": "It does not matter",
+      "why": "Held that way, the first sequence gives a horizontal line and the second one finishes the cross."
+    }
+  },
+  "yellow-edges": {
+    "title": "Match the yellow edges",
+    "summary": "The cross is there, now its sides must match the centres.",
+    "match": {
+      "title": "Look for the good edges",
+      "text": "Turn the top layer and compare the sides of the four yellow edges with the centres. You can always match either all four or exactly two. If all four match, go to the next lesson."
+    },
+    "adjacent": {
+      "title": "Two good edges side by side",
+      "text": "Hold one **at the back** and the other **on the right**. This sequence is called the Sune, and you will meet it again. Finish with `U`."
+    },
+    "opposite": {
+      "title": "Two good edges facing each other",
+      "text": "Do the Sune once from any side. Then turn the top layer to compare again: this time the two good edges are side by side."
+    }
+  },
+  "corner-place": {
+    "title": "Place the yellow corners",
+    "summary": "Bring each corner to its place, even if it is twisted.",
+    "look": {
+      "title": "Look at the three colours",
+      "text": "A corner is in its place when its three colours are those of the three centres around it. It does not matter if they are the wrong way round: we twist it in the next lesson.\n\nLook for a corner that is already in place. There are four, one or none."
+    },
+    "cycle": {
+      "title": "One corner is in place",
+      "text": "Hold it in the **front right**. This sequence keeps it there and moves the three others around. If they are not in place after one time, do it once more, holding the cube the same way."
+    },
+    "none": {
+      "title": "No corner in place",
+      "text": "Do the sequence once from any side. One corner is then in place, and you are back to the case above."
+    },
+    "check": {
+      "question": "One corner is already in its place. Where do you hold it?",
+      "a": "In the front right",
+      "b": "At the back left",
+      "c": "Anywhere",
+      "why": "It is the only corner that the sequence does not move."
+    }
+  },
+  "corner-twist": {
+    "title": "Twist the last corners",
+    "summary": "The last step. Stay calm: the cube looks broken before it is solved.",
+    "rule": {
+      "title": "One corner at a time",
+      "text": "Keep yellow on top. Turn the **top layer** to bring a badly twisted corner to the front right. Repeat `R' D' R D` until its yellow sticker is on top: two or four times.\n\nThen turn only the top layer to bring the next bad corner to the same spot, and start again."
+    },
+    "two": {
+      "title": "An example with two corners",
+      "text": "Two times for the first corner, `U` to bring the second one, four times, then `U'` to line everything up."
+    },
+    "trap": {
+      "title": "The two traps",
+      "text": "- Between two corners the bottom layers look scrambled. That is normal, they come back with the last corner.\n- Always finish all four moves of `R' D' R D`, and never turn the whole cube until the end."
+    },
+    "done": {
+      "title": "You can solve a cube",
+      "text": "When the last corner is right, turn the top layer to line it up. It is solved!\n\nDo it again several times over the next few days, until you no longer need the lessons. Then time yourself. Around two minutes, you are ready for the intermediate course."
+    },
+    "timer": {
+      "text": "Time my first solves"
+    }
+  },
+  "turning": {
+    "title": "Turn well",
+    "summary": "Relaxed hands are worth more than fast hands.",
+    "grip": {
+      "title": "The basic position",
+      "text": "Thumbs on the front face, the other fingers behind. The right hand turns `R` with the wrist. The **index fingers** turn the top layer: the right one pulls for `U`, the left one for `U'`.\n\nYour hands stay on the cube. If you let go to turn the top layer with the whole hand, that is the first habit to change."
+    },
+    "trigger": {
+      "title": "The trigger",
+      "text": "Do it in one motion, without letting go with the right hand: wrist up, right index, wrist down, left index."
+    },
+    "slow": {
+      "title": "Slowly, but without stopping",
+      "text": "A smooth, slow sequence beats a fast one with stops. Go at a speed at which you never hesitate, and let it rise by itself."
+    },
+    "sune": {
+      "title": "The Sune",
+      "text": "You know it already. For `U2`, use the right index, then the middle finger. Ten times in a row, looking elsewhere: if you can, your hands know it."
+    },
+    "cube": {
+      "title": "A cube that turns well",
+      "text": "A recent magnetic cube, even a cheap one, turns with one finger and forgives small errors. If yours sticks, this is the most useful purchase. No need for an expensive model."
+    },
+    "check": {
+      "question": "What is the best way to speed up a sequence?",
+      "a": "Turn as fast as possible from the start",
+      "b": "Turn slowly without stopping, then speed up",
+      "c": "Change your grip after each move",
+      "why": "Pauses and errors cost more time than slow turns."
+    }
+  },
+  "better-cross": {
+    "title": "A cross without the daisy",
+    "summary": "Straight to the bottom, in half as many moves.",
+    "bottom": {
+      "title": "Why underneath",
+      "text": "The daisy moves each edge up, then down. By solving the cross directly on the white side, held **underneath**, you save those moves and you already see the pieces of the next step."
+    },
+    "order": {
+      "title": "Know the order of the colours",
+      "text": "White below and green in front: orange is on the right, red on the left, blue behind. If you know this order, you can place the edges relative to each other, without looking for the centres. One turn of the bottom layer at the end lines everything up."
+    },
+    "direct": {
+      "title": "Straight down",
+      "text": "The edge is in the middle layer. If turning a face takes it down to the right spot, one move is enough."
+    },
+    "shift": {
+      "title": "Bring the place to the edge",
+      "text": "The edge would go down in the wrong spot. Turn the bottom layer first, take the edge down, then turn it back."
+    },
+    "plan": {
+      "title": "Plan before you start",
+      "text": "In competition you have 15 seconds to look at the cube. Use them:\n\n1. Find the four white edges.\n2. Plan the first two, then three, then all four.\n3. Do them with your eyes closed to check.\n\nA cross never needs more than 8 moves. Aim for fewer than 10 at first."
+    },
+    "check": {
+      "question": "White is below and green in front. Where does the white and orange edge go?",
+      "a": "On the right",
+      "b": "On the left",
+      "c": "Behind",
+      "why": "Orange on the right, red on the left. Learn it by heart, you will use it in every solve."
+    },
+    "timer": {
+      "text": "Practise on real scrambles"
+    }
+  },
+  "first-pairs": {
+    "title": "F2L: the first pairs",
+    "summary": "Insert a corner and its edge together.",
+    "idea": {
+      "title": "One step instead of two",
+      "text": "In the beginner method you place the white corners, then the edges of the second layer. Here you join a corner and its edge in the top layer, and insert them **together**. This is called F2L, for “first two layers”.\n\nA pair is a white corner and the edge that has its two other colours."
+    },
+    "basic": {
+      "title": "The four cases to know"
+    },
+    "read": {
+      "title": "See the two families",
+      "text": "- **Joined pair**: the corner and the edge touch and show the same colour on top. Move them away, open the place, bring them back and close.\n- **Separated pair**: the colours on top are different. Open the place, slide the pair in, close.\n\nThe sequences for the left are the mirror of those for the right."
+    },
+    "slots": {
+      "title": "Do not learn moves by heart",
+      "text": "With each case, watch what the corner and the edge do. When you understand why the place opens and closes, you will find the other cases yourself. Do the cross, then look for these four cases only, and finish as you know how."
+    },
+    "check": {
+      "question": "What is a pair?",
+      "a": "Two edges of the same colour",
+      "b": "Two neighbouring white corners",
+      "c": "A white corner and the edge with its two other colours",
+      "why": "The two pieces have two colours in common and go in the same column."
+    },
+    "train": {
+      "text": "See all the pairs"
+    }
+  },
+  "any-pair": {
+    "title": "F2L: solve any pair",
+    "summary": "Bring any case back to one of the four you know.",
+    "steps": {
+      "title": "Always the same reasoning",
+      "text": "1. Find a white corner and its edge.\n2. Bring both to the top layer.\n3. Hold the corner above its place and look where white faces.\n4. Turn the case into a joined or separated pair, then insert it.\n\nTo move the edge without the corner, put the corner out of the way: open its place, turn the top layer, close."
+    },
+    "different": {
+      "title": "White on the side, different colours on top",
+      "text": "The aim is a separated pair. Here the corner is put aside while the edge moves, then the easy insert `R U R'` finishes."
+    },
+    "same": {
+      "title": "White on the side, same colour on top",
+      "text": "The aim is a joined pair. The first moves bring the corner next to its edge, then the pair goes in."
+    },
+    "white-up": {
+      "title": "White on top",
+      "text": "First turn the corner so that white faces a side. The start `R U2 R'` does that and leaves a separated pair, which `U'` brings above its place."
+    },
+    "stuck": {
+      "title": "A piece is in the wrong place",
+      "text": "If the corner or the edge is stuck in a column, take it out with `R U R'` or `R U' R'`, held in the front right. Then you are back to a case in the top layer."
+    },
+    "stuck-cases": {
+      "title": "Two examples"
+    },
+    "tips": {
+      "title": "To make progress",
+      "text": "- Do untimed solves, slowly. It is the only way to understand.\n- Start with the easiest pair, not the first you see.\n- When a case always gives you trouble, look it up in the library and learn it with the coach."
+    },
+    "train": {
+      "text": "Learn the 41 cases"
+    }
+  },
+  "two-look-oll": {
+    "title": "The yellow face in two steps",
+    "summary": "Ten algorithms, and you already know two of them.",
+    "idea": {
+      "title": "OLL: orient the last layer",
+      "text": "The aim is to make the top all yellow, without looking at the sides. There are 57 cases to do it in one go. In two steps, the cross then the corners, ten algorithms are enough."
+    },
+    "edges": {
+      "title": "First the cross"
+    },
+    "corners": {
+      "title": "Then the corners",
+      "text": "Count the yellow corners on top.\n\n- **One**: it is the Sune or the Antisune.\n- **None**: H or Pi.\n- **Two**: U, T or L.\n\nThen look at the yellow stickers on the sides to choose and to know how to hold the cube. The picture shows the angle to start from."
+    },
+    "two-first": {
+      "title": "Learn these two first"
+    },
+    "five": {
+      "title": "Then the five others"
+    },
+    "count": {
+      "title": "What to do while you learn",
+      "text": "With the Sune alone you can already finish any case, by repeating it. Learn the others one or two at a time, and use the Sune for the rest."
+    },
+    "check": {
+      "question": "The cross is done and a single corner is yellow on top. Which case is it?",
+      "a": "H or Pi",
+      "b": "Sune or Antisune",
+      "c": "U, T or L",
+      "why": "These are the two cases with a single yellow corner. The sides tell them apart."
+    },
+    "train": {
+      "text": "Practise 2-look OLL"
+    }
+  },
+  "two-look-pll": {
+    "title": "The last layer in two steps",
+    "summary": "Six algorithms to put everything in place.",
+    "idea": {
+      "title": "PLL: permute the last layer",
+      "text": "The top is yellow, only the sides are left. First the corners, then the edges.\n\nLook at the two corners of each side. When they have the same colour, they are called **headlights**."
+    },
+    "corners": {
+      "title": "First the corners"
+    },
+    "edges": {
+      "title": "Then the edges",
+      "text": "Now every side has headlights. Look for a side where all three colours are the same.\n\n- **There is one**: hold it at the back, only three edges are left to turn. It is Ua or Ub, depending on the direction.\n- **There is none**: the edges swap in pairs, across from each other in H, next to each other in Z."
+    },
+    "edge-cases": {
+      "title": "The four edge cases"
+    },
+    "check": {
+      "question": "No side has headlights. Which case is it?",
+      "a": "The case with headlights on one side",
+      "b": "The corners are already in place",
+      "c": "The diagonal case, without headlights",
+      "why": "Two opposite corners are swapped. If all four sides had headlights, the corners would be done."
+    },
+    "train": {
+      "text": "Practise 2-look PLL"
+    }
+  },
+  "better-pairs": {
+    "title": "A more efficient F2L",
+    "summary": "Fewer cube rotations, more choice.",
+    "turns": {
+      "title": "Rotate the cube less",
+      "text": "Each rotation of the whole cube breaks the rhythm and hides pieces. Learn to insert into the front column without turning: with `R` moves on one side, with `F` moves on the other."
+    },
+    "front": {
+      "title": "Insert with the front face",
+      "text": "Many people do `y'` and then `R' U' R` here. With `F'` the cube does not move."
+    },
+    "back": {
+      "title": "Insert at the back",
+      "text": "The same easy inserts exist for the back places. Back right, `R' U' R` replaces `R U R'`. Back left, it is `L U L'`. Practise them until you no longer need to turn the cube."
+    },
+    "sledge": {
+      "title": "A second way for the same case",
+      "text": "Knowing two solutions lets you choose the one that suits your grip or prepares the next step."
+    },
+    "sledgehammer": {
+      "title": "The sledgehammer",
+      "text": "It solves the same case as `U R U' R'`. It also acts differently on the yellow edges of the top, which can avoid a bad case later."
+    },
+    "order": {
+      "title": "Choose your pairs",
+      "text": "- First, pairs whose two pieces are already on top.\n- Then those that free a stuck piece.\n- Fill the back places early: you will see the front ones better at the end."
+    },
+    "check": {
+      "question": "What usually costs the most time in F2L?",
+      "a": "Pauses and rotations of the cube",
+      "b": "One move too many in an insert",
+      "c": "The colour of the cross",
+      "why": "One extra move takes a fraction of a second. Looking for a pair often takes a whole second."
+    },
+    "train": {
+      "text": "Review the pairs"
+    }
+  },
+  "look-ahead": {
+    "title": "See the next move",
+    "summary": "The key to getting faster without turning faster.",
+    "pause": {
+      "title": "Where time is lost",
+      "text": "Film a solve or listen to it: turns, silence, turns, silence. The silences are when you look for the next pair. Look-ahead means looking for it **during** the current one."
+    },
+    "slow": {
+      "title": "Slow down to stop pausing",
+      "text": "Do solves at half speed, with one rule: never stop. If you stop, you are still going too fast. Five to ten solves like this at each practice are worth more than fifty fast ones."
+    },
+    "where": {
+      "title": "Where to look",
+      "text": "Once a pair is recognised, your hands can finish it alone. Take your eyes off it and look for a corner or an edge of the next one. Start with one piece, then find its partner."
+    },
+    "cross-to-pair": {
+      "title": "From the cross to the first pair",
+      "text": "This is often the longest pause. During inspection, once you can plan the cross, follow one more corner and guess where it will be when the cross is done."
+    },
+    "check": {
+      "question": "While you insert a pair, where do you look?",
+      "a": "At that pair, to be sure",
+      "b": "At the pieces of the next pair",
+      "c": "At the timer",
+      "why": "If you need to watch the insert, slow down or practise it until your hands do it alone."
+    },
+    "timer": {
+      "text": "Do slow solves"
+    }
+  },
+  "full-pll": {
+    "title": "All the PLL",
+    "summary": "The 21 cases, and how to recognise them.",
+    "why": {
+      "title": "Start with PLL, before OLL",
+      "text": "There are 21 cases, against 57 for OLL, and you know at least four. Full PLL saves you a whole step in almost every solve."
+    },
+    "signs": {
+      "title": "Three signs to look for",
+      "text": "- **Headlights**: two corners of the same colour on a side.\n- **Pair**: a corner and the edge next to it, of the same colour.\n- **Bar**: a side with three times the same colour.\n\nTwo neighbouring sides are nearly always enough to know the case. Get used to not turning the cube to check."
+    },
+    "bars": {
+      "title": "With a bar or headlights"
+    },
+    "no-lights": {
+      "title": "With no headlights at all"
+    },
+    "order": {
+      "title": "Tell them apart, and in which order to learn",
+      "text": "- **Bar and pairs**: Ja or Jb. **Bar alone**: F.\n- **Headlights with a pair on each side of them**: T.\n- **No headlights, two pairs that touch**: V. **Two pairs apart**: Y. **A pair on all four sides**: Na or Nb. **Nothing at all**: E.\n- **Headlights on one side and few pairs**: A, R or G.\n\nStart with J, T and Y, which use sequences you already know. Then A, F and R. Keep G, V, N and E for last."
+    },
+    "auf": {
+      "title": "The last turn",
+      "text": "After the algorithm, one turn of the top layer is often left. Try to know it before you finish, by looking where a corner goes."
+    },
+    "check": {
+      "question": "No side has headlights. Which case is possible?",
+      "a": "T",
+      "b": "Ja",
+      "c": "Y",
+      "why": "Without headlights, two opposite corners are swapped: Y, V, Na, Nb or E."
+    },
+    "train": {
+      "text": "Learn full PLL"
+    }
+  },
+  "full-oll": {
+    "title": "All the OLL",
+    "summary": "57 cases, in small groups.",
+    "when": {
+      "title": "When to start",
+      "text": "Once PLL is solid and your pairs flow. Before that, time spent on F2L pays more. You already know the seven cases with a finished cross, so 50 are left."
+    },
+    "groups": {
+      "title": "Sort by shape",
+      "text": "First look at the yellow **edges**: a dot (8 cases), a line or an L (42 cases), or the cross (7 cases). Then look at the shape drawn with the corners: square, fish, T, P, lightning bolt. The library is sorted that way."
+    },
+    "triggers": {
+      "title": "Begin with sequences you know"
+    },
+    "learn": {
+      "title": "A pace that lasts",
+      "text": "- One or two new cases a day, no more. The coach brings them back at the right time.\n- Learn a case together with its mirror or its inverse: half the work is already done.\n- For a case you do not know yet, go on with the two-step method. You lose nothing.\n- Finish with the dots: they are rare and have the longest algorithms."
+    },
+    "check": {
+      "question": "What do you look at first to recognise an OLL?",
+      "a": "The colours of the sides",
+      "b": "The shape made by the yellow edges",
+      "c": "The white centre",
+      "why": "The edges cut the 57 cases into three groups, and the corners finish the choice."
+    },
+    "train": {
+      "text": "Learn full OLL"
+    }
+  },
+  "beyond": {
+    "title": "Beyond CFOP",
+    "summary": "Practise well, analyse, and choose what comes next.",
+    "practice": {
+      "title": "A useful session",
+      "text": "In half an hour:\n\n1. Five minutes of algorithm reviews.\n2. Ten minutes on one weak point: cross, pairs or look-ahead.\n3. Fifteen minutes of timed solves, without judging each time.\n\nLook at your average of 12 rather than your best time. It is what shows progress."
+    },
+    "sets": {
+      "title": "More algorithms, but only if it helps",
+      "text": "- **COLL**: orient and place the corners at once when the cross is already there.\n- **Winter Variation**: orient the corners while inserting the last pair.\n- **ZBLL**: finish the whole last layer at once when the cross is there. There are nearly 500 cases, for the very motivated.\n\nThese sets save little compared with a good F2L. Many very fast cubers use only a part of them."
+    },
+    "analyse": {
+      "title": "Analyse your solves",
+      "text": "Take a scramble you did badly and solve it again slowly. Look for a shorter cross, another first pair, a rotation to avoid. Then look at how a faster cuber solves the same kind of scramble."
+    },
+    "level": {
+      "title": "Plateaus are normal",
+      "text": "Times stall for weeks, then drop. When that happens, change exercise rather than add hours: slow solves, cross only, or a few days off."
+    },
+    "stats": {
+      "text": "See my statistics"
+    }
+  },
+  "the-2x2": {
+    "title": "Get to know the 2x2",
+    "summary": "Only corners, and no centre to help you.",
+    "pieces": {
+      "title": "Eight corners",
+      "text": "The 2x2 has no centres and no edges: it is eight corners with three colours each. The colours are laid out as on the 3x3: white opposite yellow, green opposite blue, red opposite orange.\n\nWith no centres, no side has a colour of its own. **The corners** you have already placed tell you which colour goes where."
+    },
+    "moves": {
+      "title": "Three faces are enough",
+      "text": "The moves have the same names as on the 3x3: `R` right, `U` up, `F` front. The letter alone turns clockwise, the apostrophe the other way, the 2 is a half turn. `y` turns the whole cube."
+    },
+    "try": {
+      "title": "Try each move",
+      "text": "Press a move to see it, and do it on your cube at the same time."
+    },
+    "check": {
+      "question": "How do you know which colour goes on a side?",
+      "a": "By looking at the corners already placed",
+      "b": "By looking at the centre",
+      "c": "You choose for each corner",
+      "why": "There is no centre, so the first corner you place sets all the colours."
+    }
+  },
+  "first-layer": {
+    "title": "The first layer",
+    "summary": "Four white corners, with one sequence.",
+    "start": {
+      "title": "Choose a first corner",
+      "text": "Take a corner with white and put it at the bottom left, white underneath. It is your landmark. We now place the other three around it, in the same layer.\n\nBring another white corner to the top layer, just above its place, and hold it in the **front right**. Then repeat `R U R' U'` until it is in, with white underneath."
+    },
+    "right": {
+      "title": "White on the right",
+      "text": "Once is enough."
+    },
+    "up": {
+      "title": "White on top",
+      "text": "Three times."
+    },
+    "front": {
+      "title": "White in front",
+      "text": "Five times. It is long, but there is nothing new to remember."
+    },
+    "match": {
+      "title": "Check the sides",
+      "text": "White underneath is not enough: two neighbouring corners must show **the same colour** on the side they share. If they do not match, this corner belongs somewhere else in the layer."
+    },
+    "stuck": {
+      "title": "A corner is badly placed",
+      "text": "Hold it in the front right and do `R U R' U'` once. It moves up to the top layer, and you can place it as usual."
+    },
+    "check": {
+      "question": "Two white corners are side by side at the bottom. How do you know they are well placed?",
+      "a": "White is underneath, that is enough",
+      "b": "They show two different colours on the side",
+      "c": "White is underneath and they show the same colour on the side they share",
+      "why": "Without that, you would have a white face but not a solved layer."
+    }
+  },
+  "yellow-face": {
+    "title": "The yellow face",
+    "summary": "A single sequence, the Sune, one to three times.",
+    "sune": {
+      "title": "The Sune",
+      "text": "White is underneath. Now we make the top all yellow, without looking at the sides yet. One sequence does it all."
+    },
+    "one": {
+      "title": "One yellow corner on top",
+      "text": "Here the yellow corner is in the **front left**. The Sune finishes the face in one go. If the face is not finished, you were in the mirror case: count again and go on."
+    },
+    "rule": {
+      "title": "How to hold the cube",
+      "text": "Count the corners that are yellow on top, turn the top layer, and do the Sune:\n\n- **One**: put that corner in the front left.\n- **None**: put a corner in the front left whose yellow faces **left**.\n- **Two**: put a corner in the front left whose yellow faces **you**.\n\nCount again after each Sune. You need three at most."
+    },
+    "check": {
+      "question": "Two corners are yellow on top. What do you put in the front left?",
+      "a": "One of the two yellow corners",
+      "b": "A corner whose yellow faces you",
+      "c": "A corner whose yellow faces left",
+      "why": "After this Sune, only one corner is yellow on top, and you know that case."
+    }
+  },
+  "last-corners": {
+    "title": "The last corners",
+    "summary": "One last sequence and the 2x2 is solved.",
+    "lights": {
+      "title": "Look for headlights",
+      "text": "The top is yellow. Look at the top layer on each side: two stickers of the same colour are **headlights**.\n\nIf all four sides have them, turn the top layer and you are done."
+    },
+    "swap": {
+      "title": "Headlights on one side",
+      "text": "Hold them **on the left**, and do this sequence. Then turn the top layer to line it up."
+    },
+    "none": {
+      "title": "No headlights",
+      "text": "Do the sequence once from any side. Headlights appear. Put them on the left and do it again."
+    },
+    "done": {
+      "title": "You can solve the 2x2",
+      "text": "Do it again until you no longer need the lessons, then time yourself. When it takes less than thirty seconds, move on to the Ortega method."
+    },
+    "timer": {
+      "text": "Time my first solves"
+    }
+  },
+  "one-face": {
+    "title": "One face, not one layer",
+    "summary": "The start of the Ortega method.",
+    "idea": {
+      "title": "Do less to go faster",
+      "text": "In the beginner method the sides of the first layer must match. In Ortega we only want **one colour on a face**, without looking at the sides. It takes about half as many moves."
+    },
+    "build": {
+      "title": "Build the face",
+      "text": "1. Look for the colour that already has two or three stickers together.\n2. Put these corners underneath.\n3. Bring in the others with short sequences: `R U R'`, `R U' R'`, `F' U' F`.\n\nYou do not have to start with white: take the easiest face. It is worth getting used to several colours."
+    },
+    "plan": {
+      "title": "Plan it in your head",
+      "text": "A face is short enough to be planned entirely during inspection. Look for it, do it with your eyes closed, then check. That is the best 2x2 exercise at this level."
+    },
+    "check": {
+      "question": "In Ortega, must the sides of the first face match?",
+      "a": "Yes, always",
+      "b": "No, only the colour of the face counts",
+      "c": "Only on two sides",
+      "why": "The last step puts both layers in place at the same time."
+    }
+  },
+  "ortega-oll": {
+    "title": "Ortega: the opposite face",
+    "summary": "Seven short algorithms.",
+    "idea": {
+      "title": "Orient in one go",
+      "text": "The first face is underneath. Now finish the opposite colour on top. Instead of repeating the Sune, there is one algorithm for each of the seven cases."
+    },
+    "all": {
+      "title": "The seven cases"
+    },
+    "tips": {
+      "title": "Recognise them quickly",
+      "text": "Count the corners already right on top.\n\n- **One**: Sune or Antisune.\n- **Two**: U, T or L.\n- **None**: Pi or H.\n\nThen look at the stickers on the sides to tell them apart. You may know them from the 3x3, where they have the same names."
+    },
+    "train": {
+      "text": "Learn these cases"
+    }
+  },
+  "ortega-pbl": {
+    "title": "Ortega: both layers at once",
+    "summary": "Five algorithms to finish.",
+    "idea": {
+      "title": "Place all eight corners",
+      "text": "Both faces have their colour. In each layer there are three possibilities:\n\n- **Solved**: all four sides have two identical stickers.\n- **Neighbours swapped**: a single side does. That is a bar.\n- **Opposites swapped**: no side does.\n\nTogether that makes five cases."
+    },
+    "all": {
+      "title": "The five cases"
+    },
+    "bars": {
+      "title": "Hold it the right way",
+      "text": "The picture shows both layers: the outer row is the bottom layer. Turn the top and bottom layers separately to bring the bars where the picture has them.\n\nIf the solved layer is on top, turn the cube over."
+    },
+    "check": {
+      "question": "No side has a bar, neither on top nor below. Which algorithm do you do?",
+      "a": "`R2 F2 R2`",
+      "b": "The Sune",
+      "c": "None, it is solved",
+      "why": "Two opposite corners are swapped in both layers. Three moves are enough."
+    },
+    "train": {
+      "text": "Learn these cases"
+    }
+  },
+  "cll": {
+    "title": "CLL",
+    "summary": "Finish in one algorithm after a full layer.",
+    "idea": {
+      "title": "One algorithm instead of two",
+      "text": "If the first **layer** is solved, sides included, you can orient and place the last four corners at once. That is CLL: about forty cases."
+    },
+    "read": {
+      "title": "Read a case",
+      "text": "1. Recognise the shape on top, as in Ortega: Sune, Antisune, U, T, L, Pi or H.\n2. Compare the colours of the sides: which ones are the same, which ones are opposite, such as red and orange.\n\nAlways hold the shape in the same direction, so that you always look at the same stickers."
+    },
+    "order": {
+      "title": "In what order",
+      "text": "Learn one shape at a time: its cases look alike, and you will compare them more easily. Start with Sune, whose first case you know, then Antisune. As long as you do not know a case, go on with Ortega."
+    },
+    "check": {
+      "question": "When can you do a CLL?",
+      "a": "As soon as a face has one colour",
+      "b": "At any time",
+      "c": "When a full layer is solved, sides included",
+      "why": "If only the face is done, it takes an EG algorithm or Ortega."
+    },
+    "train": {
+      "text": "Learn the CLL"
+    }
+  },
+  "eg": {
+    "title": "EG-1 and EG-2",
+    "summary": "The same finish, even when the first layer is not in place.",
+    "idea": {
+      "title": "From a face to the end",
+      "text": "With EG you start from a simple **face**, as in Ortega, and finish everything in one algorithm.\n\n- **CLL**: the first layer is solved.\n- **EG-1**: two neighbouring corners are swapped in it.\n- **EG-2**: two opposite corners are swapped in it."
+    },
+    "odds": {
+      "title": "Which one first",
+      "text": "When you build a face without looking at the sides, you get EG-1 about two times in three, and CLL or EG-2 one time in six each. EG-1 is therefore by far the more useful."
+    },
+    "learn": {
+      "title": "Use what you know",
+      "text": "The shapes on top are the same as in CLL, and you recognise them the same way. Learn EG-1 shape by shape. For the cases you do not know, Ortega always works."
+    },
+    "train": {
+      "text": "See the EG-1 cases"
+    }
+  },
+  "inspection": {
+    "title": "Plan the whole solve",
+    "summary": "At a high level, the 2x2 is won before the first move.",
+    "layer": {
+      "title": "Find several solutions",
+      "text": "In 15 seconds, do not take the first face you see. Compare two or three colours, and choose the start that leads to a case you know well."
+    },
+    "predict": {
+      "title": "Follow the four other corners",
+      "text": "Once you have chosen the start, follow in your head where the top corners go and which way they turn. First guess the shape: Sune, T, Pi. Then the exact case. That is called one-looking: the solve is known in full before you start."
+    },
+    "practice": {
+      "title": "Practise without a timer",
+      "text": "1. Take a scramble, without a time limit.\n2. Plan the face and guess the shape on top.\n3. Do the face, and check.\n\nStart with faces of three or four moves. Speed up only when you are right more than one time in two."
+    },
+    "timer": {
+      "text": "Practise on scrambles"
+    }
+  }
+}

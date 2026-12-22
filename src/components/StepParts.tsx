@@ -111,7 +111,7 @@ function Watch({ scramble, colour, alg }: { scramble: string; colour: Colour; al
   }
   return (
     <Suspense fallback={<div className="player" />}>
-      <Player alg={alg} puzzle="333" setup={`${scramble} ${COLOURS[colour]!.rotation}`} />
+      <Player alg={alg} puzzle="333" scramble={`${scramble} ${COLOURS[colour]!.rotation}`} />
     </Suspense>
   );
 }

@@ -1,7 +1,7 @@
 # Speedcubing
 
-Free training for the 2x2 and the 3x3: a coach that says what to work on each day, a timer,
-the algorithms and statistics. English and French, on computers and phones, and offline.
+Free training for the 2x2 and the 3x3: lessons from the first solve to advanced methods, a coach that
+says what to work on each day, a timer, the algorithms and statistics. English and French, on computers and phones, and offline.
 
 It is a static site (React, TypeScript, Vite) with no server and no account. Times and progress are
 kept in the browser (IndexedDB), with backup files and csTimer import and export.
@@ -19,6 +19,7 @@ A push to `main` tests, builds and publishes to GitHub Pages.
 | --- | --- |
 | `src/cube` | Cube simulation, the check that an algorithm solves a case, and the solvers |
 | `src/algs` | The algorithm library. `npm run algs` rebuilds its data |
+| `src/courses` | The lessons, their words (`text`), and the beginner methods as rules that solve the practice positions |
 | `src/lib` | Averages, spaced reviews, daily plan, storage, csTimer files |
 | `src/pages`, `src/components` | The interface |
 | `src/locales` | One file per language. [How to add one](src/locales/README.md) |

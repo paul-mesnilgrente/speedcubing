@@ -1,0 +1,41 @@
+.prose { display: grid; gap: 10px; max-width: 66ch; }
+:is(.prose, .demo-text, .moves) :is(ul, ol) { display: grid; gap: 6px; padding-left: 1.3em; }
+:is(.prose, .demo-text, .moves) ul { list-style: disc; }
+:is(.prose, .demo-text, .moves) ol { list-style: decimal; }
+.course-lesson { gap: 28px; }
+.course-lesson > header { display: grid; gap: 8px; }
+.course-lesson > .button { justify-self: start; }
+.next-lesson { justify-self: start; text-align: left; }
+
+.course { display: grid; gap: 10px; margin-top: 14px; }
+.page :is(.course, .prose, .moves, .question, .drill) > h2 { margin: 0; }
+.course li + li { border-top: 1px solid var(--line); }
+.course li a { display: flex; align-items: center; gap: 14px; padding: 12px 0; text-decoration: none; }
+.course li a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.course .number { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--raised); font-size: 0.875rem; font-weight: 600; }
+.course .number.is-done { background: var(--accent); color: var(--on-accent); }
+.lesson-line { display: grid; min-width: 0; }
+
+.demo { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 16px 24px; align-items: center; }
+.demo > .cube { width: 170px; height: 170px; }
+.demo-text { display: grid; gap: 8px; justify-items: start; min-width: 0; }
+.demo > .player { grid-column: 1 / -1; min-width: 0; }
+.moves { display: grid; gap: 14px; min-width: 0; }
+.moves > * { min-width: 0; }
+.move-buttons { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 8px; }
+.move-buttons .button { padding: 8px 4px; }
+
+.question, .drill { display: grid; gap: 14px; }
+.question > *, .drill > * { min-width: 0; }
+.answers { display: grid; gap: 8px; }
+.answers .button { justify-content: space-between; text-align: left; }
+.actions { display: grid; gap: 10px; padding-left: 1.4em; list-style: decimal; }
+.actions span { display: block; }
+.actions .alg span { display: inline-block; }
+.actions .alg { display: inline; }
+.lesson-end { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; border-top: 1px solid var(--line); padding-top: 24px; }
+
+@media (max-width: 560px) {
+  .demo { grid-template-columns: minmax(0, 1fr); }
+  .demo > .cube { width: 180px; height: 180px; margin: 0 auto; }
+}
