@@ -128,7 +128,7 @@ input[role='switch']:checked::after { translate: 18px 0; }
 .segmented { display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--raised); width: fit-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 .segmented button { border: 0; background: none; min-height: 38px; padding: 4px 14px; border-radius: 9px; font-weight: 500; color: var(--muted); cursor: pointer; white-space: nowrap; }
 .segmented button[aria-pressed='true'] { background: var(--panel); color: var(--text); box-shadow: 0 1px 2px rgb(0 0 0 / 0.16); }
-.field { display: grid; gap: 4px; font-size: 0.875rem; color: var(--muted); }
+.field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-width: 0; max-width: 100%; font-size: 0.875rem; color: var(--muted); }
 .field select, .field input { color: var(--text); font-size: 1rem; }
 .filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; }
 .bar { height: 8px; border-radius: 4px; background: var(--raised); overflow: hidden; }
@@ -333,14 +333,17 @@ details[open] > summary { margin-bottom: 14px; }
   :root { --safe-bottom: env(safe-area-max-inset-bottom, 36px); --bottom-nav: calc(62px + var(--safe-bottom)); }
   main { padding-bottom: var(--bottom-nav); }
   .top { padding: 0 8px 0 16px; gap: 8px; }
-  .top .segmented { margin-left: auto; }
+  .top .segmented { margin-left: auto; flex: none; }
+  /* Every option stays in sight: a menu cut off at the edge looks broken on a phone. */
+  main .segmented { flex-wrap: wrap; overflow: visible; }
+  main .segmented button { flex: 1 0 auto; }
   .nav { position: fixed; inset: auto 0 calc(env(safe-area-inset-bottom, 0px) - var(--safe-bottom)); height: var(--bottom-nav); padding: 0 4px var(--safe-bottom); justify-content: space-around; background: var(--panel); border-top: 1px solid var(--line); }
   .nav a { flex: 1; min-width: 0; flex-direction: column; justify-content: center; gap: 3px; padding: 4px 0; font-size: 0.72rem; border-radius: 0; }
   .nav a svg { display: block; }
   .nav a.active { box-shadow: inset 0 3px 0 var(--accent); border-radius: 0; }
   .page { padding: 22px 16px 40px; }
   .panel { padding: 16px; }
-  .discover, .case-page, .set-head, .timer-side { grid-template-columns: 1fr; }
+  .discover, .case-page, .set-head, .timer-side { grid-template-columns: minmax(0, 1fr); }
   .timer-main { padding: 16px; }
   .timer-side { padding: 0 16px 32px; }
   .answer { grid-template-columns: 96px 1fr; gap: 16px; }
@@ -349,7 +352,7 @@ details[open] > summary { margin-bottom: 14px; }
   .grades, .grades .button { width: 100%; }
   .grades .button { padding: 8px; }
   .set-bars li { grid-template-columns: 1fr; gap: 6px; }
-  .cases { grid-template-columns: 1fr; }
+  .cases { grid-template-columns: minmax(0, 1fr); }
   .setting { flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) {
