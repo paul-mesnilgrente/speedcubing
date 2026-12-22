@@ -1,5 +1,5 @@
-import { Check, Play, Shuffle, X } from 'lucide-react';
-import { lazy, Suspense, useMemo, useState, type ComponentProps, type ReactNode } from 'react';
+import { Box, Check, RotateCcw, Shuffle, X } from 'lucide-react';
+import { lazy, Suspense, useMemo, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { getCase, type Puzzle } from '../algs/catalog.ts';
@@ -8,9 +8,11 @@ import { actionsToAlg, drillSetup, solveStep, STEPS, type StepId } from '../cour
 import { apply, faceOf, formatAlg, invert, SOLVED, type State } from '../cube/engine.ts';
 import { algFor, useChoices } from '../lib/useData.ts';
 import { CaseView, CornerView, TopView } from './CubeView.tsx';
+import type { MoveCubeHandle } from './MoveCube.tsx';
 import { Alg, useCaseName } from './ui.tsx';
 
 const Player = lazy(() => import('./Player.tsx'));
+const MoveCube = lazy(() => import('./MoveCube.tsx'));
 
 /** Places of the pieces in cubing.js, and the one each fills once the cube is held yellow on top. */
 const EDGES = ['UF', 'UR', 'UB', 'UL', 'DF', 'DR', 'DB', 'DL', 'FR', 'FL', 'BR', 'BL'];
@@ -88,12 +90,12 @@ function DemoBlock({ demo, puzzle, text }: { demo: Demo; puzzle: Puzzle; text: T
         <RichText text={text(`${demo.id}.text`)} />
         <Alg text={demo.alg} big />
         {!open && (
-          <button type="button" className="button" onClick={() => setOpen(true)}><Play size={18} aria-hidden="true" /> {t('course.play')}</button>
+          <button type="button" className="button" onClick={() => setOpen(true)}><Box size={18} aria-hidden="true" /> {t('course.play')}</button>
         )}
       </div>
       {open && (
         <Suspense fallback={<Loading />}>
-          <Player alg={demo.alg} setup={setup} mask={mask} puzzle={puzzle} autoplay />
+          <Player alg={demo.alg} setup={setup} mask={mask} puzzle={puzzle} />
         </Suspense>
       )}
     </section>
@@ -101,17 +103,23 @@ function DemoBlock({ demo, puzzle, text }: { demo: Demo; puzzle: Puzzle; text: T
 }
 
 function Moves({ moves, puzzle, title, note }: { moves: string[]; puzzle: Puzzle; title: string; note: string }) {
-  const [move, setMove] = useState(moves[0]!);
+  const { t } = useTranslation();
+  const cube = useRef<MoveCubeHandle>(null);
+  const [move, setMove] = useState<string | null>(null);
+  const [moved, setMoved] = useState(false);
   return (
     <section className="panel moves">
       <h2>{title}</h2>
       <RichText text={note} />
       <div className="move-buttons" role="group" aria-label={title} translate="no">
-        {moves.map((m) => <button key={m} type="button" className="button" aria-pressed={m === move} onClick={() => setMove(m)}>{m}</button>)}
+        {moves.map((m) => <button key={m} type="button" className="button" aria-pressed={m === move} onClick={() => cube.current?.play(m)}>{m}</button>)}
       </div>
       <Suspense fallback={<Loading />}>
-        <Player key={move} alg={move} setup="" puzzle={puzzle} autoplay={move !== moves[0]} />
+        <MoveCube ref={cube} puzzle={puzzle} onMove={setMove} onChange={setMoved} />
       </Suspense>
+      <button type="button" className="button move-reset" disabled={!moved} onClick={() => cube.current?.reset()}>
+        <RotateCcw size={18} aria-hidden="true" /> {t('course.reset')}
+      </button>
     </section>
   );
 }
@@ -142,8 +150,8 @@ function Quiz({ right, text }: { right: string; text: Text }) {
   return (
     <section className="panel question">
       <h2>{t('course.quiz')}</h2>
-      <p>{text('question')}</p>
-      <div className="answers" role="group" aria-label={text('question')}>
+      <RichText text={text('question')} />
+      <div className="answers" role="group" aria-label={text('question').replaceAll('`', '')}>
         {['a', 'b', 'c'].map((id) => (
           <button key={id} type="button" className="button" aria-pressed={answer === id} onClick={() => setAnswer(id)}>
             <span><RichText text={text(id)} /></span>

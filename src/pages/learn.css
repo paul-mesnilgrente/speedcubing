@@ -39,3 +39,6 @@
   .demo { grid-template-columns: minmax(0, 1fr); }
   .demo > .cube { width: 180px; height: 180px; margin: 0 auto; }
 }
+
+.move-reset { justify-self: center; }
+.move-reset:disabled { opacity: 0.4; cursor: default; }

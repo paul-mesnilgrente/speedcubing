@@ -25,6 +25,7 @@
   --sticker-off: #aeb4c0;
   --sticker-blank: #d9dce3;
   --sticker-edge: #171a21;
+  --player-icons: none;
   --radius: 14px;
   --top: 60px;
   --bottom-nav: 0px;
@@ -47,6 +48,7 @@
   --sticker-off: #596071;
   --sticker-blank: #343a47;
   --sticker-edge: #0b0d11;
+  --player-icons: invert(1);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
@@ -67,6 +69,7 @@
     --sticker-off: #596071;
     --sticker-blank: #343a47;
     --sticker-edge: #0b0d11;
+    --player-icons: invert(1);
   }
 }
 
@@ -158,7 +161,8 @@ input[role='switch']:checked::after { translate: 18px 0; }
 .alg { font-weight: 500; overflow-wrap: break-word; }
 .alg span { white-space: nowrap; display: inline-block; margin-right: 0.16em; }
 .alg-big { font-size: clamp(1.2rem, 1rem + 1vw, 1.55rem); line-height: 1.45; display: block; }
-.player { color-scheme: light; min-height: 300px; display: grid; place-items: center; }
+.player { min-height: 300px; display: grid; place-items: center; }
+twisty-player:fullscreen { background: var(--panel); }
 .player + .alg { margin-top: 14px; }
 .player twisty-player { width: 100%; height: 300px; }
 

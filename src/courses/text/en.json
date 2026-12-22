@@ -35,7 +35,7 @@
     },
     "try": {
       "title": "Try each move",
-      "text": "Press a move to see it, and do it on your cube at the same time."
+      "text": "Press a move to see it, and do it on your cube at the same time. Each move follows on from the last."
     },
     "hold": {
       "title": "How to hold the cube",
@@ -607,7 +607,7 @@
     },
     "try": {
       "title": "Try each move",
-      "text": "Press a move to see it, and do it on your cube at the same time."
+      "text": "Press a move to see it, and do it on your cube at the same time. Each move follows on from the last."
     },
     "check": {
       "question": "How do you know which colour goes on a side?",
