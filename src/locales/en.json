@@ -776,5 +776,29 @@
       }
     },
     "reset": "Back to solved"
+  },
+  "read": {
+    "title": "How to read this algorithm",
+    "more": "The full explanation, with 3D examples",
+    "how": "How to read the algorithms: ( ), [ ] and bold",
+    "rotation": "Turn the whole cube to change the angle.",
+    "top": "Turn the top layer to line up what follows.",
+    "setup": "Set-up: a move done before, then undone after.",
+    "setupPair": "Set-up: gets the pair ready.",
+    "custom": "Specific to this case: this is the part to memorise.",
+    "left": "left hand",
+    "back": "towards the back",
+    "basics": {
+      "sexy": "Sexy move",
+      "sexyInverse": "Sexy move, backwards",
+      "sledgehammer": "Sledgehammer",
+      "hedgeslammer": "Hedgeslammer, the sledgehammer backwards",
+      "sune": "Sune",
+      "antisune": "Antisune",
+      "down": "Bottom sexy move",
+      "downInverse": "Bottom sexy move, backwards",
+      "insert": "There and back: a face turns, then the top, then the face returns.",
+      "insertPair": "Insert: the pair goes into its place."
+    }
   }
 }

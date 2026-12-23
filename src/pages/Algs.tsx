@@ -2,8 +2,9 @@ import { Trans, useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router';
 import { getSet, inSlot, SETS, type AlgCase, type AlgSet } from '../algs/catalog.ts';
 import { CaseView } from '../components/CubeView.tsx';
+import { isPair, readingLesson, SolveAlg } from '../components/SolveAlg.tsx';
 import { SlotPicker, slotQuery, useSlot } from '../components/SlotPicker.tsx';
-import { Alg, Bar, Segmented, useCaseName } from '../components/ui.tsx';
+import { Bar, Segmented, useCaseName } from '../components/ui.tsx';
 import { db } from '../lib/db.ts';
 import { alreadyKnown, masteryOf } from '../lib/review.ts';
 import { useSettings } from '../lib/settings.ts';
@@ -37,6 +38,7 @@ export function AlgsPage() {
         <div>
           <h1>{t(`sets.${set.id}.title`)}</h1>
           <p className="lead">{t(`sets.${set.id}.text`)}</p>
+          <p className="small"><Link to={readingLesson(set.puzzle)}>{t('read.how')}</Link></p>
           <p className="muted small">
             <Trans i18nKey="algs.source" components={{ a: <a href="https://speedcubedb.com/" target="_blank" rel="noreferrer" /> }} />
           </p>
@@ -66,7 +68,7 @@ export function AlgsPage() {
                     <CaseView c={inSlot(c, slot)} />
                     <span className="case-text">
                       <strong>{name(c)}</strong>
-                      <Alg text={algFor(inSlot(c, slot), choices)} />
+                      <SolveAlg text={algFor(inSlot(c, slot), choices)} pair={isPair(c)} />
                     </span>
                     {mastery !== 'new' && <span className={`pip pip-${mastery}`} title={t(`mastery.${mastery}`)}><span className="sr-only">{t(`mastery.${mastery}`)}</span></span>}
                   </Link>

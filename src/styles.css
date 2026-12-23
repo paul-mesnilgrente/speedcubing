@@ -162,6 +162,20 @@ input[role='switch']:checked::after { translate: 18px 0; }
 .net { max-width: 240px; margin: 0 auto; }
 .alg { font-weight: 500; overflow-wrap: break-word; }
 .alg span { white-space: nowrap; display: inline-block; margin-right: 0.16em; }
+/* The kind of a group shows in its signs and its weight, never in colour alone. */
+.alg-groups { font-weight: 400; }
+.alg .group { display: inline-block; max-width: 100%; margin-right: 0.3em; white-space: normal; }
+.alg .group .move { margin-right: 0; }
+.alg .group .move + .move { margin-left: 0.14em; }
+.alg .group .sign { display: inline; margin: 0; font-weight: 400; color: var(--muted); }
+.alg .group-basic { padding: 0 0.22em; border-radius: 0.3em; background: var(--raised); }
+.alg .group-rotation { color: var(--muted); }
+.alg .group-custom { font-weight: 700; }
+.alg-key { font-size: 0.94rem; text-align: left; }
+.alg-key dl { display: grid; gap: 6px; }
+.alg-key dl > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+.alg-key dd { flex: 1 1 200px; color: var(--muted); }
+.alg-key a { display: inline-block; padding: 8px 0; }
 .alg-big { font-size: clamp(1.2rem, 1rem + 1vw, 1.55rem); line-height: 1.45; display: block; }
 .player { min-height: 300px; display: grid; place-items: center; }
 twisty-player:fullscreen { background: var(--panel); }

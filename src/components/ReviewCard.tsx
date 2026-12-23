@@ -5,6 +5,7 @@ import { db, newId } from '../lib/db.ts';
 import { suggestGrade, type Grade } from '../lib/review.ts';
 import { formatTime } from '../lib/time.ts';
 import { CaseView } from './CubeView.tsx';
+import { isPair, SolveAlg } from './SolveAlg.tsx';
 import { TimerPad } from './TimerPad.tsx';
 import { Alg, useCaseName } from './ui.tsx';
 
@@ -69,7 +70,7 @@ export function ReviewCard({ c, alg, onGrade, onNext }: {
           <div className="answer-text">
             <h2>{name(c)}</h2>
             {time !== null && <p className="answer-time">{formatTime(time)}</p>}
-            <Alg text={alg} big />
+            <SolveAlg text={alg} pair={isPair(c)} big />
           </div>
           {onGrade ? (
             <div className="grades">

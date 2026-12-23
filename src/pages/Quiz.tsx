@@ -5,8 +5,9 @@ import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router';
 import { getSet, SETS, type AlgCase, type AlgSet } from '../algs/catalog.ts';
 import { CaseView } from '../components/CubeView.tsx';
+import { isPair, SolveAlg } from '../components/SolveAlg.tsx';
 import { TrainTabs } from '../components/TrainTabs.tsx';
-import { Alg, Bar, Segmented, useCaseName } from '../components/ui.tsx';
+import { Bar, Segmented, useCaseName } from '../components/ui.tsx';
 import { ROADMAP } from '../lib/coach.ts';
 import { db, newId, type AnswerKind, type Recognition } from '../lib/db.ts';
 import { canAskName, defaultKind, makeQuestion, planRound, toRevisit, usualTime, type Answer } from '../lib/quiz.ts';
@@ -154,7 +155,7 @@ function Round({ pool, plan, before, set, kind, choices, onStop, onStart, onAgai
               <li key={r.id}>
                 <Link to={`/algs/${set.id}/${r.id}`} className="panel case">
                   <CaseView c={r} />
-                  <span className="case-text"><strong>{name(r)}</strong><Alg text={algFor(r, choices)} /></span>
+                  <span className="case-text"><strong>{name(r)}</strong><SolveAlg text={algFor(r, choices)} pair={isPair(r)} /></span>
                 </Link>
               </li>
             ))}
@@ -188,7 +189,7 @@ function QuestionCard({ c, pool, set, kind, choices, onAnswer, onNext }: {
   const shownAt = useRef(0);
   const nextButton = useRef<HTMLButtonElement>(null);
   const ok = given?.choice === c;
-  const label = (o: AlgCase) => (kind === 'name' ? name(o) : <Alg text={algFor(o, choices)} />);
+  const label = (o: AlgCase) => (kind === 'name' ? name(o) : <SolveAlg text={algFor(o, choices)} pair={isPair(o)} />);
 
   // The clock starts once the picture is on screen.
   useEffect(() => {
@@ -246,7 +247,7 @@ function QuestionCard({ c, pool, set, kind, choices, onAnswer, onNext }: {
             {[{ o: c, title: t('quiz.answer') }, ...(given.choice ? [{ o: given.choice, title: t('quiz.yours') }] : [])].map(({ o, title }) => (
               <figure key={o.id}>
                 <CaseView c={o} />
-                <figcaption><span className="muted small">{title}</span><strong>{name(o)}</strong><Alg text={algFor(o, choices)} /></figcaption>
+                <figcaption><span className="muted small">{title}</span><strong>{name(o)}</strong><SolveAlg text={algFor(o, choices)} pair={isPair(o)} /></figcaption>
               </figure>
             ))}
           </div>
