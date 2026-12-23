@@ -83,3 +83,35 @@ for (const inset of [0, 24, 48]) {
     expect(links).toBe(browserName === 'firefox' ? 0 : Math.min(inset, 36));
   });
 }
+
+/** The colours of the nine squares of the logo, and whether they are all fully open. */
+const logo = (page: Page) =>
+  page.evaluate(() => {
+    const squares = [...document.querySelectorAll('.brand rect')].map((r) => getComputedStyle(r));
+    return { fills: squares.map((s) => s.fill), open: squares.every((s) => ['none', 'matrix(1, 0, 0, 1, 0, 0)'].includes(s.transform)) };
+  });
+
+test('hovering the logo solves it, and leaving it brings its colours back', async ({ page }) => {
+  test.skip(phone());
+  await page.goto('');
+  const before = await logo(page);
+  const solved = { fills: Array(9).fill(before.fills[1]), open: true };
+  expect(new Set(before.fills).size).toBe(5);
+  await page.locator('.brand').hover();
+  await expect.poll(async () => (await logo(page)).open).toBe(false);
+  await expect.poll(() => logo(page)).toEqual(solved);
+  // It stays solved, also when the keyboard reaches the link while the mouse is on it.
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.brand')).toBeFocused();
+  expect(await logo(page)).toEqual(solved);
+  await page.mouse.move(600, 600);
+  await expect.poll(() => logo(page)).toEqual(before);
+});
+
+test('the logo stays still for people who asked for less motion', async ({ page }) => {
+  test.skip(phone());
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('');
+  await page.locator('.brand').hover();
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+});

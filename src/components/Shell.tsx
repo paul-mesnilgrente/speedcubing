@@ -1,11 +1,12 @@
 import { BookOpen, Box, ChartLine, Compass, Dumbbell, GraduationCap, Settings, Timer } from 'lucide-react';
 import { Suspense, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, NavLink, Outlet, useLocation } from 'react-router';
+import { NavLink, Outlet, useLocation } from 'react-router';
 import { PUZZLE_NAMES, PUZZLES } from '../algs/catalog.ts';
 import { useSettings } from '../lib/settings.ts';
 import { PREVIEW } from '../lib/preview.ts';
 import { updateReady } from '../lib/update.ts';
+import { Brand } from './Brand.tsx';
 import { Segmented } from './ui.tsx';
 
 const NAV = [
@@ -42,14 +43,7 @@ export function Shell() {
   return (
     <>
       <header className="top">
-        <Link to="/" className="brand">
-          <svg viewBox="0 0 20 20" width="24" height="24" aria-hidden="true">
-            {['green', 'yellow', 'yellow', 'yellow', 'yellow', 'orange', 'blue', 'yellow', 'red'].map((c, i) => (
-              <rect key={i} x={(i % 3) * 7} y={Math.floor(i / 3) * 7} width="6" height="6" rx="1.2" fill={`var(--sticker-${c})`} />
-            ))}
-          </svg>
-          <span>Speedcubing</span>
-        </Link>
+        <Brand />
         <nav className="nav" aria-label={t('nav.label')}>
           {NAV.map(({ to, key, Icon }) => (
             <NavLink key={to} to={to} end={to === '/'}>
