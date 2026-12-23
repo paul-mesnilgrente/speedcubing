@@ -96,7 +96,7 @@ function PuzzleStats({ puzzle }: { puzzle: Puzzle }) {
             return (
               <li key={s.id}>
                 <Link to={`/algs/${s.id}`}>{t(`sets.${s.id}.title`)}</Link>
-                <Bar value={learned} total={s.cases.length} label={t(`sets.${s.id}.title`)} />
+                <Bar value={learned} mastered={mastered} total={s.cases.length} label={t(`sets.${s.id}.title`)} />
                 <span className="muted small">{t('stats.algsDetail', { learned, total: s.cases.length, mastered })}</span>
               </li>
             );

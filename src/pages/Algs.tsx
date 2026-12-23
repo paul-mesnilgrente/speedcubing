@@ -45,7 +45,7 @@ export function AlgsPage() {
           </p>
         </div>
         <div className="set-progress">
-          <Bar value={learned} total={set.cases.length} label={t(`sets.${set.id}.title`)} />
+          <Bar value={learned} mastered={mastered} total={set.cases.length} label={t(`sets.${set.id}.title`)} />
           <span className="muted small">{t('roadmap.learned', { n: learned, total: set.cases.length })}{learned > 0 && `, ${t('algs.ofWhichMastered', { count: mastered })}`}</span>
           <Link to={`/train?set=${set.id}&pick=all`} className="button">{t('algs.train')}</Link>
           <Link to={`/train/quiz?set=${set.id}`} className="button">{t('algs.quiz')}</Link>

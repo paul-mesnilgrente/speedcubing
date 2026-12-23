@@ -69,6 +69,7 @@ export interface StageStatus {
   stage: Stage;
   total: number;
   learned: number;
+  mastered: number;
   state: 'done' | 'current' | 'next';
 }
 
@@ -79,10 +80,11 @@ export function roadmapStatus(puzzle: Puzzle, startStage: string, progress: Prog
   return stages.map((stage, i) => {
     const cases = casesOfStage(stage);
     const learned = cases.filter((c) => progress.has(c.id)).length;
+    const mastered = cases.filter((c) => masteryOf(progress.get(c.id)) === 'mastered').length;
     const done = i < start || (cases.length > 0 && learned === cases.length);
     const state = done ? 'done' : found ? 'next' : 'current';
     if (state === 'current') found = true;
-    return { stage, total: cases.length, learned, state };
+    return { stage, total: cases.length, learned, mastered, state };
   });
 }
 

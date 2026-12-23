@@ -102,6 +102,9 @@ test('the list says in words which cases are mastered', async ({ page }) => {
   }));
   await page.reload();
   await expect(labels.filter({ hasText: 'Maîtrisé' })).toHaveCount(3);
+  // The bar shows the same split: 3 mastered cases, then the 4 others learned.
+  const parts = await page.locator('.set-progress .bar span').evaluateAll((all) => all.map((e) => e.getBoundingClientRect().width));
+  expect(parts[1]! / parts[0]!).toBeCloseTo(4 / 3, 1);
   expect(await tooWide(page)).toEqual([]);
 });
 

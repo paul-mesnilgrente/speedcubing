@@ -29,10 +29,13 @@ export function MasteryTag({ mastery }: { mastery: Mastery }) {
   return <span className={`tag tag-${mastery}`}>{t(`mastery.${mastery}`)}</span>;
 }
 
-export function Bar({ value, total, label }: { value: number; total: number; label: string }) {
+/** With `mastered`, that part of the value is yellow and the rest grey. */
+export function Bar({ value, mastered = value, total, label }: { value: number; mastered?: number; total: number; label: string }) {
+  const width = (n: number) => ({ width: `${total ? (100 * n) / total : 0}%` });
   return (
     <div className="bar" role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={total}>
-      <span style={{ width: `${total ? (100 * value) / total : 0}%` }} />
+      <span style={width(mastered)} />
+      <span className="bar-learned" style={width(value - mastered)} />
     </div>
   );
 }

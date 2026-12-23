@@ -10,6 +10,7 @@
   --accent-hover: #f5c400;
   --on-accent: #171a21;
   --mark: #171a21;
+  --learned: #858c9a;
   --good: #0a7a2f;
   --bad: #c22a2b;
   --hold: #d32f2f;
@@ -39,6 +40,7 @@
   --text: #f1f3f7;
   --muted: #a3abba;
   --mark: #ffd21f;
+  --learned: #7d8595;
   --good: #4fcb78;
   --bad: #ff8080;
   --hold: #ff6b6b;
@@ -60,6 +62,7 @@
     --text: #f1f3f7;
     --muted: #a3abba;
     --mark: #ffd21f;
+    --learned: #7d8595;
     --good: #4fcb78;
     --bad: #ff8080;
     --hold: #ff6b6b;
@@ -134,8 +137,9 @@ input[role='switch']:checked::after { translate: 18px 0; }
 .field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-width: 0; max-width: 100%; font-size: 0.875rem; color: var(--muted); }
 .field select, .field input { color: var(--text); font-size: 1rem; }
 .filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; }
-.bar { height: 8px; border-radius: 4px; background: var(--raised); overflow: hidden; }
-.bar span { display: block; height: 100%; border-radius: 4px; background: var(--mark); transition: width 0.25s; }
+.bar { display: flex; height: 12px; border: 1px solid var(--learned); border-radius: 6px; background: var(--panel); overflow: hidden; }
+.bar span { background: var(--accent); transition: width 0.25s; }
+.bar .bar-learned { background: var(--learned); }
 .tag { display: inline-block; padding: 3px 10px; border-radius: 8px; font-size: 0.875rem; font-weight: 500; background: var(--raised); }
 .tag-mastered { background: var(--accent); color: var(--on-accent); }
 
