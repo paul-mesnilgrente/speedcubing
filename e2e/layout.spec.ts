@@ -94,6 +94,8 @@ const logo = (page: Page) =>
 test('hovering the logo solves it, and leaving it brings its colours back', async ({ page }) => {
   test.skip(phone());
   await page.goto('');
+  // The page can finish loading before the logo is drawn.
+  await expect(page.locator('.brand rect')).toHaveCount(9);
   const before = await logo(page);
   const solved = { fills: Array(9).fill(before.fills[1]), open: true };
   expect(new Set(before.fills).size).toBe(5);
