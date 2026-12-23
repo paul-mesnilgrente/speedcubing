@@ -43,6 +43,39 @@ for (const puzzle of ['3x3', '2x2'] as const) {
   });
 }
 
+test('a basic move is never cut in two', async ({ page }) => {
+  await start(page, '2x2');
+  await page.goto('algs/ortega-oll/2x2-oll-sune');
+  await expect(page.locator('.alg-big .group')).toHaveText(["[R U R' U R U2 R']"]);
+});
+
+test('each group of an algorithm says what it is', async ({ page }) => {
+  await start(page);
+  if (phone()) await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto('algs/oll/3x3-oll-45');
+  const groups = page.locator('.alg-big .group');
+  const note = page.locator('.group-note');
+  await expect(groups).toHaveText(['(F)', "[R U R' U']", "(F')"]);
+  for (const [i, text] of ['Mise en place', 'Sexy move', 'Mise en place'].entries()) {
+    await groups.nth(i).click();
+    await expect(note).toHaveCount(1);
+    await expect(note).toContainText(text);
+    await expect(note).toBeInViewport({ ratio: 1 });
+    expect(await tooWide(page)).toEqual([]);
+  }
+  await page.keyboard.press('Escape');
+  await expect(note).toHaveCount(0);
+  if (!phone()) {
+    await groups.nth(1).hover();
+    await expect(note).toContainText('Sexy move');
+    await page.mouse.move(5, 400);
+    await expect(note).toHaveCount(0);
+  }
+  await groups.nth(1).click();
+  await note.getByRole('link').click();
+  await expect(page).toHaveURL(/learn\/reading$/);
+});
+
 /** Where the bottom menu and its links end, compared with the bottom of the window. */
 const menu = (page: Page) =>
   page.evaluate(() => {

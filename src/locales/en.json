@@ -778,8 +778,7 @@
     "reset": "Back to solved"
   },
   "read": {
-    "title": "How to read this algorithm",
-    "more": "The full explanation, with 3D examples",
+    "more": "The lesson on the notation",
     "how": "How to read the algorithms: ( ), [ ] and bold",
     "rotation": "Turn the whole cube to change the angle.",
     "top": "Turn the top layer to line up what follows.",
