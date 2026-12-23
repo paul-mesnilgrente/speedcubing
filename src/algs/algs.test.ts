@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { apply, faceOf, parseAlg, pieceSize, SOLVED, stateSolvedBy, type State } from '../cube/engine.ts';
 import { aufBefore, checkAlg, GOALS, solves, type Goal } from '../cube/goals.ts';
 import { kitOf } from '../cube/kit.ts';
+import { viewByBottom } from '../cube/skewb.ts';
 import { ALL_CASES, getCase, getSet, inSlot, practiceSetup, SETS, setupFor, type AlgCase } from './catalog.ts';
 
 const AUF = ['', 'U', 'U2', "U'"];
@@ -95,6 +96,11 @@ describe('the skewb', () => {
   }
   const covers = (set: string, goal: Goal, s: State) =>
     getSet(set)!.cases.filter((c) => c.goal === goal && ['', 'y', 'y2', "y'"].some((y) => solves(apply(s, y), c.algs[0]!, goal)));
+  /** How many advanced cases show each position, seen from any side. Counted once: there are many of them. */
+  const advanced = new Map<string, number>();
+  for (const c of getSet('skewb-advanced')!.cases) {
+    for (const seen of new Set(['', 'y', 'y2', "y'"].map((y) => viewByBottom(apply(c.state, y)).join()))) advanced.set(seen, (advanced.get(seen) ?? 0) + 1);
+  }
   it('has an algorithm for every position, and only one case for each', () => {
     expect(all.size).toBe(540);
     for (const s of all.values()) {
@@ -103,7 +109,7 @@ describe('the skewb', () => {
       if (!corners) {
         expect(covers('skewb-top', 'skewb-corners', s)).toHaveLength(1);
         expect(covers('skewb-face', 'skewb-face', s)).toHaveLength(1);
-        expect(covers('skewb-advanced', 'skewb-solved', s)).toHaveLength(1);
+        expect(advanced.get(s.join())).toBe(1);
       } else {
         expect(covers('skewb-centres', 'skewb-solved', s)).toHaveLength(1);
         if (GOALS['skewb-face'](s)) expect(covers('skewb-sides', 'skewb-solved', s)).toHaveLength(1);
