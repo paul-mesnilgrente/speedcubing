@@ -4,6 +4,7 @@
  * grey rotation, (set-up), [basic move], and bold for what has to be learnt move by move.
  */
 import { formatMove, parseAlg, type Move } from './engine.ts';
+import { parseSkewb } from './skewb.ts';
 
 export type BasicName =
   | 'sexy' | 'sexyInverse' | 'sledgehammer' | 'hedgeslammer' | 'sune' | 'antisune' | 'down' | 'downInverse' | 'insert';
@@ -185,4 +186,26 @@ export function groupAlg(alg: string, pair = false): Group[] | null {
     });
   }
   return [...turned.map(as('rotation')), ...groups, ...turnedBack.map(as('rotation'))];
+}
+
+const SKEWB_BASICS: Record<string, Basic> = {
+  "R' F R F'": { name: 'sledgehammer' }, "F' L F L'": { name: 'sledgehammer', left: true },
+  "F R' F' R": { name: 'hedgeslammer' }, "L F' L' F": { name: 'hedgeslammer', left: true },
+};
+/** The groups of a skewb algorithm. Its two basic moves are most of it, and nothing else is as common. */
+export function groupSkewb(alg: string): Group[] | null {
+  const moves = parseSkewb(alg)?.map(formatMove);
+  if (!moves) return null;
+  const groups: Group[] = [];
+  for (let i = 0; i < moves.length; ) {
+    const four = moves.slice(i, i + 4);
+    const basic = SKEWB_BASICS[four.join(' ')];
+    const last = groups.at(-1);
+    if (basic) groups.push({ kind: 'basic', ...basic, moves: four });
+    else if ('xyz'.includes(moves[i]![0]!)) groups.push({ kind: 'rotation', moves: [moves[i]!] });
+    else if (last?.kind === 'custom') last.moves.push(moves[i]!);
+    else groups.push({ kind: 'custom', moves: [moves[i]!] });
+    i += basic ? 4 : 1;
+  }
+  return groups;
 }

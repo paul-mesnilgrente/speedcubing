@@ -10,7 +10,7 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "typecheck": "tsc --noEmit",
-    "algs": "node scripts/build-algs.ts"
+    "algs": "node scripts/build-algs.ts && node scripts/build-skewb.ts"
   },
   "engines": {
     "node": ">=22.18"

@@ -1,12 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
-import { SETS } from '../src/algs/catalog.ts';
+import { PUZZLE_NAMES, SETS } from '../src/algs/catalog.ts';
 import { LESSONS } from '../src/courses/courses.ts';
 import { PAGES } from '../src/routes.ts';
 
 const phone = () => test.info().project.name.endsWith('phone');
 
 /** Opens the site with a level already chosen, so that every page has something to show. */
-async function start(page: Page, puzzle: '3x3' | '2x2' = '3x3') {
+async function start(page: Page, puzzle: '3x3' | '2x2' | 'Skewb' = '3x3') {
   await page.goto('');
   await page.locator('.top .segmented').getByText(puzzle).click();
   await page.locator('.level').nth(1).click();
@@ -23,10 +23,10 @@ const tooWide = (page: Page) =>
     return document.documentElement.scrollWidth > width ? ['page', ...out] : out;
   });
 
-for (const puzzle of ['3x3', '2x2'] as const) {
+for (const puzzle of ['3x3', '2x2', 'Skewb'] as const) {
   test(`no ${puzzle} page is wider than the screen`, async ({ page }) => {
     await start(page, puzzle);
-    const sets = SETS.filter((s) => s.puzzle === (puzzle === '3x3' ? '333' : '222'));
+    const sets = SETS.filter((s) => PUZZLE_NAMES[s.puzzle] === puzzle);
     const pages = [
       '', ...PAGES, 'train?pick=all',
       ...sets.flatMap((s) => [`algs/${s.id}`, `algs/${s.id}/${s.cases[0]!.id}`, ...(s.cases[0]!.slots ? [`algs/${s.id}?slot=bl`, `algs/${s.id}/${s.cases[0]!.id}?slot=bl`] : []), `train/quiz?set=${s.id}`]),
@@ -42,6 +42,19 @@ for (const puzzle of ['3x3', '2x2'] as const) {
     }
   });
 }
+
+test('a skewb scramble is drawn, replayed and solved', async ({ page }) => {
+  await start(page, 'Skewb');
+  await page.goto('cube?cube=skewb&scramble=R%20U%27%20L%20B');
+  await expect(page.locator('.solution li').first()).toBeVisible();
+  await page.getByRole('button', { name: 'Courte' }).click();
+  await expect(page.locator('.solution .step-moves button')).toHaveText(["b'", "l'", 'B', "r'"]);
+  await page.getByRole('button', { name: 'Saisir les couleurs' }).click();
+  await expect(page.locator('.paint-net [role=button]')).toHaveCount(30);
+  await page.goto('timer');
+  await expect(page.locator('.scramble .alg-big')).toHaveText(/^([RULB]'? ?)+$/);
+  await expect(page.locator('.net polygon')).toHaveCount(30);
+});
 
 test('a basic move is never cut in two', async ({ page }) => {
   await start(page, '2x2');

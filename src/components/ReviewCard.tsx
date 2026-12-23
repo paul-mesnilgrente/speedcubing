@@ -28,7 +28,7 @@ export function ReviewCard({ c, alg, onGrade, onNext }: {
   const [revealed, setRevealed] = useState(false);
   const answered = time !== null || revealed;
   // Looking at the answer first means the case is not known yet.
-  const suggested: Grade = time === null ? 'again' : suggestGrade(time, countTurns(alg));
+  const suggested: Grade = time === null ? 'again' : suggestGrade(time, countTurns(alg, c.puzzle));
 
   useEffect(() => {
     if (!answered) return;
@@ -51,7 +51,7 @@ export function ReviewCard({ c, alg, onGrade, onNext }: {
       <section className="panel setup">
         <h2 className="label">{t('practice.setup')}</h2>
         <Alg text={setup} big />
-        <p className="muted small">{t('practice.hold')}</p>
+        <p className="muted small">{t(c.puzzle === 'skewb' ? 'practice.holdSkewb' : 'practice.hold')}</p>
       </section>
       {!answered ? (
         <>
@@ -70,7 +70,7 @@ export function ReviewCard({ c, alg, onGrade, onNext }: {
           <div className="answer-text">
             <h2>{name(c)}</h2>
             {time !== null && <p className="answer-time">{formatTime(time)}</p>}
-            <SolveAlg text={alg} pair={isPair(c)} big />
+            <SolveAlg text={alg} pair={isPair(c)} puzzle={c.puzzle} big />
           </div>
           {onGrade ? (
             <div className="grades">

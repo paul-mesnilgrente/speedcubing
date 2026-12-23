@@ -1,5 +1,6 @@
 import type { Puzzle, SetId } from '../algs/catalog.ts';
-import { apply, faceOf, invert, SLOTS, SOLVED, type State } from '../cube/engine.ts';
+import { faceOf, invert, SLOTS, SOLVED, type State } from '../cube/engine.ts';
+import { kitOf } from '../cube/kit.ts';
 import { CORNER_CYCLE, CORNER_SWAP, EDGE_LEFT, EDGE_RIGHT, LINE, SUNE, TRIGGER, TWIST, type StepId } from './method.ts';
 
 /**
@@ -53,6 +54,7 @@ const SHOWS = {
   'top-edges': (p) => (p.length === 3 && p[0] === 'U' ? 'main' : 'all'),
   'yellow-face': (p) => (p[0] === 'U' && p.length > 1 ? 'main' : 'all'),
   'low-corners': (p) => (p[0] === 'U' ? 'off' : 'all'),
+  'skewb-layer': (p) => (p[0] === 'D' ? 'all' : 'off'),
   'one-corner': (p) => (p[0] === 'U' || p[1] === 'B' ? 'off' : 'all'),
 } satisfies Record<string, (piece: string) => Shown>;
 export type Show = keyof typeof SHOWS;
@@ -70,8 +72,10 @@ export const showsSticker = (show: Show, sticker: number): boolean => {
   return shown === 'all' || (shown === 'main' && 'UD'.includes(faceOf(sticker)));
 };
 
-export const demoStart = (d: Pick<Demo, 'alg' | 'after'>): State =>
-  apply(apply(SOLVED, d.after ?? ''), invert(d.alg));
+export function demoStart(d: Pick<Demo, 'alg' | 'after'>, puzzle: Puzzle): State {
+  const { apply, parse } = kitOf(puzzle);
+  return apply(apply(SOLVED, d.after ?? ''), invert(parse(d.alg)!));
+}
 
 const text = (id: string): Block => ({ kind: 'text', id });
 const demo = (id: string, alg: string, show: Show, more: Partial<Demo> = {}): Block => ({ kind: 'demo', id, alg, show, ...more });
@@ -192,6 +196,31 @@ export const LESSONS: Lesson[] = [
     cll: [text('idea'), text('read'), text('order'), quiz('check', 'c'), link('train', '/algs/cll')],
     eg: [text('idea'), text('odds'), text('learn'), link('train', '/algs/eg1')],
     inspection: [text('layer'), text('predict'), text('practice'), link('timer', '/timer')],
+  }),
+  ...lessons('skewb', 'beginner', {
+    'the-skewb': [text('pieces'), text('turns'), text('centres'), quiz('check', 'b'), text('plan')],
+    'skewb-moves': [
+      text('hold'), text('letters'), { kind: 'moves', id: 'try', moves: ['F', "F'", 'R', "R'", 'L', "L'", 'B', "B'", 'y', 'x', 'z'] },
+      demo('sledgehammer', SLEDGEHAMMER, 'all'), demo('hedgeslammer', "F R' F' R", 'all'), text('signs'), text('scrambles'), quiz('check', 'a'),
+    ],
+    'skewb-layer': [
+      text('idea'), text('start'), text('last'), demo('right', "R' F R", 'skewb-layer'), demo('left', "L F' L'", 'skewb-layer'),
+      demo('top', "F R' F R", 'skewb-layer'), demo('hidden', "F'", 'skewb-layer'), text('stuck'), quiz('check', 'c'),
+    ],
+    'skewb-corners': [text('look'), cases('cases', 'skewb-top', 'skewb-corners', ['pi', 'two']), text('angle'), quiz('check', 'b'), link('train', '/train?set=skewb-top&pick=all')],
+    'skewb-centres': [
+      text('idea'), cases('top', 'skewb-top', 'skewb-face', ['centre']), text('place'),
+      cases('sides', 'skewb-sides', 'skewb-solved', ['cycle-cw', 'cycle-ccw', 'neighbours', 'opposite']), text('tip'), quiz('check', 'a'), text('done'), link('timer', '/timer'),
+    ],
+  }),
+  ...lessons('skewb', 'intermediate', {
+    'skewb-face': [
+      text('idea'), cases('easy', 'skewb-face', 'skewb-face', ['pi-1', 'pi-4', 'two-1', 'two-2', 'two-4', 'two-5']), text('learn'), quiz('check', 'a'), link('train', '/algs/skewb-face'),
+    ],
+  }),
+  ...lessons('skewb', 'advanced', {
+    'skewb-all-centres': [text('idea'), text('read'), text('order'), quiz('check', 'c'), link('train', '/algs/skewb-centres')],
+    'skewb-beyond': [text('layer'), text('colour'), text('gesture'), text('next'), link('cube', '/cube')],
   }),
 ];
 

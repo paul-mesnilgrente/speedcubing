@@ -2,7 +2,11 @@ import type { TwistyPlayer, TwistyPlayerConfig } from 'cubing/twisty';
 import type { Puzzle } from '../algs/catalog.ts';
 
 /** The usual view of the cube, a little from above and from the right. */
-export const VIEW = { latitude: 32, longitude: 28 };
+const VIEW = { latitude: 32, longitude: 28 };
+/** A skewb is held with a corner at the front, as its algorithms are read. */
+const SKEWB_VIEW = { latitude: 35, longitude: 45 };
+export const viewOf = (puzzle: Puzzle) => (puzzle === 'skewb' ? SKEWB_VIEW : VIEW);
+const PUZZLES = { '333': '3x3x3', '222': '2x2x2', skewb: 'skewb' } as const;
 
 /**
  * The controls of cubing.js are black on a grey block, which looks wrong on our panels. They live in
@@ -43,14 +47,14 @@ function load(): Promise<typeof TwistyPlayer> {
 export async function createPlayer(puzzle: Puzzle, config: TwistyPlayerConfig = {}): Promise<TwistyPlayer> {
   const Player = await load();
   return new Player({
-    puzzle: puzzle === '222' ? '2x2x2' : '3x3x3',
+    puzzle: PUZZLES[puzzle],
     background: 'none',
     hintFacelets: 'none',
     controlPanel: 'bottom-row',
     viewerLink: 'none',
     tempoScale: 1.5,
-    cameraLatitude: VIEW.latitude,
-    cameraLongitude: VIEW.longitude,
+    cameraLatitude: viewOf(puzzle).latitude,
+    cameraLongitude: viewOf(puzzle).longitude,
     ...config,
   });
 }

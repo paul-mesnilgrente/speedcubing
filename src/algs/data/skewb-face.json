@@ -1,0 +1,12 @@
+[
+  {"id":"skewb-face-two-1","name":"skewb-two 1","group":"skewb-two","algs":["F R' F' R L F' L' F","F R' F' R y' F R' F' R","y' F' L F L' F R' F' R"]},
+  {"id":"skewb-face-two-2","name":"skewb-two 2","group":"skewb-two","algs":["F' L F L' R' F R F'","F' L F L' y F' L F L'","y F R' F' R F' L F L'"]},
+  {"id":"skewb-face-two-3","name":"skewb-two 3","group":"skewb-two","algs":["F' L F L' R' F R F' y2 L F' L' F","F R' F' R L F' L' F y' F' L F L'","F R' F' R L F' L' F y2 R' F R F'","F R' F' R y' F R' F' R F' L F L'"]},
+  {"id":"skewb-face-two-4","name":"skewb-two 4","group":"skewb-two","algs":["L F' L' F R' F R F'","L F' L' F y F' L F L'"]},
+  {"id":"skewb-face-two-5","name":"skewb-two 5","group":"skewb-two","algs":["R' F R F' L F' L' F","R' F R F' y' F R' F' R"]},
+  {"id":"skewb-face-pi-1","name":"pi 1","group":"pi","algs":["F R' F' R","y L F' L' F"]},
+  {"id":"skewb-face-pi-2","name":"pi 2","group":"pi","algs":["F' L F L' R' F R F' L F' L' F","F' L F L' R' F R F' y' F R' F' R","L F' L' F R' F R F' y' R' F R F'","L F' L' F y' L F' L' F R' F R F'"]},
+  {"id":"skewb-face-pi-3","name":"pi 3","group":"pi","algs":["R' F R F' R' F R F'","R' F R F' y F' L F L'","y2 F R' F' R F R' F' R","y F' L F L' F' L F L'"]},
+  {"id":"skewb-face-pi-4","name":"pi 4","group":"pi","algs":["R' F R F'","y F' L F L'"]},
+  {"id":"skewb-face-pi-5","name":"pi 5","group":"pi","algs":["F R' F' R F' L F L' R' F R F'","F R' F' R F' L F L' y F' L F L'","F R' F' R y F R' F' R F' L F L'","R' F R F' y F R' F' R L F' L' F"]}
+]

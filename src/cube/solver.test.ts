@@ -4,7 +4,9 @@ import { getCase } from '../algs/catalog.ts';
 import { analyse } from './analyse.ts';
 import { apply, FACES, faceOf, formatAlg, parseAlg, SOLVED, type State } from './engine.ts';
 import { isSolved, view } from './frame.ts';
-import { movesOf, solveCfop, solveOrtega, turnsIn } from './method.ts';
+import { solves } from './goals.ts';
+import { kitOf } from './kit.ts';
+import { movesOf, solveCfop, solveOrtega, solveSkewb, turnsIn } from './method.ts';
 import { orbitsOf, readPaint } from './pieces.ts';
 import { scrambleTo, shortest222 } from './shortest.ts';
 
@@ -109,7 +111,7 @@ describe('a replayed solve', () => {
     for (const s of many(20)) {
       const start = apply(SOLVED, s);
       const steps = solveCfop(start, { colour: 'U', lastLayer: 'two', choices: none });
-      const seen = analyse(start, movesOf(steps), 3);
+      const seen = analyse(start, movesOf(steps), '333');
       expect(seen.solved).toBe(true);
       expect(seen.rest).toEqual([]);
       expect(formatAlg(movesOf(seen.steps))).toBe(formatAlg(movesOf(steps)));
@@ -117,7 +119,7 @@ describe('a replayed solve', () => {
     }
   });
   it('keeps the moves of an unfinished solve', () => {
-    const seen = analyse(apply(SOLVED, 'R U F'), parseAlg("F' U'")!, 3);
+    const seen = analyse(apply(SOLVED, 'R U F'), parseAlg("F' U'")!, '333');
     expect(seen.solved).toBe(false);
     expect([...movesOf(seen.steps), ...seen.rest]).toHaveLength(2);
   });
@@ -125,9 +127,47 @@ describe('a replayed solve', () => {
     for (const s of many(20)) {
       const start = apply(SOLVED, s);
       const steps = solveOrtega(start, { colour: 'U', choices: none });
-      const seen = analyse(start, movesOf(steps), 2);
+      const seen = analyse(start, movesOf(steps), '222');
       expect(seen.solved && seen.rest.length === 0, s).toBe(true);
     }
+  });
+});
+
+describe('the skewb', () => {
+  const { apply, readScramble, writeScramble } = kitOf('skewb');
+  const scramble = () => Array.from({ length: 11 }, () => 'RULB'[random(4)]! + ['', "'"][random(2)]!).join(' ');
+  const starts = Array.from({ length: 24 }, () => apply(SOLVED, readScramble(scramble())!));
+  it('is solved step by step, from any colour, and cut back into the same steps', () => {
+    starts.forEach((start, i) => {
+      const steps = solveSkewb(start, { colour: FACES[i % 6]!, choices: none });
+      const seen = analyse(start, movesOf(steps), 'skewb');
+      expect(seen.solved && seen.rest.length === 0).toBe(true);
+      expect(steps.length).toBeLessThanOrEqual(4);
+      expect(formatAlg(movesOf(seen.steps))).toBe(formatAlg(movesOf(steps)));
+    });
+  });
+  it('follows the algorithms chosen by the user, even those that end on another side', () => {
+    const choices = new Map([['skewb-corners-pi', "y F' L F L' x"], ['skewb-face-centre', "R' F R F' y2 R' F R F' z'"]]);
+    for (const [id, alg] of choices) expect(solves(getCase(id)!.state, alg, getCase(id)!.goal)).toBe(true);
+    for (const start of starts) expect(kitOf('skewb').isSolved(apply(start, movesOf(solveSkewb(start, { colour: 'U', choices }))))).toBe(true);
+  });
+  it('is read from its colours', async () => {
+    for (const start of starts.slice(0, 8)) {
+      const held = apply(start, 'x y');
+      const read = readPaint(held.map(faceOf), 'skewb');
+      if ('error' in read) throw new Error(read.error);
+      expect(read.state).toEqual(held);
+      expect(apply(SOLVED, readScramble(await scrambleTo(held, 'skewb'))!)).toEqual(held);
+    }
+    expect(writeScramble(readScramble("R U' x")!)).toBe("R U' x");
+  });
+  it('is refused when it cannot be solved', () => {
+    const paint = starts[0]!.map(faceOf);
+    const change = (moves: [number, number][]) => paint.map((_, i) => paint[moves.find(([to]) => to === i)?.[1] ?? i]!);
+    // Two centres swapped, then a corner twisted on itself (stickers 8, 9 and 20 of the front corner).
+    expect(readPaint(change([[4, 13], [13, 4]]), 'skewb')).toMatchObject({ error: 'swap' });
+    expect(readPaint(change([[8, 9], [9, 20], [20, 8]]), 'skewb')).toMatchObject({ error: 'twist' });
+    expect(readPaint(change([[4, 13]]), 'skewb')).toMatchObject({ error: 'double' });
   });
 });
 

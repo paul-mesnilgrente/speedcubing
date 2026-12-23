@@ -16,9 +16,12 @@ export interface Imported {
 
 const PENALTIES: Record<string, Penalty> = { '0': 'ok', '2000': '+2', '-1': 'dnf' };
 
+/** How csTimer names the scrambles of a session. Without a name, it is a 3x3. */
+const SCRAMBLES: Record<Puzzle, { scrType?: string }> = { '333': {}, '222': { scrType: '222so' }, skewb: { scrType: 'skbso' } };
+
 function puzzleOf(type: string | undefined): Puzzle | null {
   if (!type || /^(333|input|pll|oll|zbll|ll|lsll|f2l|edges|corners|easyc|2gen|half|sst)/.test(type)) return '333';
-  return /^222/.test(type) ? '222' : null;
+  return /^222/.test(type) ? '222' : /^skb/.test(type) ? 'skewb' : null;
 }
 
 /** Same id for the same row, so that importing a file twice does not double the times. */
@@ -83,7 +86,7 @@ export function toCsTimer(sessions: Session[], solves: Solve[]): string {
     data[`session${i + 1}`] = rows.map((s) => [
       [{ ok: 0, '+2': 2000, dnf: -1 }[s.penalty], s.ms], s.scramble, s.comment ?? '', Math.floor(s.at / 1000),
     ]);
-    info[i + 1] = { name: session.name, opt: session.puzzle === '222' ? { scrType: '222so' } : {}, rank: i + 1 };
+    info[i + 1] = { name: session.name, opt: SCRAMBLES[session.puzzle], rank: i + 1 };
   });
   data.properties = { sessionData: JSON.stringify(info), sessionN: sessions.length };
   return JSON.stringify(data);

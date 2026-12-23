@@ -16,7 +16,7 @@ export default defineConfig({
       manifest: {
         name: 'Speedcubing',
         short_name: 'Speedcubing',
-        description: 'Free 2x2 and 3x3 training: coach, timer and algorithms.',
+        description: 'Free 2x2, 3x3 and skewb training: coach, timer and algorithms.',
         theme_color: '#14171d',
         background_color: '#ffffff',
         display: 'standalone',

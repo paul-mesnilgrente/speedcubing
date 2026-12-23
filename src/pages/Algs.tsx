@@ -41,7 +41,7 @@ export function AlgsPage() {
           <p className="lead">{t(`sets.${set.id}.text`)}</p>
           <p className="small"><Link to={readingLesson(set.puzzle)}>{t('read.how')}</Link></p>
           <p className="muted small">
-            <Trans i18nKey="algs.source" components={{ a: <a href="https://speedcubedb.com/" target="_blank" rel="noreferrer" /> }} />
+            {puzzle === 'skewb' ? t('algs.computed') : <Trans i18nKey="algs.source" components={{ a: <a href="https://speedcubedb.com/" target="_blank" rel="noreferrer" /> }} />}
           </p>
         </div>
         <div className="set-progress">
@@ -73,7 +73,7 @@ export function AlgsPage() {
                         <strong>{name(c)}</strong>
                         {mastery !== 'new' && <MasteryTag mastery={mastery} />}
                       </span>
-                      <SolveAlg text={algFor(inSlot(c, slot), choices)} pair={isPair(c)} />
+                      <SolveAlg text={algFor(inSlot(c, slot), choices)} pair={isPair(c)} puzzle={c.puzzle} />
                     </span>
                   </Link>
                 </li>

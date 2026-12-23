@@ -1,7 +1,9 @@
 import type { Puzzle } from '../algs/catalog.ts';
 import { apply, faceOf, formatAlg, invert, parseAlg, pieceSize, SOLVED, type Move, type State } from './engine.ts';
-import { hold222, holdOf, isSolved, view, view222 } from './frame.ts';
+import { hold222, holdOf, view, view222 } from './frame.ts';
+import { kitOf } from './kit.ts';
 import { orbitsOf } from './pieces.ts';
+import { applySkewb, holdSkewb, parseSkewb, shortestSkewb, simplifySkewb } from './skewb.ts';
 
 /* ---- 2x2: the shortest solution, searched from both ends ---- */
 
@@ -88,16 +90,20 @@ async function short333(state: State): Promise<Move[]> {
 }
 
 export async function shortSolution(state: State, puzzle: Puzzle): Promise<Move[]> {
-  const size = puzzle === '222' ? 2 : 3;
-  if (isSolved(state, size)) return [];
-  const moves = size === 2 ? shortest222(state) : await short333(state);
-  if (!isSolved(apply(state, moves), size)) throw new Error('Wrong solution');
+  const kit = kitOf(puzzle);
+  if (kit.isSolved(state)) return [];
+  const moves = puzzle === 'skewb' ? shortestSkewb(state) : puzzle === '222' ? shortest222(state) : await short333(state);
+  if (!kit.isSolved(kit.apply(state, moves))) throw new Error('Wrong solution');
   return moves;
 }
 
 /** Moves that bring a solved cube to this position, held the same way. */
 export async function scrambleTo(state: State, puzzle: Puzzle): Promise<string> {
   const undone = invert(await shortSolution(state, puzzle));
+  if (puzzle === 'skewb') {
+    const hold = parseSkewb(holdSkewb(applySkewb(state, invert(undone))))!;
+    return kitOf(puzzle).writeScramble(simplifySkewb([...hold, ...undone]));
+  }
   const after = apply(state, invert(undone));
   // The solved cube left at the end can be held in another way than usual.
   return formatAlg([...parseAlg(puzzle === '222' ? hold222(after) : holdOf(after))!, ...undone]);
