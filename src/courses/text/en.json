@@ -260,7 +260,7 @@
     },
     "signs": {
       "title": "The signs",
-      "text": "- **[ Square brackets ]**, on yellow: a basic move, which your hands do as one piece.\n- **( Round brackets )**: the set-up. In F2L it gets the pair ready. Elsewhere it is a move done before the square brackets, then undone after them.\n- **Bold**: the part that is specific to this case. This is what you have to memorise. When it is long, it is cut into small blocks so that you don't lose your place.\n- Grey letters, only for `x`, `y` and `z`: turn the whole cube in your hands, without turning a face.\n- No sign, like `U` at the start: line up the top layer."
+      "text": "- **[ Square brackets ]**: a basic move, which your hands do as one piece.\n- **( Round brackets )**: the set-up. In F2L it gets the pair ready. Elsewhere it is a move done before the square brackets, then undone after them.\n- **Bold**: the part that is specific to this case. This is what you have to memorise. When it is long, it is cut into small blocks so that you don't lose your place.\n- Grey letters, only for `x`, `y` and `z`: turn the whole cube in your hands, without turning a face.\n- No sign, like `U` at the start: line up the top layer."
     },
     "basic": {
       "title": "The sexy move",
@@ -765,7 +765,7 @@
     },
     "signs": {
       "title": "The signs",
-      "text": "- **[ Square brackets ]**, on yellow: a basic move, which your hands do as one piece.\n- **( Round brackets )**: the set-up, a move done before the square brackets, then undone after them.\n- **Bold**: the part that is specific to this case. This is what you have to memorise. When it is long, it is cut into small blocks so that you don't lose your place.\n- No sign, like `U` at the start: line up the top layer."
+      "text": "- **[ Square brackets ]**: a basic move, which your hands do as one piece.\n- **( Round brackets )**: the set-up, a move done before the square brackets, then undone after them.\n- **Bold**: the part that is specific to this case. This is what you have to memorise. When it is long, it is cut into small blocks so that you don't lose your place.\n- No sign, like `U` at the start: line up the top layer."
     },
     "basic": {
       "title": "The sexy move",

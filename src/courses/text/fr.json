@@ -260,7 +260,7 @@
     },
     "signs": {
       "title": "Les signes",
-      "text": "- **[ Crochets ]**, sur fond jaune : un mouvement de base, que tes mains font d’un bloc.\n- **( Parenthèses )** : la mise en place. En F2L, elle prépare la paire. Ailleurs, c’est un mouvement fait avant les crochets puis annulé après.\n- **Gras** : la partie propre à ce cas. C’est elle qu’il faut mémoriser. Quand elle est longue, elle est coupée en petits blocs pour ne pas s’y perdre.\n- Lettres grises, seulement pour `x`, `y` et `z` : on tourne tout le cube dans ses mains, sans bouger une face.\n- Sans signe, comme `U` au début : on place la couche du haut."
+      "text": "- **[ Crochets ]** : un mouvement de base, que tes mains font d’un bloc.\n- **( Parenthèses )** : la mise en place. En F2L, elle prépare la paire. Ailleurs, c’est un mouvement fait avant les crochets puis annulé après.\n- **Gras** : la partie propre à ce cas. C’est elle qu’il faut mémoriser. Quand elle est longue, elle est coupée en petits blocs pour ne pas s’y perdre.\n- Lettres grises, seulement pour `x`, `y` et `z` : on tourne tout le cube dans ses mains, sans bouger une face.\n- Sans signe, comme `U` au début : on place la couche du haut."
     },
     "basic": {
       "title": "Le sexy move",
@@ -765,7 +765,7 @@
     },
     "signs": {
       "title": "Les signes",
-      "text": "- **[ Crochets ]**, sur fond jaune : un mouvement de base, que tes mains font d’un bloc.\n- **( Parenthèses )** : la mise en place, un mouvement fait avant les crochets puis annulé après.\n- **Gras** : la partie propre à ce cas. C’est elle qu’il faut mémoriser. Quand elle est longue, elle est coupée en petits blocs pour ne pas s’y perdre.\n- Sans signe, comme `U` au début : on place la couche du haut."
+      "text": "- **[ Crochets ]** : un mouvement de base, que tes mains font d’un bloc.\n- **( Parenthèses )** : la mise en place, un mouvement fait avant les crochets puis annulé après.\n- **Gras** : la partie propre à ce cas. C’est elle qu’il faut mémoriser. Quand elle est longue, elle est coupée en petits blocs pour ne pas s’y perdre.\n- Sans signe, comme `U` au début : on place la couche du haut."
     },
     "basic": {
       "title": "Le sexy move",

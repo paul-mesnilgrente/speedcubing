@@ -10,7 +10,6 @@
   --accent-hover: #f5c400;
   --on-accent: #171a21;
   --mark: #171a21;
-  --known: #ffeb9c;
   --good: #0a7a2f;
   --bad: #c22a2b;
   --hold: #d32f2f;
@@ -40,7 +39,6 @@
   --text: #f1f3f7;
   --muted: #a3abba;
   --mark: #ffd21f;
-  --known: #54491c;
   --good: #4fcb78;
   --bad: #ff8080;
   --hold: #ff6b6b;
@@ -62,7 +60,6 @@
     --text: #f1f3f7;
     --muted: #a3abba;
     --mark: #ffd21f;
-  --known: #54491c;
     --good: #4fcb78;
     --bad: #ff8080;
     --hold: #ff6b6b;
@@ -171,7 +168,6 @@ input[role='switch']:checked::after { translate: 18px 0; }
 .alg .group .move { margin-right: 0; }
 .alg .group .move + .move { margin-left: 0.14em; }
 .alg .group .sign { display: inline; margin: 0; font-weight: 400; }
-.alg .group-basic { padding: 0 0.22em; border-radius: 0.3em; background: var(--known); }
 .alg .group-rotation { color: var(--muted); }
 .alg .group-custom { font-weight: 700; }
 .alg-key { font-size: 0.94rem; text-align: left; }
