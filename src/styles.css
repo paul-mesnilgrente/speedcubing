@@ -315,9 +315,9 @@ details[open] > summary { margin-bottom: 14px; }
 .case:hover { border-color: var(--text); }
 .case .cube { width: 84px; height: 84px; }
 .case-text { display: grid; gap: 4px; min-width: 0; }
+.case-name { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 8px; }
+.case-name .tag { padding: 1px 8px; font-size: 0.8125rem; }
 .case-text .alg { font-size: 0.94rem; font-weight: 400; }
-.pip { position: absolute; top: 12px; right: 12px; width: 14px; height: 14px; border-radius: 4px; border: 2px solid var(--mark); }
-.pip-mastered { background: var(--accent); }
 .case-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 20px; }
 .case-page > section:not(.panel) { display: grid; gap: 14px; align-content: center; }
 .around { display: flex; justify-content: space-between; gap: 10px; }

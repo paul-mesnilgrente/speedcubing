@@ -76,6 +76,34 @@ test('each group of an algorithm says what it is', async ({ page }) => {
   await expect(page).toHaveURL(/learn\/reading$/);
 });
 
+test('the list says in words which cases are mastered', async ({ page }) => {
+  await start(page, '2x2');
+  if (phone()) await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto('algs/ortega-oll');
+  const labels = page.locator('.case .tag');
+  await expect(page.locator('.case').first()).toBeVisible();
+  await expect(labels).toHaveCount(0);
+  page.once('dialog', (dialog) => dialog.accept());
+  await page.getByRole('button', { name: 'Je les connais déjà' }).click();
+  await expect(labels).toHaveText(Array(await page.locator('.case').count()).fill('En cours'));
+  // Months of reviews, in one go.
+  await page.evaluate(() => new Promise<void>((done, fail) => {
+    const open = indexedDB.open('speedcubing');
+    open.onerror = () => fail(open.error);
+    open.onsuccess = () => {
+      const change = open.result.transaction('cases', 'readwrite');
+      const cases = change.objectStore('cases');
+      const all = cases.getAll();
+      all.onsuccess = () => all.result.slice(0, 3).forEach((c) => cases.put({ ...c, interval: 35 }));
+      change.oncomplete = () => { open.result.close(); done(); };
+      change.onerror = () => fail(change.error);
+    };
+  }));
+  await page.reload();
+  await expect(labels.filter({ hasText: 'Maîtrisé' })).toHaveCount(3);
+  expect(await tooWide(page)).toEqual([]);
+});
+
 /** Where the bottom menu and its links end, compared with the bottom of the window. */
 const menu = (page: Page) =>
   page.evaluate(() => {

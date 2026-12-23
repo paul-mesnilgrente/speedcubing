@@ -4,7 +4,7 @@ import { getSet, inSlot, SETS, type AlgCase, type AlgSet } from '../algs/catalog
 import { CaseView } from '../components/CubeView.tsx';
 import { isPair, readingLesson, SolveAlg } from '../components/SolveAlg.tsx';
 import { SlotPicker, slotQuery, useSlot } from '../components/SlotPicker.tsx';
-import { Bar, Segmented, useCaseName } from '../components/ui.tsx';
+import { Bar, MasteryTag, Segmented, useCaseName } from '../components/ui.tsx';
 import { db } from '../lib/db.ts';
 import { alreadyKnown, masteryOf } from '../lib/review.ts';
 import { useSettings } from '../lib/settings.ts';
@@ -67,10 +67,12 @@ export function AlgsPage() {
                   <Link to={`/algs/${set.id}/${c.id}${slotQuery(slot)}`} className="panel case">
                     <CaseView c={inSlot(c, slot)} />
                     <span className="case-text">
-                      <strong>{name(c)}</strong>
+                      <span className="case-name">
+                        <strong>{name(c)}</strong>
+                        {mastery !== 'new' && <MasteryTag mastery={mastery} />}
+                      </span>
                       <SolveAlg text={algFor(inSlot(c, slot), choices)} pair={isPair(c)} />
                     </span>
-                    {mastery !== 'new' && <span className={`pip pip-${mastery}`} title={t(`mastery.${mastery}`)}><span className="sr-only">{t(`mastery.${mastery}`)}</span></span>}
                   </Link>
                 </li>
               );
