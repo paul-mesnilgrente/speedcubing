@@ -40,6 +40,7 @@ export const ROADMAP: Record<Puzzle, Stage[]> = {
     { id: 'skewb-sides', set: 'skewb-sides', lesson: 'skewb-centres' },
     { id: 'skewb-face', set: 'skewb-face', lesson: 'skewb-face' },
     { id: 'skewb-centres', set: 'skewb-centres', lesson: 'skewb-all-centres' },
+    { id: 'skewb-advanced', set: 'skewb-advanced', lesson: 'skewb-beyond' },
   ],
 };
 

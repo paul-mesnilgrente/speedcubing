@@ -220,7 +220,7 @@ export const LESSONS: Lesson[] = [
   }),
   ...lessons('skewb', 'advanced', {
     'skewb-all-centres': [text('idea'), text('read'), text('order'), quiz('check', 'c'), link('train', '/algs/skewb-centres')],
-    'skewb-beyond': [text('layer'), text('colour'), text('gesture'), text('next'), link('cube', '/cube')],
+    'skewb-beyond': [text('layer'), text('colour'), text('gesture'), text('next'), link('advanced', '/algs/skewb-advanced'), link('cube', '/cube')],
   }),
 ];
 

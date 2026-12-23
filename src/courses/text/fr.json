@@ -1170,7 +1170,10 @@
     },
     "next": {
       "title": "Et après ?",
-      "text": "La méthode avancée résout tout ce qui reste après la première couche en un seul algorithme. Cela fait plus de cent trente cas, que le site ne propose pas encore. Les dix cas du haut et les seize cas de centres t’emmènent déjà loin."
+      "text": "La méthode avancée résout tout ce qui reste après la première couche en un seul algorithme. Elle compte 120 cas quand il reste des coins à faire, plus les seize cas de centres que tu connais déjà. Prends un groupe à la fois : ses cas ont la même forme de coins et le même genre d’échange."
+    },
+    "advanced": {
+      "text": "Voir les cas avancés"
     },
     "cube": {
       "text": "Étudier une résolution en 3D"

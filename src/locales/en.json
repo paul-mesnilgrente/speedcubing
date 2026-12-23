@@ -144,6 +144,10 @@
     "skewb-centres": {
       "title": "All the centres at once",
       "text": "Once the corners are done, finish in one algorithm: 16 cases."
+    },
+    "skewb-advanced": {
+      "title": "The advanced method",
+      "text": "After the first layer, finish in one algorithm: 120 cases."
     }
   },
   "today": {
@@ -324,7 +328,7 @@
     "allKnown": "I already know them all",
     "confirmKnown_one": "Mark {{count}} case as known? It will come back for a check this week.",
     "confirmKnown_other": "Mark {{count}} cases as known? They will come back for a check this week.",
-    "source": "Algorithms from <a>SpeedCubeDB</a>, with its author’s permission.",
+    "source": "Algorithms from <a>SpeedCubeDB</a>.",
     "computed": "Algorithms computed for this site from the two basic gestures of the method. Which angle feels best is up to you: you can choose another one for each case."
   },
   "slots": {
@@ -412,6 +416,11 @@
       "short": "All centres",
       "title": "All the centres at once",
       "text": "The corners are done, finish in one algorithm."
+    },
+    "skewb-advanced": {
+      "short": "Advanced",
+      "title": "The advanced method",
+      "text": "Everything after the first layer, in one algorithm. Pi: no yellow corner on top. Peanut: two of them."
     }
   },
   "groups": {
@@ -456,7 +465,26 @@
     "skewb-three": "Three centres",
     "skewb-swaps": "Two swaps",
     "skewb-five": "Five centres",
-    "skewb-two": "Two corners done"
+    "skewb-two": "Two corners done",
+    "skewb-pi-swirl": "Pi + Swirl",
+    "skewb-pi-wat": "Pi + Wat",
+    "skewb-pi-x": "Pi + X",
+    "skewb-pi-horizontal-u": "Pi + Horizontal U",
+    "skewb-pi-vertical-u": "Pi + Vertical U",
+    "skewb-pi-o": "Pi + O",
+    "skewb-pi-z": "Pi + Z",
+    "skewb-pi-hz": "Pi + H or Z",
+    "skewb-pi-triple-sledge": "Pi + Triple sledgehammer",
+    "skewb-peanut-swirl": "Peanut + Swirl",
+    "skewb-peanut-wat": "Peanut + Wat",
+    "skewb-peanut-x": "Peanut + X",
+    "skewb-peanut-horizontal-u": "Peanut + Horizontal U",
+    "skewb-peanut-vertical-u": "Peanut + Vertical U",
+    "skewb-peanut-o": "Peanut + O",
+    "skewb-peanut-z": "Peanut + Z",
+    "skewb-peanut-hz": "Peanut + H or Z",
+    "skewb-peanut-triple-sledge": "Peanut + Triple sledgehammer",
+    "skewb-pi-other": "Pi, short cases"
   },
   "caseNames": {
     "eoll-line": "Line",
@@ -614,7 +642,7 @@
     "imported_other": "{{count}} times imported.",
     "skipped": "Left out, as they are for other puzzles: {{names}}.",
     "badFile": "This file could not be read.",
-    "credits": "Scrambles and 3D cube by cubing.js. Algorithms from SpeedCubeDB, with its author’s permission. Those of the skewb were computed for this site."
+    "credits": "Scrambles and 3D cube by cubing.js. Algorithms from SpeedCubeDB. Those of the skewb’s beginner method were computed for this site."
   },
   "notFound": {
     "title": "This page does not exist",

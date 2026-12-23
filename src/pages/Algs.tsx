@@ -1,6 +1,6 @@
 import { Trans, useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router';
-import { getSet, inSlot, SETS, type AlgCase, type AlgSet } from '../algs/catalog.ts';
+import { getSet, inSlot, SETS, type AlgCase, type AlgSet, type SetId } from '../algs/catalog.ts';
 import { CaseView } from '../components/CubeView.tsx';
 import { isPair, readingLesson, SolveAlg } from '../components/SolveAlg.tsx';
 import { SlotPicker, slotQuery, useSlot } from '../components/SlotPicker.tsx';
@@ -9,6 +9,9 @@ import { db } from '../lib/db.ts';
 import { alreadyKnown, MASTERED_DAYS, masteryOf } from '../lib/review.ts';
 import { useSettings } from '../lib/settings.ts';
 import { algFor, useChoices, useProgress } from '../lib/useData.ts';
+
+/** The steps of the beginner method of the skewb, whose algorithms were searched for this site. */
+const COMPUTED: SetId[] = ['skewb-top', 'skewb-sides', 'skewb-face'];
 
 export function AlgsPage() {
   const { t } = useTranslation();
@@ -41,7 +44,7 @@ export function AlgsPage() {
           <p className="lead">{t(`sets.${set.id}.text`)}</p>
           <p className="small"><Link to={readingLesson(set.puzzle)}>{t('read.how')}</Link></p>
           <p className="muted small">
-            {puzzle === 'skewb' ? t('algs.computed') : <Trans i18nKey="algs.source" components={{ a: <a href="https://speedcubedb.com/" target="_blank" rel="noreferrer" /> }} />}
+            {COMPUTED.includes(set.id) ? t('algs.computed') : <Trans i18nKey="algs.source" components={{ a: <a href="https://speedcubedb.com/" target="_blank" rel="noreferrer" /> }} />}
           </p>
         </div>
         <div className="set-progress">

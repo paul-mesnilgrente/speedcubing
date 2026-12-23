@@ -2,7 +2,7 @@
  * Writes src/algs/data/*.json. Run with `npm run algs` after changing this file.
  *
  * scripts/speedcubedb.json holds the algorithms of SpeedCubeDB, most voted first, as published there
- * on 2026-12-22 and used with its author's permission. Case ids are ours: progress is saved under them.
+ * on 2026-12-22. Case ids are ours: progress is saved under them.
  * Every algorithm is simulated before it is written, and src/algs/algs.test.ts checks it again.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -68,7 +68,7 @@ const GOALS: Record<string, Goal> = {
   '2x2-oll': '2x2-oll', '2x2-pbl': '2x2-solved', '2x2-cll': '2x2-solved', '2x2-eg1': '2x2-solved', '2x2-eg2': '2x2-solved',
 };
 const data: Record<string, Case[]> = Object.fromEntries(
-  Object.entries(source).map(([set, cases]) => [set, Object.entries(cases).map(([id, { name, group, algs, slots }]) => ({
+  Object.entries(source).filter(([set]) => set in GOALS).map(([set, cases]) => [set, Object.entries(cases).map(([id, { name, group, algs, slots }]) => ({
     id, name, group, ...(slots ? alignPair(slots) : { algs: align(algs!, GOALS[set]!) }),
   }))]),
 );

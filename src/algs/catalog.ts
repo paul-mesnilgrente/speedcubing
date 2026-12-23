@@ -16,6 +16,7 @@ import skewbTop from './data/skewb-top.json' with { type: 'json' };
 import skewbSides from './data/skewb-sides.json' with { type: 'json' };
 import skewbFace from './data/skewb-face.json' with { type: 'json' };
 import skewbCentres from './data/skewb-centres.json' with { type: 'json' };
+import skewbAdvanced from './data/skewb-advanced.json' with { type: 'json' };
 
 export type Puzzle = '333' | '222' | 'skewb';
 export const PUZZLES: Puzzle[] = ['333', '222', 'skewb'];
@@ -39,7 +40,7 @@ export const PAIR_SLOTS = ['fr', 'fl', 'br', 'bl'] as const;
 export type PairSlot = (typeof PAIR_SLOTS)[number];
 type OtherSlot = Exclude<PairSlot, 'fr'>;
 export type SetId = 'f2l' | 'oll2' | 'oll' | 'pll2' | 'pll' | 'ortega-oll' | 'ortega-pbl' | 'cll' | 'eg1' | 'eg2'
-  | 'skewb-top' | 'skewb-sides' | 'skewb-face' | 'skewb-centres';
+  | 'skewb-top' | 'skewb-sides' | 'skewb-face' | 'skewb-centres' | 'skewb-advanced';
 export interface AlgSet {
   id: SetId;
   puzzle: Puzzle;
@@ -114,6 +115,7 @@ export const SETS: AlgSet[] = [
   { id: 'skewb-sides', puzzle: 'skewb', cases: skewbSideCases },
   { id: 'skewb-face', puzzle: 'skewb', cases: load(skewbFace, 'skewb', 'skewb-face') },
   { id: 'skewb-centres', puzzle: 'skewb', cases: [...skewbSideCases, ...load(skewbCentres, 'skewb', 'skewb-solved')] },
+  { id: 'skewb-advanced', puzzle: 'skewb', cases: load(skewbAdvanced, 'skewb', 'skewb-solved') },
 ];
 export const getSet = (id: string | undefined) => SETS.find((s) => s.id === id);
 const byId = new Map(SETS.flatMap((s) => s.cases).map((c) => [c.id, c]));

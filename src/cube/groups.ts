@@ -191,6 +191,9 @@ export function groupAlg(alg: string, pair = false): Group[] | null {
 const SKEWB_BASICS: Record<string, Basic> = {
   "R' F R F'": { name: 'sledgehammer' }, "F' L F L'": { name: 'sledgehammer', left: true },
   "F R' F' R": { name: 'hedgeslammer' }, "L F' L' F": { name: 'hedgeslammer', left: true },
+  // The same gestures with one corner above the other.
+  "r' R r R'": { name: 'sledgehammer' }, "R' r R r'": { name: 'sledgehammer' },
+  "R r' R' r": { name: 'hedgeslammer' }, "r R' r' R": { name: 'hedgeslammer' },
 };
 /** The groups of a skewb algorithm. Its two basic moves are most of it, and nothing else is as common. */
 export function groupSkewb(alg: string): Group[] | null {

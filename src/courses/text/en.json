@@ -1170,7 +1170,10 @@
     },
     "next": {
       "title": "What next?",
-      "text": "The advanced method solves everything left after the first layer in a single algorithm. That is more than a hundred and thirty cases, which this site does not offer yet. The ten top cases and the sixteen centre cases already take you far."
+      "text": "The advanced method solves everything left after the first layer in a single algorithm. It has 120 cases when the corners are left, and the sixteen centre cases you have already met. Take one group at a time: each one shares the same corner shape and the same kind of swap."
+    },
+    "advanced": {
+      "text": "See the advanced cases"
     },
     "cube": {
       "text": "Study a solve in 3D"

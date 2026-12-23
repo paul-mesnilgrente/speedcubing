@@ -33,7 +33,7 @@ describe('algorithm library', () => {
   it('has every case of every set', () => {
     expect(Object.fromEntries(SETS.map((s) => [s.id, s.cases.length]))).toEqual({
       f2l: 41, oll2: 10, pll2: 6, pll: 21, oll: 57, 'ortega-oll': 7, 'ortega-pbl': 5, cll: 42, eg1: 43, eg2: 43,
-      'skewb-top': 3, 'skewb-sides': 4, 'skewb-face': 10, 'skewb-centres': 16,
+      'skewb-top': 3, 'skewb-sides': 4, 'skewb-face': 10, 'skewb-centres': 16, 'skewb-advanced': 120,
     });
   });
 
@@ -103,6 +103,7 @@ describe('the skewb', () => {
       if (!corners) {
         expect(covers('skewb-top', 'skewb-corners', s)).toHaveLength(1);
         expect(covers('skewb-face', 'skewb-face', s)).toHaveLength(1);
+        expect(covers('skewb-advanced', 'skewb-solved', s)).toHaveLength(1);
       } else {
         expect(covers('skewb-centres', 'skewb-solved', s)).toHaveLength(1);
         if (GOALS['skewb-face'](s)) expect(covers('skewb-sides', 'skewb-solved', s)).toHaveLength(1);

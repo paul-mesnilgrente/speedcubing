@@ -1,12 +1,13 @@
 /**
- * Builds the skewb part of the library. Its algorithms are not taken from anywhere: they are searched
- * here, among those made of the sledgehammer, the hedgeslammer and turns of the whole puzzle.
+ * Builds the skewb part of the library. The steps of the beginner method use algorithms searched here,
+ * among those made of the sledgehammer, the hedgeslammer and turns of the whole puzzle. The advanced
+ * cases come from SpeedCubeDB (scripts/speedcubedb.json), and the search fills in those it does not list.
  */
-import { writeFileSync } from 'node:fs';
-import { faceOf, formatAlg, ORIENTATIONS, SOLVED, type State } from '../src/cube/engine.ts';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { faceOf, formatAlg, invert, ORIENTATIONS, SOLVED, type State } from '../src/cube/engine.ts';
 import { groupSkewb } from '../src/cube/groups.ts';
 import { GOALS, solves, type Goal } from '../src/cube/goals.ts';
-import { applySkewb, CENTRE_SLOTS, CORNER_SLOTS, parseSkewb, simplifySkewb } from '../src/cube/skewb.ts';
+import { applySkewb, CENTRE_SLOTS, CORNER_SLOTS, holdBeforeSkewb, parseSkewb, simplifySkewb } from '../src/cube/skewb.ts';
 
 const run = (state: State, alg: string) => applySkewb(state, parseSkewb(alg)!);
 const HOLDS = ['y', "y'", 'y2'];
@@ -134,6 +135,64 @@ const sides = cases('skewb-solved', (s) => cornersDone(s) && topHome(s), centres
 const face = cases('skewb-face', (s) => !cornersDone(s), (s) => `${up(s)}/${CENTRE_SLOTS.find((i) => faceOf(s[i]!) === 'U')}`, (s, n) => [`${shape(s)} ${n}`, shape(s)]);
 const all = cases('skewb-solved', (s) => cornersDone(s) && !topHome(s), centres, (s, n) => [`${kind(s)} ${n}`, kind(s)]);
 
+/* ---- The advanced cases, from SpeedCubeDB ---- */
+
+const source = JSON.parse(readFileSync('scripts/speedcubedb.json', 'utf8'))['skewb-advanced'] as Record<string, Raw>;
+/**
+ * With S and H for the two gestures, the puzzle is held with the finished layer at the back. This is the
+ * same algorithm as with letters, where a first turn (x) brings that layer to the front.
+ */
+const HELD_BACK: Record<string, string> = {
+  S: "r' R r R'", H: "R r' R' r", x: 'y', "x'": "y'", x2: 'y2', y: 'x', "y'": "x'", y2: 'x2', z: "z'", "z'": 'z', z2: 'z2',
+};
+function read(alg: string): string | null {
+  const text = /[SH]/.test(alg) ? `x ${alg.split(' ').map((m) => HELD_BACK[m] ?? m).join(' ')}` : alg;
+  const moves = parseSkewb(text);
+  // How to turn the layer to the side that faces the solver is left out: it is the case's own angle.
+  return moves && formatAlg(simplifySkewb(moves)).replace(/^y[2']? /, '');
+}
+/** The case an algorithm solves, or null when it does not keep the finished layer. */
+function caseOf(alg: string): State | null {
+  const undo = invert(parseSkewb(alg)!);
+  try {
+    return applySkewb(applySkewb(SOLVED, holdBeforeSkewb(undo)), undo);
+  } catch {
+    return null;
+  }
+}
+const fromAnySide = (state: State, alg: string) => ['', ...HOLDS].map((y) => `${y} ${alg}`).find((a) => solves(state, a, 'skewb-solved'));
+/** The published algorithms that solve the same case, in their order. A few on the page solve another one. */
+function agreed(algs: string[]): { state: State; algs: string[] } {
+  const texts = algs.map(read).filter((a) => a !== null);
+  const found = texts.flatMap((alg) => {
+    const state = caseOf(alg);
+    if (!state) return [];
+    return [{ state, algs: [...new Set(texts.flatMap((a) => fromAnySide(state, a) ?? []).map((a) => formatAlg(simplifySkewb(parseSkewb(a)!))))] }];
+  });
+  return found.sort((a, b) => b.algs.length - a.algs.length)[0]!;
+}
+const listed = Object.entries(source).map(([id, c]) => ({ id, name: c.name, group: c.group, ...agreed(c.algs) }));
+console.log('SpeedCubeDB:', listed.length, 'cases,', listed.reduce((n, c) => n + c.algs.length, 0), 'algorithms kept of', Object.values(source).flatMap((c) => c.algs).length);
+const listedFor = (s: State) => listed.find((c) => fromAnySide(s, c.algs[0]!));
+
+const LABELS: Record<string, string> = {
+  swirl: 'Swirl', wat: 'Wat', x: 'X', 'horizontal-u': 'Horizontal U', 'vertical-u': 'Vertical U', o: 'O', z: 'Z', hz: 'H/Z', 'triple-sledge': 'Triple sledge',
+};
+const advanced = listed.filter((c) => !cornersDone(c.state)).map(({ id, name, group, algs }): Raw => {
+  const [, corners, rest] = /^(pi|peanut)-(.+)$/.exec(group)!;
+  return { id, name: `${corners === 'pi' ? 'Pi' : 'Peanut'} ${LABELS[rest!]} ${name}`, group: `skewb-${group}`, algs };
+});
+const unlisted = cases('skewb-solved', (s) => !GOALS['skewb-corners'](s) && !listedFor(s), (s) => s.join(), (s, n) => [`${shape(s)} ${n}`, `${shape(s)}-other`])
+  .map((c) => ({ ...c, id: c.id.replace('skewb-solved', 'skewb-advanced-other'), name: `Pi + ${c.name.replace(/\D/g, '')}`, group: 'skewb-pi-other' }));
+
+/** Those of SpeedCubeDB first, then ours, all from the angle of the first one. */
+const centresWith = (c: Raw): Raw => {
+  const theirs = listedFor(caseOf(c.algs[0]!)!);
+  if (!theirs) return c;
+  const ours = c.algs.flatMap((a) => fromAnySide(theirs.state, a) ?? []).map((a) => formatAlg(simplifySkewb(parseSkewb(a)!)));
+  return { ...c, algs: [...new Set([...theirs.algs, ...ours])].slice(0, 4) };
+};
+
 const save = (name: string, list: Raw[]) => {
   writeFileSync(`src/algs/data/${name}.json`, `[\n${list.map((c) => `  ${JSON.stringify(c)}`).join(',\n')}\n]\n`);
   console.log(name, list.length);
@@ -142,4 +201,5 @@ const save = (name: string, list: Raw[]) => {
 save('skewb-top', top);
 save('skewb-sides', sides);
 save('skewb-face', face);
-save('skewb-centres', all.sort((a, b) => a.group.localeCompare(b.group)));
+save('skewb-centres', all.sort((a, b) => a.group.localeCompare(b.group)).map(centresWith));
+save('skewb-advanced', [...advanced, ...unlisted]);
