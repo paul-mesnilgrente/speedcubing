@@ -56,6 +56,20 @@
         "title": "I solve it layer by layer, like a small 3x3",
         "text": "We move on to the Ortega method: 12 algorithms in all."
       }
+    },
+    "skewb": {
+      "new": {
+        "title": "I can’t solve it yet",
+        "text": "We start with your first solve, with a single gesture to remember."
+      },
+      "layer": {
+        "title": "I can build the first layer",
+        "text": "We learn the top corners, then the centres."
+      },
+      "gesture": {
+        "title": "I solve it with the sledgehammer",
+        "text": "We merge the steps: the corners with the centre on top, then all the centres at once."
+      }
     }
   },
   "stages": {
@@ -110,6 +124,30 @@
     "first-solve-2x2": {
       "title": "Your first solve",
       "text": "Four short lessons, with two sequences to remember."
+    },
+    "skewb-first": {
+      "title": "The first layer",
+      "text": "Meet the skewb and build your first layer. Three short lessons, with a skewb in hand."
+    },
+    "skewb-top": {
+      "title": "The top face",
+      "text": "The corners, then the centre on top: three cases, with a single gesture."
+    },
+    "skewb-sides": {
+      "title": "The side centres",
+      "text": "Four cases to finish the skewb."
+    },
+    "skewb-face": {
+      "title": "Corners and centre together",
+      "text": "Do the whole top face in one algorithm: 10 cases."
+    },
+    "skewb-centres": {
+      "title": "All the centres at once",
+      "text": "Once the corners are done, finish in one algorithm: 16 cases."
+    },
+    "skewb-advanced": {
+      "title": "The advanced method",
+      "text": "After the first layer, finish in one algorithm: 120 cases."
     }
   },
   "today": {
@@ -170,7 +208,8 @@
     "hold": "Yellow on top, green in front.",
     "reveal": "I don't know, show me",
     "howWas": "How did it go?",
-    "next": "Next case"
+    "next": "Next case",
+    "holdSkewb": "Yellow on top, green at the front left, a corner towards you."
   },
   "grades": {
     "again": "Missed",
@@ -209,7 +248,10 @@
     "cpll": "Look only at the corners: two of the same colour on one side are headlights.",
     "pll": "Look at the colours on the sides: headlights, blocks and full bars.",
     "2x2-oll": "Look at the yellow stickers on top, then on the sides. The bottom face is white.",
-    "2x2-solved": "Look at the yellow stickers, then the colours on the sides. An outer row, when there is one, is the bottom layer."
+    "2x2-solved": "Look at the yellow stickers, then the colours on the sides. An outer row, when there is one, is the bottom layer.",
+    "skewb-corners": "Look only at the yellow stickers of the corners. The corner at the bottom of the picture is the one that points at you.",
+    "skewb-face": "Look at the yellow stickers of the corners, then at where the yellow centre is. The corner at the bottom of the picture is the one that points at you.",
+    "skewb-solved": "Compare each centre with the two corners around it. The corner at the bottom of the picture is the one that points at you."
   },
   "trainTabs": {
     "label": "Kind of training",
@@ -286,7 +328,8 @@
     "allKnown": "I already know them all",
     "confirmKnown_one": "Mark {{count}} case as known? It will come back for a check this week.",
     "confirmKnown_other": "Mark {{count}} cases as known? They will come back for a check this week.",
-    "source": "Algorithms from <a>SpeedCubeDB</a>, with its author’s permission."
+    "source": "Algorithms from <a>SpeedCubeDB</a>.",
+    "computed": "Algorithms computed for this site from the two basic gestures of the method. Which angle feels best is up to you: you can choose another one for each case."
   },
   "slots": {
     "where": "Where does the pair go?",
@@ -353,6 +396,31 @@
       "short": "EG-2",
       "title": "EG-2",
       "text": "One face is done and two opposite corners are swapped in its layer."
+    },
+    "skewb-top": {
+      "short": "Top face",
+      "title": "The top face",
+      "text": "The first layer is done. Twist the corners, then bring the yellow centre on top."
+    },
+    "skewb-sides": {
+      "short": "Centres",
+      "title": "The side centres",
+      "text": "The top face is done, only the side centres are left."
+    },
+    "skewb-face": {
+      "short": "Corners + centre",
+      "title": "Corners and centre together",
+      "text": "Do the whole top face in one algorithm."
+    },
+    "skewb-centres": {
+      "short": "All centres",
+      "title": "All the centres at once",
+      "text": "The corners are done, finish in one algorithm."
+    },
+    "skewb-advanced": {
+      "short": "Advanced",
+      "title": "The advanced method",
+      "text": "Everything after the first layer, in one algorithm. Pi: no yellow corner on top. Peanut: two of them."
     }
   },
   "groups": {
@@ -391,7 +459,32 @@
     "t": "T",
     "l": "L",
     "pi": "Pi",
-    "h": "H"
+    "h": "H",
+    "skewb-corners": "First the corners",
+    "skewb-centre": "Then the centre on top",
+    "skewb-three": "Three centres",
+    "skewb-swaps": "Two swaps",
+    "skewb-five": "Five centres",
+    "skewb-two": "Two corners done",
+    "skewb-pi-swirl": "Pi + Swirl",
+    "skewb-pi-wat": "Pi + Wat",
+    "skewb-pi-x": "Pi + X",
+    "skewb-pi-horizontal-u": "Pi + Horizontal U",
+    "skewb-pi-vertical-u": "Pi + Vertical U",
+    "skewb-pi-o": "Pi + O",
+    "skewb-pi-z": "Pi + Z",
+    "skewb-pi-hz": "Pi + H or Z",
+    "skewb-pi-triple-sledge": "Pi + Triple sledgehammer",
+    "skewb-peanut-swirl": "Peanut + Swirl",
+    "skewb-peanut-wat": "Peanut + Wat",
+    "skewb-peanut-x": "Peanut + X",
+    "skewb-peanut-horizontal-u": "Peanut + Horizontal U",
+    "skewb-peanut-vertical-u": "Peanut + Vertical U",
+    "skewb-peanut-o": "Peanut + O",
+    "skewb-peanut-z": "Peanut + Z",
+    "skewb-peanut-hz": "Peanut + H or Z",
+    "skewb-peanut-triple-sledge": "Peanut + Triple sledgehammer",
+    "skewb-pi-other": "Pi, short cases"
   },
   "caseNames": {
     "eoll-line": "Line",
@@ -411,7 +504,16 @@
     "t": "T",
     "l": "L",
     "pi": "Pi",
-    "h": "H"
+    "h": "H",
+    "skewb-two": "Two corners done",
+    "skewb-centre": "Yellow centre on a side",
+    "skewb-cycle-cw": "Three centres, clockwise",
+    "skewb-cycle-ccw": "Three centres, counterclockwise",
+    "skewb-neighbours": "Neighbours swapped",
+    "skewb-opposite": "Opposites swapped",
+    "skewb-three": "Three centres",
+    "skewb-swaps": "Two swaps",
+    "skewb-five": "Five centres"
   },
   "mastery": {
     "new": "Not learned",
@@ -428,7 +530,8 @@
     "result": {
       "ok": "It solves this case. It is now your algorithm.",
       "wrong": "It does not solve this case.",
-      "invalid": "I can't read these moves. Use U, R, F, D, L, B, with ' or 2."
+      "invalid": "I can't read these moves. Use U, R, F, D, L, B, with ' or 2.",
+      "invalidSkewb": "I can't read these moves. Use F, R, B, L for the top corners, small letters for the bottom ones, and x, y, z."
     },
     "playerFailed": "The 3D cube could not be loaded."
   },
@@ -539,7 +642,7 @@
     "imported_other": "{{count}} times imported.",
     "skipped": "Left out, as they are for other puzzles: {{names}}.",
     "badFile": "This file could not be read.",
-    "credits": "Scrambles and 3D cube by cubing.js. Algorithms from SpeedCubeDB, with its author’s permission."
+    "credits": "Scrambles and 3D cube by cubing.js. Algorithms from SpeedCubeDB. Those of the skewb’s beginner method were computed for this site."
   },
   "notFound": {
     "title": "This page does not exist",
@@ -629,7 +732,8 @@
     "paint": "Enter my cube's colours",
     "badScramble": {
       "333": "I can't read these moves. Use U, R, F, D, L, B, with ' or 2.",
-      "222": "I can't read these moves. On a 2x2, use U, R, F, D, L, B, with ' or 2."
+      "222": "I can't read these moves. On a 2x2, use U, R, F, D, L, B, with ' or 2.",
+      "skewb": "I can't read these moves. A skewb scramble uses U, R, L and B, with '."
     },
     "solved": "This cube is already solved.",
     "searching": "Looking for a solution…",
@@ -643,15 +747,18 @@
     },
     "methodText": {
       "333": "The usual method, with the algorithms you chose in the library.",
-      "222": "The Ortega method, with the algorithms you chose in the library."
+      "222": "The Ortega method, with the algorithms you chose in the library.",
+      "skewb": "A layer, the corners, the centre on top, then the sides, with the algorithms you chose in the library."
     },
     "shortText": {
       "333": "Few moves, but not something you would find by hand: good for checking a position, not for learning.",
-      "222": "No solution has fewer moves than this one."
+      "222": "No solution has fewer moves than this one.",
+      "skewb": "No solution has fewer moves than this one."
     },
     "firstColour": {
       "333": "Cross colour",
-      "222": "First face"
+      "222": "First face",
+      "skewb": "First layer"
     },
     "lastLayer": "Last layer",
     "looks": {
@@ -677,7 +784,11 @@
       "pbl": "Both layers",
       "auf": "Last turn",
       "rest": "Other moves",
-      "all": "Solution"
+      "all": "Solution",
+      "layer": "First layer",
+      "corners": "Top corners",
+      "centre": "Centre on top",
+      "centres": "Side centres"
     },
     "turns_one": "{{count}} move",
     "turns_other": "{{count}} moves",
@@ -697,7 +808,8 @@
       "title": "Your cube's colours",
       "text": {
         "333": "Hold your cube with the white centre on top and the green one in front. Pick a colour, then tap the squares.",
-        "222": "Hold your cube as you like, without turning it as you go. Pick a colour, then tap the squares."
+        "222": "Hold your cube as you like, without turning it as you go. Pick a colour, then tap the squares.",
+        "skewb": "Hold your skewb as you like, with a face in front of you, without turning it as you go. Pick a colour, then tap the squares."
       },
       "palette": "Colour",
       "square": "{{face}}, square {{n}}: {{colour}}",
@@ -722,7 +834,8 @@
       }
     },
     "total_one": "Total: {{count}} move",
-    "total_other": "Total: {{count}} moves"
+    "total_other": "Total: {{count}} moves",
+    "skewbLetters": "Here, F, R, B and L are the top corners, with a corner towards you. These are not the letters of scrambles."
   },
   "course": {
     "title": "Learn the {{puzzle}}",
@@ -755,6 +868,11 @@
         "beginner": "Solve the 2x2 with two sequences.",
         "intermediate": "The Ortega method: a face, then two short algorithms.",
         "advanced": "Finish in one algorithm and plan it during inspection."
+      },
+      "skewb": {
+        "beginner": "Solve the skewb with a single gesture of four moves.",
+        "intermediate": "Do the whole top face in one algorithm.",
+        "advanced": "Finish the centres at once and plan your first layer."
       }
     },
     "drill": {

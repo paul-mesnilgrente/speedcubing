@@ -1,0 +1,5 @@
+[
+  {"id":"skewb-corners-two","name":"skewb-two","group":"skewb-corners","algs":["R' F R F' y R' F R F'","L F' L' F y' L F' L' F","y R' F R F' y' R' F R F'","y' F R' F' R y' F R' F' R"]},
+  {"id":"skewb-corners-pi","name":"pi","group":"skewb-corners","algs":["R' F R F'","y2 F R' F' R","y F' L F L'","y' L F' L' F"]},
+  {"id":"skewb-face-centre","name":"skewb-centre","group":"skewb-centre","algs":["R' F R F' y2 R' F R F'","F R' F' R y2 F R' F' R","y F' L F L' y2 F' L F L'","y L F' L' F y2 L F' L' F"]}
+]

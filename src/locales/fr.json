@@ -56,6 +56,20 @@
         "title": "Je le résous couche par couche, comme un petit 3x3",
         "text": "On passe à la méthode Ortega : 12 algorithmes en tout."
       }
+    },
+    "skewb": {
+      "new": {
+        "title": "Je ne sais pas encore le résoudre",
+        "text": "On commence par ta première résolution, avec un seul geste à retenir."
+      },
+      "layer": {
+        "title": "Je sais faire la première couche",
+        "text": "On apprend les coins du haut, puis les centres."
+      },
+      "gesture": {
+        "title": "Je le résous avec le sledgehammer",
+        "text": "On fusionne les étapes : les coins avec le centre du haut, puis tous les centres d’un coup."
+      }
     }
   },
   "stages": {
@@ -110,6 +124,30 @@
     "first-solve-2x2": {
       "title": "Ta première résolution",
       "text": "Quatre leçons courtes, avec deux suites de mouvements à retenir."
+    },
+    "skewb-first": {
+      "title": "La première couche",
+      "text": "Découvre le skewb et construis ta première couche. Trois leçons courtes, un skewb en main."
+    },
+    "skewb-top": {
+      "title": "La face du haut",
+      "text": "Les coins, puis le centre du haut : trois cas, avec un seul geste."
+    },
+    "skewb-sides": {
+      "title": "Les centres des côtés",
+      "text": "Quatre cas pour finir le skewb."
+    },
+    "skewb-face": {
+      "title": "Coins et centre ensemble",
+      "text": "Fais toute la face du haut en un algorithme : 10 cas."
+    },
+    "skewb-centres": {
+      "title": "Tous les centres d’un coup",
+      "text": "Une fois les coins faits, termine en un algorithme : 16 cas."
+    },
+    "skewb-advanced": {
+      "title": "La méthode avancée",
+      "text": "Après la première couche, termine en un algorithme : 120 cas."
     }
   },
   "today": {
@@ -170,7 +208,8 @@
     "hold": "Jaune en haut, vert devant.",
     "reveal": "Je ne sais pas, montre-moi",
     "howWas": "Comment ça s’est passé ?",
-    "next": "Cas suivant"
+    "next": "Cas suivant",
+    "holdSkewb": "Jaune en haut, vert à l’avant gauche, un coin vers toi."
   },
   "grades": {
     "again": "Raté",
@@ -209,7 +248,10 @@
     "cpll": "Regarde seulement les coins : deux de la même couleur sur un côté forment des phares.",
     "pll": "Regarde les couleurs des côtés : les phares, les blocs et les barres complètes.",
     "2x2-oll": "Regarde les autocollants jaunes du dessus, puis ceux des côtés. La face du bas est blanche.",
-    "2x2-solved": "Regarde les autocollants jaunes, puis les couleurs des côtés. S’il y a une rangée extérieure, c’est la couche du bas."
+    "2x2-solved": "Regarde les autocollants jaunes, puis les couleurs des côtés. S’il y a une rangée extérieure, c’est la couche du bas.",
+    "skewb-corners": "Regarde seulement les autocollants jaunes des coins. Le coin en bas de l’image est celui qui pointe vers toi.",
+    "skewb-face": "Regarde les autocollants jaunes des coins, puis où est le centre jaune. Le coin en bas de l’image est celui qui pointe vers toi.",
+    "skewb-solved": "Compare chaque centre aux deux coins qui l’entourent. Le coin en bas de l’image est celui qui pointe vers toi."
   },
   "trainTabs": {
     "label": "Type d’entraînement",
@@ -286,7 +328,8 @@
     "allKnown": "Je les connais déjà tous",
     "confirmKnown_one": "Marquer {{count}} cas comme connu ? Il reviendra cette semaine pour vérification.",
     "confirmKnown_other": "Marquer {{count}} cas comme connus ? Ils reviendront cette semaine pour vérification.",
-    "source": "Algorithmes de <a>SpeedCubeDB</a>, avec l’accord de son auteur."
+    "source": "Algorithmes de <a>SpeedCubeDB</a>.",
+    "computed": "Algorithmes calculés pour ce site, à partir des deux gestes de base de la méthode. Leur orientation la plus confortable reste à ton goût : tu peux en choisir un autre pour chaque cas."
   },
   "slots": {
     "where": "Où va la paire ?",
@@ -353,6 +396,31 @@
       "short": "EG-2",
       "title": "EG-2",
       "text": "Une face est faite et deux coins opposés sont inversés dans sa couche."
+    },
+    "skewb-top": {
+      "short": "Face du haut",
+      "title": "La face du haut",
+      "text": "La première couche est faite. Tourne les coins, puis amène le centre jaune en haut."
+    },
+    "skewb-sides": {
+      "short": "Centres",
+      "title": "Les centres des côtés",
+      "text": "La face du haut est faite, il ne reste que les centres des côtés."
+    },
+    "skewb-face": {
+      "short": "Coins + centre",
+      "title": "Coins et centre ensemble",
+      "text": "Fais toute la face du haut en un algorithme."
+    },
+    "skewb-centres": {
+      "short": "Tous les centres",
+      "title": "Tous les centres d’un coup",
+      "text": "Les coins sont faits, termine en un algorithme."
+    },
+    "skewb-advanced": {
+      "short": "Avancé",
+      "title": "La méthode avancée",
+      "text": "Tout ce qui suit la première couche, en un algorithme. Pi : aucun coin jaune en haut. Peanut : deux coins jaunes en haut."
     }
   },
   "groups": {
@@ -391,7 +459,32 @@
     "t": "T",
     "l": "L",
     "pi": "Pi",
-    "h": "H"
+    "h": "H",
+    "skewb-corners": "D’abord les coins",
+    "skewb-centre": "Puis le centre du haut",
+    "skewb-three": "Trois centres",
+    "skewb-swaps": "Deux échanges",
+    "skewb-five": "Cinq centres",
+    "skewb-two": "Deux coins faits",
+    "skewb-pi-swirl": "Pi + Swirl",
+    "skewb-pi-wat": "Pi + Wat",
+    "skewb-pi-x": "Pi + X",
+    "skewb-pi-horizontal-u": "Pi + U horizontal",
+    "skewb-pi-vertical-u": "Pi + U vertical",
+    "skewb-pi-o": "Pi + O",
+    "skewb-pi-z": "Pi + Z",
+    "skewb-pi-hz": "Pi + H ou Z",
+    "skewb-pi-triple-sledge": "Pi + Triple sledgehammer",
+    "skewb-peanut-swirl": "Peanut + Swirl",
+    "skewb-peanut-wat": "Peanut + Wat",
+    "skewb-peanut-x": "Peanut + X",
+    "skewb-peanut-horizontal-u": "Peanut + U horizontal",
+    "skewb-peanut-vertical-u": "Peanut + U vertical",
+    "skewb-peanut-o": "Peanut + O",
+    "skewb-peanut-z": "Peanut + Z",
+    "skewb-peanut-hz": "Peanut + H ou Z",
+    "skewb-peanut-triple-sledge": "Peanut + Triple sledgehammer",
+    "skewb-pi-other": "Pi, cas courts"
   },
   "caseNames": {
     "eoll-line": "Ligne",
@@ -411,7 +504,16 @@
     "t": "T",
     "l": "L",
     "pi": "Pi",
-    "h": "H"
+    "h": "H",
+    "skewb-two": "Deux coins faits",
+    "skewb-centre": "Centre jaune sur un côté",
+    "skewb-cycle-cw": "Trois centres, sens horaire",
+    "skewb-cycle-ccw": "Trois centres, sens antihoraire",
+    "skewb-neighbours": "Voisins échangés",
+    "skewb-opposite": "Opposés échangés",
+    "skewb-three": "Trois centres",
+    "skewb-swaps": "Deux échanges",
+    "skewb-five": "Cinq centres"
   },
   "mastery": {
     "new": "À apprendre",
@@ -428,7 +530,8 @@
     "result": {
       "ok": "Il résout ce cas. C’est maintenant ton algorithme.",
       "wrong": "Il ne résout pas ce cas.",
-      "invalid": "Je ne comprends pas ces mouvements. Utilise U, R, F, D, L, B, avec ' ou 2."
+      "invalid": "Je ne comprends pas ces mouvements. Utilise U, R, F, D, L, B, avec ' ou 2.",
+      "invalidSkewb": "Je ne comprends pas ces mouvements. Utilise F, R, B, L pour les coins du haut, les minuscules pour ceux du bas, et x, y, z."
     },
     "playerFailed": "Le cube 3D n’a pas pu se charger."
   },
@@ -539,7 +642,7 @@
     "imported_other": "{{count}} temps importés.",
     "skipped": "Laissées de côté, car pour d’autres puzzles : {{names}}.",
     "badFile": "Ce fichier n’a pas pu être lu.",
-    "credits": "Mélanges et cube 3D : cubing.js. Algorithmes : SpeedCubeDB, avec l’accord de son auteur."
+    "credits": "Mélanges et cube 3D : cubing.js. Algorithmes : SpeedCubeDB. Ceux de la méthode débutant du skewb ont été calculés pour ce site."
   },
   "notFound": {
     "title": "Cette page n’existe pas",
@@ -629,7 +732,8 @@
     "paint": "Saisir les couleurs de mon cube",
     "badScramble": {
       "333": "Je n’arrive pas à lire ces mouvements. Utilise U, R, F, D, L, B, avec ' ou 2.",
-      "222": "Je n’arrive pas à lire ces mouvements. Sur un 2x2, utilise U, R, F, D, L, B, avec ' ou 2."
+      "222": "Je n’arrive pas à lire ces mouvements. Sur un 2x2, utilise U, R, F, D, L, B, avec ' ou 2.",
+      "skewb": "Je n’arrive pas à lire ces mouvements. Un mélange de skewb utilise U, R, L et B, avec '."
     },
     "solved": "Ce cube est déjà résolu.",
     "searching": "Recherche d’une solution…",
@@ -643,15 +747,18 @@
     },
     "methodText": {
       "333": "La méthode habituelle, avec les algorithmes que tu as choisis dans la bibliothèque.",
-      "222": "La méthode Ortega, avec les algorithmes que tu as choisis dans la bibliothèque."
+      "222": "La méthode Ortega, avec les algorithmes que tu as choisis dans la bibliothèque.",
+      "skewb": "Une couche, les coins, le centre du haut, puis les côtés, avec les algorithmes que tu as choisis dans la bibliothèque."
     },
     "shortText": {
       "333": "Peu de mouvements, mais personne ne la trouverait à la main : utile pour vérifier une position, pas pour apprendre.",
-      "222": "Aucune solution n’a moins de mouvements que celle-ci."
+      "222": "Aucune solution n’a moins de mouvements que celle-ci.",
+      "skewb": "Aucune solution n’a moins de mouvements que celle-ci."
     },
     "firstColour": {
       "333": "Couleur de la croix",
-      "222": "Première face"
+      "222": "Première face",
+      "skewb": "Première couche"
     },
     "lastLayer": "Dernière couche",
     "looks": {
@@ -677,7 +784,11 @@
       "pbl": "Les deux couches",
       "auf": "Dernier tour",
       "rest": "Autres mouvements",
-      "all": "Solution"
+      "all": "Solution",
+      "layer": "Première couche",
+      "corners": "Coins du haut",
+      "centre": "Centre du haut",
+      "centres": "Centres des côtés"
     },
     "turns_one": "{{count}} mouvement",
     "turns_other": "{{count}} mouvements",
@@ -697,7 +808,8 @@
       "title": "Les couleurs de ton cube",
       "text": {
         "333": "Tiens ton cube avec le centre blanc en haut et le vert devant. Choisis une couleur, puis touche les cases.",
-        "222": "Tiens ton cube comme tu veux, sans changer de prise en cours de route. Choisis une couleur, puis touche les cases."
+        "222": "Tiens ton cube comme tu veux, sans changer de prise en cours de route. Choisis une couleur, puis touche les cases.",
+        "skewb": "Tiens ton skewb comme tu veux, une face devant toi, sans changer de prise en cours de route. Choisis une couleur, puis touche les cases."
       },
       "palette": "Couleur",
       "square": "{{face}}, case {{n}} : {{colour}}",
@@ -722,7 +834,8 @@
       }
     },
     "total_one": "Total : {{count}} mouvement",
-    "total_other": "Total : {{count}} mouvements"
+    "total_other": "Total : {{count}} mouvements",
+    "skewbLetters": "Ici, F, R, B et L sont les coins du haut, avec un coin vers toi. Ce ne sont pas les lettres des mélanges."
   },
   "course": {
     "title": "Apprendre le {{puzzle}}",
@@ -755,6 +868,11 @@
         "beginner": "Résous le 2x2 avec deux suites de mouvements.",
         "intermediate": "La méthode Ortega : une face, puis deux algorithmes courts.",
         "advanced": "Termine en un seul algorithme, prévu dès l’inspection."
+      },
+      "skewb": {
+        "beginner": "Résous le skewb avec un seul geste de quatre mouvements.",
+        "intermediate": "Fais toute la face du haut en un algorithme.",
+        "advanced": "Termine les centres d’un coup et prévois ta première couche."
       }
     },
     "drill": {

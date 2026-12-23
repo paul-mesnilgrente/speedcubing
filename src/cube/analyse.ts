@@ -1,5 +1,8 @@
-import { faceOf, apply, FACES, pieceSize, SLOTS, SOLVED, type Move, type State } from './engine.ts';
+import { faceOf, FACES, pieceSize, SLOTS, SOLVED, type Move, type State } from './engine.ts';
+import type { Puzzle } from '../algs/catalog.ts';
 import { isSolved, view, view222 } from './frame.ts';
+import { kitOf } from './kit.ts';
+import { CORNER_SLOTS, holdWithHome, LAYERS } from './skewb.ts';
 import type { Step, StepKind } from './method.ts';
 
 const slots = (keep: (i: number) => boolean) => SOLVED.filter(keep);
@@ -40,21 +43,33 @@ function level222(state: State, side: (typeof SIDES)[number]): number {
   return colours.includes(faceOf(side.top[0]!)) ? 2 : 1;
 }
 
-const KINDS: Record<2 | 3, StepKind[]> = {
-  3: ['cross', 'pair', 'pair', 'pair', 'pair', 'oll', 'pll'],
-  2: ['face', 'oll', 'pbl'],
+/** How far a skewb is: 1 for a layer, 2 with the other corners, 3 with the opposite centre, 4 when solved. */
+function levelSkewb(state: State, side: (typeof SIDES)[number]): number {
+  const layer = LAYERS[side.face];
+  if (!holdWithHome(state, layer)) return 0;
+  if (kitOf('skewb').isSolved(state)) return 4;
+  const opposite = side.top.find((i) => pieceSize(i) === 1)!;
+  if (holdWithHome(state, [...layer, ...CORNER_SLOTS, opposite])) return 3;
+  return holdWithHome(state, [...layer, ...CORNER_SLOTS]) ? 2 : 1;
+}
+
+/** For each puzzle: the steps, and which of them to compare first to tell which side was built first. */
+const METHODS: Record<Puzzle, { kinds: StepKind[]; order: number[]; level: typeof level333 }> = {
+  '333': { kinds: ['cross', 'pair', 'pair', 'pair', 'pair', 'oll', 'pll'], order: [4, 3, 2, 1, 0], level: level333 },
+  '222': { kinds: ['face', 'oll', 'pbl'], order: [1, 0], level: level222 },
+  skewb: { kinds: ['layer', 'corners', 'centre', 'centres'], order: [0, 1, 2], level: levelSkewb },
 };
 
 /**
  * Cuts a solution into the steps of the usual method. The side it was built from is the one whose
  * first layers were done first. Returns what is left after the last finished step as `rest`.
  */
-export function analyse(start: State, moves: Move[], size: 2 | 3): { steps: Step[]; rest: Move[]; solved: boolean } {
+export function analyse(start: State, moves: Move[], puzzle: Puzzle): { steps: Step[]; rest: Move[]; solved: boolean } {
+  const kit = kitOf(puzzle);
   const states = [start];
-  for (const m of moves) states.push(apply(states.at(-1)!, [m]));
-  const kinds = KINDS[size];
-  const level = size === 3 ? level333 : level222;
-  const solved = isSolved(states.at(-1)!, size);
+  for (const m of moves) states.push(kit.apply(states.at(-1)!, [m]));
+  const { kinds, order, level } = METHODS[puzzle];
+  const solved = kit.isSolved(states.at(-1)!);
 
   const built = SIDES.map((side) => {
     // For each step, how many moves had been done when it was first finished.
@@ -67,7 +82,6 @@ export function analyse(start: State, moves: Move[], size: 2 | 3): { steps: Step
     ends[kinds.length - 1] = solved ? moves.length : Infinity;
     return ends;
   });
-  const order = size === 3 ? [4, 3, 2, 1, 0] : [1, 0];
   const compare = (a: number, b: number) => (a === b ? 0 : a < b ? -1 : 1);
   const ends = built.toSorted((a, b) => order.reduce((r, k) => r || compare(a[k]!, b[k]!), 0))[0]!;
 

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { countTurns, type AlgCase } from '../algs/catalog.ts';
-import { formatAlg, parseAlg } from '../cube/engine.ts';
+import { formatAlg } from '../cube/engine.ts';
+import { kitOf } from '../cube/kit.ts';
 import { checkAlg, type AlgCheck } from '../cube/goals.ts';
 import { db } from '../lib/db.ts';
 import { isPair, SolveAlg } from './SolveAlg.tsx';
@@ -22,8 +23,8 @@ export function AlgChooser({ c, current }: { c: AlgCase; current: string }) {
         {algs.map((alg) => (
           <label key={alg} className="choice">
             <input type="radio" name={`alg-${c.id}`} checked={alg === current} onChange={() => void choose(alg)} />
-            <SolveAlg text={alg} pair={isPair(c)} />
-            <span className="muted small">{t('alg.turns', { count: countTurns(alg) })}</span>
+            <SolveAlg text={alg} pair={isPair(c)} puzzle={c.puzzle} />
+            <span className="muted small">{t('alg.turns', { count: countTurns(alg, c.puzzle) })}</span>
           </label>
         ))}
       </fieldset>
@@ -34,14 +35,14 @@ export function AlgChooser({ c, current }: { c: AlgCase; current: string }) {
           const result = checkAlg(c.state, text, c.goal);
           setCheck(result);
           if (result !== 'ok') return;
-          void choose(formatAlg(parseAlg(text)!));
+          void choose(formatAlg(kitOf(c.puzzle).parse(text)!));
           setText('');
         }}
       >
         <label htmlFor={`own-${c.id}`}>{t('alg.own')}</label>
         <div className="row">
           <input
-            id={`own-${c.id}`} value={text} placeholder="R U R' U'" autoComplete="off" autoCapitalize="off" spellCheck={false}
+            id={`own-${c.id}`} value={text} placeholder={c.puzzle === 'skewb' ? "R' F R F'" : "R U R' U'"} autoComplete="off" autoCapitalize="off" spellCheck={false}
             onChange={(e) => {
               setText(e.target.value);
               setCheck(null);
@@ -49,7 +50,7 @@ export function AlgChooser({ c, current }: { c: AlgCase; current: string }) {
           />
           <button type="submit" className="button">{t('alg.check')}</button>
         </div>
-        {check && <p role="status" className={check === 'ok' ? 'good' : 'bad'}>{t(`alg.result.${check}`)}</p>}
+        {check && <p role="status" className={check === 'ok' ? 'good' : 'bad'}>{t(check === 'invalid' && c.puzzle === 'skewb' ? 'alg.result.invalidSkewb' : `alg.result.${check}`)}</p>}
       </form>
     </div>
   );

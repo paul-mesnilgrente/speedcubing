@@ -2,8 +2,10 @@ import { getSet, inSlot, type AlgCase, type PairSlot, type SetId } from '../algs
 import { apply, faceOf, formatAlg, invert, parseAlg, pieceSize, simplify, SLOTS, SOLVED, stateSolvedBy, type Face, type Move, type State } from './engine.ts';
 import { CENTRE, holdWithBottom, isSolved, view, view222 } from './frame.ts';
 import { GOALS, solves, type Goal } from './goals.ts';
+import { applySkewb, firstLayer, heldBy, isSkewbSolved, parseSkewb, simplifySkewb, viewByBottom } from './skewb.ts';
 
-export type StepKind = 'cross' | 'pair' | 'eoll' | 'oll' | 'cpll' | 'pll' | 'face' | 'pbl' | 'auf';
+export type StepKind = 'cross' | 'pair' | 'eoll' | 'oll' | 'cpll' | 'pll' | 'face' | 'pbl' | 'auf'
+  | 'layer' | 'corners' | 'centre' | 'centres';
 export interface Step {
   kind: StepKind;
   moves: Move[];
@@ -340,6 +342,36 @@ export function solveOrtega(start: State, { colour, choices }: { colour: Face; c
     add(found);
   }
   return finish(state, steps, 2);
+}
+
+/** The skewb: a first layer, the corners left, the centre on top, then those on the sides. */
+export function solveSkewb(start: State, { colour, choices }: { colour: Face; choices: Choices }): Step[] {
+  if (isSkewbSolved(start)) return [];
+  const layer = firstLayer(start, colour);
+  const steps: Step[] = [];
+  // Turned to the right way from the start, so that the layer is built at the bottom.
+  const first = layer.moves.length ? [...layer.hold, ...heldBy(layer.moves, layer.hold)] : layer.hold;
+  if (layer.moves.length) steps.push({ kind: 'layer', moves: first });
+  let state = applySkewb(start, first);
+  let before = layer.moves.length ? [] : first;
+  for (const [kind, setId, goal] of [['corners', 'skewb-top', 'skewb-corners'], ['centre', 'skewb-top', 'skewb-face'], ['centres', 'skewb-sides', 'skewb-solved']] as const) {
+    if (solves(viewByBottom(state), '', goal)) continue;
+    const found = HOLDS.flatMap((y) => {
+      const turned = viewByBottom(applySkewb(state, parseSkewb(y)!));
+      return getSet(setId)!.cases.filter((c) => c.goal === goal).flatMap((c) => {
+        const alg = choices.get(c.id) ?? c.algs[0]!;
+        return solves(turned, alg, goal) ? [{ kind, setId, caseId: c.id, moves: parseSkewb(`${y} ${alg}`)! }] : [];
+      });
+    }).sort((a, b) => effort(a.moves) - effort(b.moves))[0];
+    if (!found) throw new Error('No case found');
+    state = applySkewb(state, found.moves);
+    // An algorithm can turn the puzzle over, so the first layer is brought back to the bottom for the next step.
+    const upright = goal === 'skewb-solved' ? [] : parseSkewb(holdWithBottom(state, colour))!;
+    state = applySkewb(state, upright);
+    steps.push({ ...found, moves: simplifySkewb([...before, ...found.moves, ...upright]) });
+    before = [];
+  }
+  return steps;
 }
 
 export const movesOf = (steps: { moves: Move[] }[]): Move[] => steps.flatMap((s) => s.moves);

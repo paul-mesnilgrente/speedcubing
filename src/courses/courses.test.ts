@@ -1,8 +1,10 @@
 import { globSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { getCase, getSet } from '../algs/catalog.ts';
+import { getCase, getSet, type Puzzle } from '../algs/catalog.ts';
 import { apply, faceOf, parseAlg, pieceSize, SLOTS, SOLVED } from '../cube/engine.ts';
+import { kitOf } from '../cube/kit.ts';
 import { solves } from '../cube/goals.ts';
+import { CORNER_SLOTS, holdWithHome, LAYERS } from '../cube/skewb.ts';
 import { LEVELS, ROADMAP } from '../lib/coach.ts';
 import { demoStart, getLesson, LESSONS, type Block, type Demo } from './courses.ts';
 import { solveStep, SUNE } from './method.ts';
@@ -15,7 +17,8 @@ const FIELDS: Record<Block['kind'], string[]> = {
   text: ['title', 'text'], moves: ['title', 'text'], demo: ['title', 'text'], cases: ['title'], drill: [],
   quiz: ['question', 'a', 'b', 'c', 'why'], link: ['text'],
 };
-const demos = LESSONS.flatMap((l) => l.blocks.filter((b) => b.kind === 'demo').map((d) => [`${l.id}.${d.id}`, d] as [string, Demo]));
+const demos = LESSONS.flatMap((l) => l.blocks.filter((b) => b.kind === 'demo').map((d) => [`${l.id}.${d.id}`, d, l.puzzle] as [string, Demo, Puzzle]));
+const startOf = (id: string) => demoStart(...(demos.find(([name]) => name === id)!.slice(1) as [Demo, Puzzle]));
 const demoOf = (id: string) => demos.find(([name]) => name === id)![1];
 
 describe.each(codes)('texts in %s', (code) => {
@@ -53,10 +56,10 @@ describe('lessons', () => {
 
 describe('what the lessons say about their examples', () => {
   const whites = [28, 30, 32, 34];
-  const at = (sticker: number, id: string) => faceOf(demoStart(demoOf(id)).indexOf(sticker));
+  const at = (sticker: number, id: string) => faceOf(startOf(id).indexOf(sticker));
 
-  it.each(demos)('%s ends where it should', (id, d) => {
-    const end = apply(demoStart(d), d.alg);
+  it.each(demos)('%s ends where it should', (id, d, puzzle) => {
+    const end = kitOf(puzzle).apply(demoStart(d, puzzle), d.alg);
     if (id.startsWith('white-cross') && d.after) expect(whites.every((w) => end.indexOf(w) < 9), id).toBe(true);
     else expect(end).toEqual(SOLVED);
   });
@@ -67,29 +70,29 @@ describe('what the lessons say about their examples', () => {
     expect(['side', 'bottom', 'flipped', 'flipped-top'].map((id) => {
       const d = demoOf(`white-cross.${id}`);
       const white = { 'edge-front': 28, 'edge-right': 32, 'edge-left': 30 }[d.show as 'edge-front'];
-      const slot = SLOTS[demoStart(d).indexOf(white)]!;
+      const slot = SLOTS[demoStart(d, '333').indexOf(white)]!;
       return `${faceOf(SLOTS.indexOf(slot))}${slot.pos[1]}`;
     })).toEqual(['F0', 'D-1', 'F-1', 'F1']);
   });
   it('shows edges to insert that match the front centre', () => {
     // Stickers 23 and 21: the green of the front right and front left edges.
-    expect(demoStart(demoOf('second-layer.to-right'))[19]).toBe(23);
-    expect(demoStart(demoOf('second-layer.to-left'))[19]).toBe(21);
+    expect(startOf('second-layer.to-right')[19]).toBe(23);
+    expect(startOf('second-layer.to-left')[19]).toBe(21);
   });
   it('shows the yellow edges in the shape that is named', () => {
-    const edges = (id: string) => [1, 3, 5, 7].filter((i) => faceOf(demoStart(demoOf(`yellow-cross.${id}`))[i]!) === 'U');
+    const edges = (id: string) => [1, 3, 5, 7].filter((i) => faceOf(startOf(`yellow-cross.${id}`)[i]!) === 'U');
     expect(edges('line')).toEqual([3, 5]);
     expect(edges('angle')).toEqual([1, 3]);
     expect(edges('dot')).toEqual([]);
   });
   it('keeps the good pieces where the lessons say to hold them', () => {
-    const edges = demoStart(demoOf('yellow-edges.adjacent'));
+    const edges = startOf('yellow-edges.adjacent');
     expect([1, 3, 5, 7].filter((i) => edges[i] === i)).toEqual([1, 5]);
-    const corners = demoStart(demoOf('corner-place.cycle'));
+    const corners = startOf('corner-place.cycle');
     expect([0, 2, 6, 8].filter((i) => SLOTS[corners[i]!]!.pos.join() === SLOTS[i]!.pos.join())).toEqual([8]);
   });
   it('shows the last corners as the solution finds them', () => {
-    const start = demoStart(demoOf('corner-twist.two'));
+    const start = startOf('corner-twist.two');
     expect(solveStep('corner-twist', start).map((a) => a.times).filter(Boolean)).toEqual([2, 4]);
   });
   it('finishes the yellow face of a 2x2 with the rule it gives, in three Sunes at most', () => {
@@ -120,5 +123,45 @@ describe('what the lessons say about their examples', () => {
   it('has the numbers of OLL cases it gives', () => {
     const edges = getSet('oll')!.cases.map((c) => [1, 3, 5, 7].filter((i) => pieceSize(i) === 2 && faceOf(c.state[i]!) === 'U').length);
     expect([0, 2, 4].map((n) => edges.filter((e) => e === n).length)).toEqual([8, 42, 7]);
+  });
+  it('shows the missing corner of a skewb where the titles say', () => {
+    const { apply } = kitOf('skewb');
+    // Sticker 29 is the white of the corner at the front, and each corner is named by its slot on top.
+    const place = (state: readonly number[]) => {
+      const slot = state.indexOf(29);
+      const { pos } = SLOTS[slot]!;
+      return `${pos[1] === 1 ? '' : 'low '}${pos[0] === pos[2] ? 'front' : pos[0] === 1 ? 'right' : 'left'} ${faceOf(slot)}`;
+    };
+    // Only U, F and R can be seen.
+    expect(['right', 'left', 'top', 'hidden'].map((id) => place(startOf(`skewb-layer.${id}`)))).toEqual(['right R', 'left F', 'left U', 'left L']);
+    // The rest of the layer is done, before and after.
+    const rest = LAYERS.D.filter((i) => SLOTS[i]!.pos.join() !== '1,-1,1');
+    for (const id of ['right', 'left', 'top', 'hidden']) expect(rest.every((i) => startOf(`skewb-layer.${id}`)[i] === i)).toBe(true);
+    expect(place(apply(SOLVED, "F'"))).toBe('right B');
+    for (const twisted of ["R' F R L F' L'", "L F' L' R' F R"]) {
+      const s = apply(SOLVED, twisted);
+      expect(place(s)).toMatch(/^low front [FR]$/);
+      expect(place(apply(s, "R' F R"))).not.toMatch(/low/);
+    }
+    expect(rest.every((i) => apply(SOLVED, "R' F R")[i] === i)).toBe(true);
+  });
+  it('describes the last cases of the skewb', () => {
+    const { apply } = kitOf('skewb');
+    const yellows = (id: string) => CORNER_SLOTS.filter((i) => faceOf(getCase(id)!.state[i]!) === 'U');
+    const two = yellows('skewb-corners-two').filter((i) => faceOf(i) === 'U').map((i) => SLOTS[i]!.pos);
+    expect(two.length === 2 && two[0]![0] === -two[1]![0] && two[0]![2] === -two[1]![2]).toBe(true);
+    // One side shows two of them, and none is on top.
+    expect(yellows('skewb-corners-pi').map(faceOf).sort().join('')).toMatch(/^(BBLR|BFFL|BFLL|BFRR|FFLR|BFFR)$/);
+    // The gesture twice only moves three centres: the top and two opposite ones.
+    const twice = apply(SOLVED, "R' F R F' y2 R' F R F' y2");
+    expect(SOLVED.filter((i) => twice[i] !== i)).toEqual([4, 13, 40]);
+    // At a wrong angle, one of the two cases comes back, or it is done.
+    for (const c of getSet('skewb-top')!.cases.filter((x) => x.goal === 'skewb-corners'))
+      for (const y of ['', 'y', 'y2', "y'"]) for (const alg of c.algs) {
+        const end = apply(c.state, `${y} ${alg}`);
+        expect(holdWithHome(end, LAYERS.D)).toBeDefined();
+      }
+    const wrong = getSet('skewb-centres')!.cases.map((c) => SOLVED.filter((i) => c.state[i] !== i).length);
+    expect([3, 4, 5].map((n) => wrong.filter((w) => w === n).length)).toEqual([5, 5, 6]);
   });
 });

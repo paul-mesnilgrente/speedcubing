@@ -2,9 +2,10 @@ import { Fragment, useEffect, useId, useLayoutEffect, useMemo, useRef, useState,
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router';
 import type { AlgCase, Puzzle } from '../algs/catalog.ts';
-import { groupAlg, type Group } from '../cube/groups.ts';
-import { useSettings } from '../lib/settings.ts';
+import { groupAlg, groupSkewb, type Group } from '../cube/groups.ts';
 import { Alg } from './ui.tsx';
+
+const read = (text: string, puzzle: Puzzle, pair?: boolean) => (puzzle === 'skewb' ? groupSkewb(text) : groupAlg(text, pair));
 
 const SIGNS: Partial<Record<Group['kind'], [string, string]>> = { setup: ['(', ')'], basic: ['[', ']'] };
 export const isPair = (c: AlgCase) => c.goal === 'f2l';
@@ -44,12 +45,12 @@ function useMeaning() {
  * With `explain`, each group says what it is when it is pointed at or pressed. It cannot be used inside
  * a link or a button.
  */
-export function SolveAlg({ text, pair = false, big, explain = big }: { text: string; pair?: boolean; big?: boolean; explain?: boolean }) {
-  const groups = useMemo(() => groupAlg(text, pair), [text, pair]);
+export function SolveAlg({ text, puzzle, pair = false, big, explain = big }: { text: string; puzzle: Puzzle; pair?: boolean; big?: boolean; explain?: boolean }) {
+  const groups = useMemo(() => read(text, puzzle, pair), [text, puzzle, pair]);
   if (!groups) return <Alg text={text} big={big} />;
   const blocks = groups.flatMap((group) => split(group).map((moves) => ({ group, moves })));
   const className = big ? 'alg alg-groups alg-big' : 'alg alg-groups';
-  if (explain) return <Explained key={text} blocks={blocks} pair={pair} className={className} />;
+  if (explain) return <Explained key={text} puzzle={puzzle} blocks={blocks} pair={pair} className={className} />;
   return (
     <span className={className} translate="no">
       {blocks.map(({ group, moves }, i) => (
@@ -62,11 +63,10 @@ export function SolveAlg({ text, pair = false, big, explain = big }: { text: str
 const CLOSE_DELAY = 200;
 const EDGE = 8;
 
-function Explained({ blocks, pair, className }: { blocks: { group: Group; moves: string[] }[]; pair: boolean; className: string }) {
+function Explained({ blocks, puzzle, pair, className }: { puzzle: Puzzle; blocks: { group: Group; moves: string[] }[]; pair: boolean; className: string }) {
   const { t } = useTranslation();
   const meaning = useMeaning();
   const { pathname } = useLocation();
-  const { puzzle } = useSettings();
   const lesson = readingLesson(puzzle);
   const id = useId();
   const root = useRef<HTMLSpanElement>(null);
@@ -148,9 +148,10 @@ function Explained({ blocks, pair, className }: { blocks: { group: Group; moves:
 }
 
 /** An algorithm of a lesson. Groups are only shown when it has a basic move, so that `F2` stays `F2`. */
-export function LessonAlg({ text, pair, big }: { text: string; pair?: boolean; big?: boolean }) {
-  const known = useMemo(() => groupAlg(text, pair)?.some((g) => g.kind === 'basic'), [text, pair]);
-  return known ? <SolveAlg text={text} pair={pair} big={big} explain /> : <Alg text={text} big={big} />;
+export function LessonAlg({ text, puzzle, pair, big }: { text: string; puzzle: Puzzle; pair?: boolean; big?: boolean }) {
+  const known = useMemo(() => read(text, puzzle, pair)?.some((g) => g.kind === 'basic'), [text, puzzle, pair]);
+  return known ? <SolveAlg text={text} puzzle={puzzle} pair={pair} big={big} explain /> : <Alg text={text} big={big} />;
 }
 
-export const readingLesson = (puzzle: Puzzle) => (puzzle === '222' ? '/learn/reading-2x2' : '/learn/reading');
+const LESSONS: Record<Puzzle, string> = { '333': '/learn/reading', '222': '/learn/reading-2x2', skewb: '/learn/skewb-moves' };
+export const readingLesson = (puzzle: Puzzle) => LESSONS[puzzle];

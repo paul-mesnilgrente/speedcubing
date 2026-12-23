@@ -71,7 +71,7 @@ export function CasePage() {
               </span>
             )}
           </p>
-          <SolveAlg text={alg} pair={isPair(c)} big />
+          <SolveAlg text={alg} pair={isPair(c)} puzzle={c.puzzle} big />
           <p className="muted">{t('case.setup')} <Alg text={setupFor(alg, c.puzzle)} /></p>
           {times.has(c.id) && (
             <p className="muted">{t('case.times', { usual: formatTime(times.get(c.id)), best: formatTime(best) })}</p>

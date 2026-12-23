@@ -1,6 +1,7 @@
 import { apply, faceOf, pieceSize, SLOTS, type Face, type State } from '../cube/engine.ts';
 import type { Goal } from '../cube/goals.ts';
-import type { AlgCase } from '../algs/catalog.ts';
+import type { AlgCase, Puzzle } from '../algs/catalog.ts';
+import { SkewbCornerView, SkewbNet, SkewbTopView } from './SkewbView.tsx';
 
 export type Paint = (sticker: number) => Face | 'off' | 'blank';
 
@@ -13,6 +14,9 @@ const PAINT: Record<Goal, Paint> = {
   pll: faceOf,
   '2x2-oll': (s) => (faceOf(s) === 'U' ? 'U' : 'off'),
   '2x2-solved': faceOf,
+  'skewb-corners': (s) => (faceOf(s) === 'U' && pieceSize(s) === 3 ? 'U' : pieceSize(s) === 3 ? 'off' : 'blank'),
+  'skewb-face': (s) => (faceOf(s) === 'U' ? 'U' : 'off'),
+  'skewb-solved': faceOf,
 };
 
 /** Practice colours: last layer yellow on top, green in front. */
@@ -21,6 +25,16 @@ const YELLOW_TOP: Record<Face, string> = { U: 'yellow', D: 'white', F: 'green', 
 export const WHITE_TOP: Record<Face, string> = { U: 'white', D: 'yellow', F: 'green', B: 'blue', R: 'red', L: 'orange' };
 const fill = (c: ReturnType<Paint>, colours = YELLOW_TOP) =>
   `var(--sticker-${c === 'off' || c === 'blank' ? c : colours[c]})`;
+
+/** Any puzzle, seen from above its front corner or from right above, with one row of the sides folded out. */
+export function PuzzleView({ puzzle, state, paint, view }: { puzzle: Puzzle; state: State; paint: Paint; view: 'corner' | 'top' }) {
+  if (puzzle === 'skewb') {
+    const View = view === 'top' ? SkewbTopView : SkewbCornerView;
+    return <View state={state} colour={(s) => fill(paint(s))} />;
+  }
+  const size = puzzle === '222' ? 2 : 3;
+  return view === 'top' ? <TopView state={state} paint={paint} size={size} depth={1} /> : <CornerView state={state} paint={paint} size={size} />;
+}
 
 const HALF = Math.sqrt(3) / 2;
 
@@ -83,6 +97,7 @@ const FACE_SLOT = { fr: '', fl: "y'", bl: 'y2', br: 'y' };
 /** A case as in the library, or as `state` when it is seen from another side. */
 export function CaseView({ c, state = c.state, className = '' }: { c: AlgCase; state?: State; className?: string }) {
   const paint = PAINT[c.goal];
+  if (c.puzzle === 'skewb') return <span className={`cube ${className}`}><PuzzleView puzzle={c.puzzle} state={state} paint={paint} view="top" /></span>;
   const size = c.puzzle === '222' ? 2 : 3;
   // EG and Ortega cases also depend on the bottom layer, so show it when it is not solved.
   const bottom = c.goal === '2x2-solved' && !SLOTS.every((s, i) => s.pos[1] === 1 || pieceSize(i) !== 3 || c.state[i] === i);
@@ -94,7 +109,9 @@ export function CaseView({ c, state = c.state, className = '' }: { c: AlgCase; s
 }
 
 /** All six faces laid flat, to check a scramble. */
-export function NetView({ state, size }: { state: State; size: 2 | 3 }) {
+export function NetView({ state, puzzle }: { state: State; puzzle: Puzzle }) {
+  if (puzzle === 'skewb') return <span className="cube net"><SkewbNet state={state} colour={(s) => fill(faceOf(s), WHITE_TOP)} /></span>;
+  const size = puzzle === '222' ? 2 : 3;
   const origins: Record<Face, [number, number]> = { U: [1, 0], L: [0, 1], F: [1, 1], R: [2, 1], B: [3, 1], D: [1, 2] };
   const gap = size + 0.25;
   return (

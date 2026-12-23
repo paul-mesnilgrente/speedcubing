@@ -4,6 +4,7 @@ import type { Puzzle } from '../algs/catalog.ts';
 import { faceOf, SOLVED, type Face, type State } from '../cube/engine.ts';
 import { readPaint, usedSlots, type Paint, type PaintError } from '../cube/pieces.ts';
 import { WHITE_TOP } from './CubeView.tsx';
+import { SKEWB_NET, skewbNetPoints } from './SkewbView.tsx';
 
 const ORIGINS: Record<Face, [number, number]> = { U: [1, 0], L: [0, 1], F: [1, 1], R: [2, 1], B: [3, 1], D: [1, 2] };
 
@@ -27,12 +28,13 @@ export function Painter({ puzzle, onDone, onCancel }: { puzzle: Puzzle; onDone: 
   const { t } = useTranslation();
   const size = puzzle === '222' ? 2 : 3;
   const slots = usedSlots(puzzle);
-  const blank = (): Paint => SOLVED.map((i) => (size === 3 && i % 9 === 4 ? faceOf(i) : null));
+  const blank = (): Paint => SOLVED.map((i) => (puzzle === '333' && i % 9 === 4 ? faceOf(i) : null));
   const [paint, setPaint] = useState<Paint>(blank);
   const [colour, setColour] = useState<Face>('U');
   const [problem, setProblem] = useState<{ error: PaintError; slots: number[] } | null>(null);
   const used = (f: Face) => paint.filter((c) => c === f).length;
   const gap = size + 0.25;
+  const skewb = puzzle === 'skewb';
 
   const fill = (i: number) => {
     setProblem(null);
@@ -48,10 +50,10 @@ export function Painter({ puzzle, onDone, onCancel }: { puzzle: Puzzle; onDone: 
     <div className="painter">
       <h2>{t('cube.painter.title')}</h2>
       <p className="muted">{t(`cube.painter.text.${puzzle}`)}</p>
-      <Swatches label={t('cube.painter.palette')} value={colour} onChange={setColour} left={(f) => size * size - used(f)} />
-      <svg viewBox={`-0.05 -0.05 ${gap * 4 - 0.15} ${gap * 3 - 0.15}`} className="paint-net">
+      <Swatches label={t('cube.painter.palette')} value={colour} onChange={setColour} left={(f) => (skewb ? 5 : size * size) - used(f)} />
+      <svg viewBox={skewb ? SKEWB_NET : `-0.05 -0.05 ${gap * 4 - 0.15} ${gap * 3 - 0.15}`} className="paint-net">
         {SOLVED.map((i) => {
-          const centre = size === 3 && i % 9 === 4;
+          const centre = puzzle === '333' && i % 9 === 4;
           if (!centre && !slots.includes(i)) return null;
           const face = faceOf(i);
           const k = size === 3 ? 1 : 0.5;
@@ -66,8 +68,9 @@ export function Painter({ puzzle, onDone, onCancel }: { puzzle: Puzzle; onDone: 
             face: t(`cube.painter.faces.${face}`), n: slots.filter((s) => faceOf(s) === face).indexOf(i) + 1,
             colour: c ? t(`cube.colours.${WHITE_TOP[c]}`) : t('cube.painter.blank'),
           });
+          const Shape = skewb ? 'polygon' : 'rect';
           return (
-            <rect key={i} {...shape} role="button" tabIndex={0} aria-label={name}
+            <Shape key={i} {...(skewb ? { points: skewbNetPoints(i), fill: shape.fill } : shape)} role="button" tabIndex={0} aria-label={name}
               className={problem?.slots.includes(i) ? 'sticker is-wrong' : 'sticker'}
               onClick={() => fill(i)}
               onKeyDown={(e) => {

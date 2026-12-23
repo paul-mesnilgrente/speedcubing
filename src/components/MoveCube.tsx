@@ -2,8 +2,9 @@ import type { TwistyPlayer } from 'cubing/twisty';
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Puzzle } from '../algs/catalog.ts';
-import { formatMove, invert, parseAlg, simplify } from '../cube/engine.ts';
-import { createPlayer, VIEW } from '../lib/twisty.ts';
+import { formatMove, invert } from '../cube/engine.ts';
+import { kitOf } from '../cube/kit.ts';
+import { createPlayer, viewOf } from '../lib/twisty.ts';
 
 export interface MoveCubeHandle {
   /** Does one more move, after those already waiting. */
@@ -26,11 +27,11 @@ const TEMPO = 0.8;
 const RESET_MS = 1200;
 
 /** Turns the view back to the front, unless it is already there. */
-async function faceFront(player: TwistyPlayer, stopped: () => boolean): Promise<void> {
+async function faceFront(player: TwistyPlayer, view: ReturnType<typeof viewOf>, stopped: () => boolean): Promise<void> {
   const { latitude, longitude } = await player.experimentalModel.twistySceneModel.orbitCoordinates.get();
-  const up = VIEW.latitude - latitude;
+  const up = view.latitude - latitude;
   // The short way round.
-  const round = ((VIEW.longitude - longitude + 540) % 360) - 180;
+  const round = ((view.longitude - longitude + 540) % 360) - 180;
   const far = Math.max(Math.abs(up), Math.abs(round));
   if (far < 0.5) return;
   const ms = 200 + 2 * far;
@@ -57,6 +58,8 @@ export default function MoveCube({ puzzle, onMove, onChange, ref }: {
   const [failed, setFailed] = useState(false);
   const state = useRef<State>({ player: null, waiting: [], done: [], running: false });
 
+  const kit = kitOf(puzzle);
+  const left = (done: string[]) => kit.simplify(kit.parse(done.join(' '))!);
   const run = async () => {
     const s = state.current;
     const { player } = s;
@@ -67,17 +70,17 @@ export default function MoveCube({ puzzle, onMove, onChange, ref }: {
     while (s.waiting.length) {
       const step = s.waiting.shift()!;
       if (step === 'reset') {
-        const back = invert(simplify(parseAlg(s.done.join(' '))!)).map((m) => ({ move: formatMove(m), undo: true }));
+        const back = invert(left(s.done)).map((m) => ({ move: formatMove(m), undo: true }));
         s.waiting.unshift(...back);
         undoTempo = Math.max(2, (500 * back.length) / RESET_MS);
         continue;
       }
-      await faceFront(player, stopped);
+      await faceFront(player, viewOf(puzzle), stopped);
       if (stopped()) return;
       onMove(step.undo ? null : step.move);
       // Catches up when buttons are pressed faster than the cube turns.
       player.tempoScale = step.undo ? undoTempo : TEMPO * (s.waiting.length + 1);
-      player.experimentalAddMove(step.move);
+      player.experimentalAddMove(kit.toPlayer(step.move));
       const { alg, catchUpMove } = player.experimentalModel;
       await alg.get();
       while ((await catchUpMove.get()).move !== null) {
@@ -86,7 +89,7 @@ export default function MoveCube({ puzzle, onMove, onChange, ref }: {
       }
       s.done.push(step.move);
     }
-    if (!simplify(parseAlg(s.done.join(' '))!).length) {
+    if (!left(s.done).length) {
       s.done = [];
       player.alg = '';
     }

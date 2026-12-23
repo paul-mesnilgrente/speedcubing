@@ -8,7 +8,8 @@ import { NetView } from '../components/CubeView.tsx';
 import { SessionBar } from '../components/SessionBar.tsx';
 import { TimerPad } from '../components/TimerPad.tsx';
 import { Alg } from '../components/ui.tsx';
-import { apply, SOLVED } from '../cube/engine.ts';
+import { SOLVED } from '../cube/engine.ts';
+import { kitOf } from '../cube/kit.ts';
 import { db, ensureSession, newId, solvesOfSession, type Solve } from '../lib/db.ts';
 import { nextScramble } from '../lib/scramble.ts';
 import { useSettings } from '../lib/settings.ts';
@@ -23,6 +24,7 @@ export function TimerPage() {
 function SolveTimer({ puzzle }: { puzzle: Puzzle }) {
   const { t } = useTranslation();
   const { inspection, session } = useSettings();
+  const kit = kitOf(puzzle);
   const sessionId = session[puzzle];
   const solves = useLiveQuery(() => solvesOfSession(sessionId), [sessionId]);
   const [scramble, setScramble] = useState<string | null>(null);
@@ -89,7 +91,7 @@ function SolveTimer({ puzzle }: { puzzle: Puzzle }) {
             </tbody>
           </table>
         </div>
-        {scramble && <div className="panel net-panel"><NetView state={apply(SOLVED, scramble)} size={puzzle === '222' ? 2 : 3} /></div>}
+        {scramble && <div className="panel net-panel"><NetView state={kit.apply(SOLVED, kit.readScramble(scramble)!)} puzzle={puzzle} /></div>}
         {solves && solves.length > 0 && <SolveList solves={solves} />}
       </aside>
     </div>

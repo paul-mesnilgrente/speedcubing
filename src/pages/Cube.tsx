@@ -6,11 +6,12 @@ import { getCase, PUZZLES, type Puzzle } from '../algs/catalog.ts';
 import { WHITE_TOP } from '../components/CubeView.tsx';
 import { Painter, Swatches } from '../components/Painter.tsx';
 import type { ReplayHandle } from '../components/Replay.tsx';
+import { readingLesson } from '../components/SolveAlg.tsx';
 import { Segmented, useCaseName } from '../components/ui.tsx';
 import { analyse } from '../cube/analyse.ts';
-import { apply, formatAlg, formatMove, parseAlg, SOLVED, type Face, type Move, type State } from '../cube/engine.ts';
-import { isSolved } from '../cube/frame.ts';
-import { movesOf, solveCfop, solveOrtega, turnsIn, type Step, type StepKind } from '../cube/method.ts';
+import { formatAlg, formatMove, SOLVED, type Face, type Move, type State } from '../cube/engine.ts';
+import { kitOf } from '../cube/kit.ts';
+import { movesOf, solveCfop, solveOrtega, solveSkewb, turnsIn, type Step, type StepKind } from '../cube/method.ts';
 import { scrambleTo, shortSolution } from '../cube/shortest.ts';
 import { db, type Solve } from '../lib/db.ts';
 import { nextScramble } from '../lib/scramble.ts';
@@ -30,11 +31,9 @@ interface Start {
 
 const NOTHING: Start = { scramble: '', moves: '', solve: null };
 
-/** A 2x2 has no middle layers, so moves that need one are refused. */
-const read = (text: string, puzzle: Puzzle): Move[] | null => {
-  const moves = parseAlg(text);
-  return moves && puzzle === '222' && moves.some((m) => !'UDLRFBxyz'.includes(m.family)) ? null : moves;
-};
+/** The user's own moves are written as in algorithms, which only makes a difference on a skewb. */
+const readOwn = (text: string, puzzle: Puzzle): Move[] | null =>
+  puzzle === 'skewb' ? kitOf(puzzle).parse(text) : kitOf(puzzle).readScramble(text);
 
 /** Opens a solve of the timer (?solve=), a scramble (?cube=&scramble=&moves=), or a random scramble. */
 export function CubePage() {
@@ -64,10 +63,10 @@ export function CubePage() {
 function Workshop({ puzzle, start }: { puzzle: Puzzle; start: Start }) {
   const { t } = useTranslation();
   const [, setParams] = useSearchParams();
-  const size = puzzle === '222' ? 2 : 3;
-  const [scramble, setScramble] = useState(() => (read(start.scramble, puzzle) ? start.scramble : ''));
+  const kit = kitOf(puzzle);
+  const [scramble, setScramble] = useState(() => (kit.readScramble(start.scramble) ? start.scramble : ''));
   const [text, setText] = useState(start.scramble);
-  const [bad, setBad] = useState(Boolean(start.scramble) && !read(start.scramble, puzzle));
+  const [bad, setBad] = useState(Boolean(start.scramble) && !kit.readScramble(start.scramble));
   const [failed, setFailed] = useState(false);
   const [painting, setPainting] = useState(false);
   const [solve, setSolve] = useState(start.solve);
@@ -79,7 +78,7 @@ function Workshop({ puzzle, start }: { puzzle: Puzzle; start: Start }) {
   const player = useRef<ReplayHandle>(null);
   const request = useRef(0);
 
-  const state = useMemo(() => apply(SOLVED, read(scramble, puzzle) ?? []), [scramble, puzzle]);
+  const state = useMemo(() => kit.apply(SOLVED, kit.readScramble(scramble) ?? []), [scramble, kit]);
   const change = useCallback((next: string) => {
     request.current++;
     setScramble(next);
@@ -107,8 +106,8 @@ function Workshop({ puzzle, start }: { puzzle: Puzzle; start: Start }) {
     else if (scramble) setParams({ cube: puzzle, scramble, ...(own && { moves: own }) }, { replace: true });
   }, [solve, scramble, own, puzzle, setParams]);
 
-  const ownMoves = useMemo(() => read(own, puzzle), [own, puzzle]);
-  const replayed = useMemo(() => analyse(state, ownMoves ?? [], size), [state, ownMoves, size]);
+  const ownMoves = useMemo(() => readOwn(own, puzzle), [own, puzzle]);
+  const replayed = useMemo(() => analyse(state, ownMoves ?? [], puzzle), [state, ownMoves, puzzle]);
   const steps: Shown[] = mode === 'own'
     ? [...replayed.steps, ...(replayed.rest.length ? [{ kind: 'rest' as const, moves: replayed.rest }] : [])]
     : (solution ?? []);
@@ -117,12 +116,12 @@ function Workshop({ puzzle, start }: { puzzle: Puzzle; start: Start }) {
   const writeOwn = (next: string) => {
     setOwn(next);
     setTyped(true);
-    if (solve && read(next, puzzle)) void db.solves.update(solve.id, { solution: next });
+    if (solve && readOwn(next, puzzle)) void db.solves.update(solve.id, { solution: next });
   };
   const submit = () => {
-    const wanted = read(text, puzzle);
+    const wanted = kit.readScramble(text);
     if (!wanted?.length) setBad(true);
-    else change(formatAlg(wanted));
+    else change(kit.writeScramble(wanted));
   };
 
   return (
@@ -190,7 +189,7 @@ function Finder({ mode, state, puzzle, ready, onFound }: {
   const [looks, setLooks] = useState<'four' | 'two'>(startStage['333'] === 'oll' ? 'two' : 'four');
   const [status, setStatus] = useState<'searching' | 'found' | 'failed'>('searching');
   const [tries, setTries] = useState(0);
-  const solved = isSolved(state, puzzle === '222' ? 2 : 3);
+  const solved = kitOf(puzzle).isSolved(state);
 
   useEffect(() => {
     onFound(null);
@@ -198,7 +197,7 @@ function Finder({ mode, state, puzzle, ready, onFound }: {
     if (!ready || !choices) return;
     let stop = false;
     const find = async (): Promise<Shown[]> => {
-      if (mode === 'method') return puzzle === '222' ? solveOrtega(state, { colour, choices }) : solveCfop(state, { colour, lastLayer: looks, choices });
+      if (mode === 'method') return puzzle === 'skewb' ? solveSkewb(state, { colour, choices }) : puzzle === '222' ? solveOrtega(state, { colour, choices }) : solveCfop(state, { colour, lastLayer: looks, choices });
       const moves = await shortSolution(state, puzzle);
       return moves.length ? [{ kind: 'all', moves }] : [];
     };
@@ -222,6 +221,7 @@ function Finder({ mode, state, puzzle, ready, onFound }: {
   return (
     <>
       <p className="muted small">{t(mode === 'method' ? `cube.methodText.${puzzle}` : `cube.shortText.${puzzle}`)}</p>
+      {puzzle === 'skewb' && <SkewbLetters />}
       {mode === 'method' && (
         <div className="filters">
           <div className="field"><span>{t(`cube.firstColour.${puzzle}`)}</span>
@@ -246,9 +246,16 @@ function Finder({ mode, state, puzzle, ready, onFound }: {
   );
 }
 
+/** Solutions of a skewb are not written with the letters of scrambles. */
+function SkewbLetters() {
+  const { t } = useTranslation();
+  return <p className="muted small">{t('cube.skewbLetters')} <Link to={readingLesson('skewb')}>{t('read.more')}</Link></p>;
+}
+
 const KEYS: Record<Puzzle, string[]> = {
   '333': ['U', 'R', 'F', 'D', 'L', 'B', 'u', 'r', 'f', 'd', 'l', 'b', 'M', 'E', 'S', 'x', 'y', 'z'],
   '222': ['U', 'R', 'F', 'D', 'L', 'B', 'x', 'y', 'z'],
+  skewb: ['F', 'R', 'B', 'L', 'f', 'r', 'b', 'l', 'x', 'y', 'z'],
 };
 
 function OwnMoves({ text, puzzle, valid, solved, solve, onChange }: {
@@ -260,7 +267,7 @@ function OwnMoves({ text, puzzle, valid, solved, solve, onChange }: {
   onChange: (text: string) => void;
 }) {
   const { t } = useTranslation();
-  const moves = valid ? parseAlg(text)! : null;
+  const moves = valid ? kitOf(puzzle).parse(text)! : null;
   const last = moves?.at(-1);
   const replaceLast = (...next: Move[]) => moves && onChange(formatAlg([...moves.slice(0, -1), ...next]));
   /** A second press goes back to the plain move. */
@@ -269,13 +276,14 @@ function OwnMoves({ text, puzzle, valid, solved, solve, onChange }: {
     <div className="own">
       <label htmlFor="own-moves" className="h2">{t('cube.ownLabel')}</label>
       <p className="muted small">{t('cube.ownHelp')}</p>
+      {puzzle === 'skewb' && <SkewbLetters />}
       <textarea id="own-moves" rows={3} value={text} onChange={(e) => onChange(e.target.value)} autoCapitalize="off" autoComplete="off" spellCheck={false} translate="no" />
       <div className={`keypad keypad-${puzzle}`} role="group" aria-label={t('cube.keypad')} translate="no">
         {KEYS[puzzle].map((k) => (
           <button key={k} type="button" className="button" disabled={!moves} onClick={() => moves && onChange(formatAlg([...moves, { family: k, amount: 1 }]))}>{k}</button>
         ))}
         <button type="button" className="button" disabled={!last} onClick={() => turn(3)}>&prime;</button>
-        <button type="button" className="button" disabled={!last} onClick={() => turn(2)}>2</button>
+        <button type="button" className="button" disabled={!last || (puzzle === 'skewb' && !'xyz'.includes(last.family))} onClick={() => turn(2)}>2</button>
         <button type="button" className="button" disabled={!last} onClick={() => replaceLast()} aria-label={t('cube.erase')} title={t('cube.erase')}><Delete size={18} aria-hidden="true" /></button>
       </div>
       <div role="status">

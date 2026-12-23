@@ -1,4 +1,5 @@
 import 'fake-indexeddb/auto';
+import { useSettings, withNewPuzzles } from './settings.ts';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { advise, casesOfStage, planDay, ROADMAP, recentTimes, weakCases } from './coach.ts';
 import { parseCsTimer, toCsTimer } from './cstimer.ts';
@@ -142,13 +143,14 @@ describe('storage', () => {
     session1: [[[0, 12_345], "R U R'", '', 1_700_000_000], [[2000, 9000], 'F', 'oops', 1_700_000_100], [[-1, 8000], 'B', '', 1_700_000_200]],
     session2: [[[0, 3000], 'R U', '', 1_700_000_300]],
     session3: [[[0, 60_000], 'Rw', '', 1_700_000_400]],
-    session4: [],
-    properties: { sessionData: JSON.stringify({ 1: { name: 'Main', opt: {} }, 2: { name: 2, opt: { scrType: '222so' } }, 3: { name: 'Big', opt: { scrType: '555wca' } } }) },
+    session4: [[[0, 7000], "R U' L B", '', 1_700_000_500]],
+    session5: [],
+    properties: { sessionData: JSON.stringify({ 1: { name: 'Main', opt: {} }, 2: { name: 2, opt: { scrType: '222so' } }, 4: { name: 'Skewb', opt: { scrType: 'skbso' } }, 3: { name: 'Big', opt: { scrType: '555wca' } } }) },
   });
   it('imports csTimer', async () => {
     const { sessions, solves, skipped } = parseCsTimer(file);
-    expect(sessions.map((s) => [s.name, s.puzzle])).toEqual([['csTimer Main', '333'], ['csTimer 2', '222']]);
-    expect(solves.map(finalTime)).toEqual([12_340, 11_000, Infinity, 3000]);
+    expect(sessions.map((s) => [s.name, s.puzzle])).toEqual([['csTimer Main', '333'], ['csTimer 2', '222'], ['csTimer Skewb', 'skewb']]);
+    expect(solves.map(finalTime)).toEqual([12_340, 11_000, Infinity, 3000, 7000]);
     expect(solves[1]).toMatchObject({ comment: 'oops', at: 1_700_000_100_000 });
     expect(skipped).toEqual(['Big']);
     expect(parseCsTimer(file).solves.map((s) => s.id)).toEqual(solves.map((s) => s.id));
@@ -161,4 +163,15 @@ describe('storage', () => {
       first.solves.map(({ ms, penalty, puzzle, scramble, at }) => ({ ms, penalty, puzzle, scramble, at })),
     );
   });
+});
+
+it('gives a puzzle added since the last visit its starting settings', () => {
+  const start = useSettings.getInitialState();
+  const saved = { puzzle: '222', startStage: { '333': 'oll', '222': null }, goal: { '333': 15, '222': null }, session: { '333': 'mine', '222': 'main-222' } };
+  const now = withNewPuzzles(JSON.parse(JSON.stringify(saved)), start);
+  expect(now.session).toEqual({ '333': 'mine', '222': 'main-222', skewb: 'main-skewb' });
+  expect(now.startStage).toEqual({ '333': 'oll', '222': null, skewb: null });
+  expect(now.goal.skewb).toBeNull();
+  expect(now.puzzle).toBe('222');
+  expect(withNewPuzzles(undefined, start)).toEqual(start);
 });

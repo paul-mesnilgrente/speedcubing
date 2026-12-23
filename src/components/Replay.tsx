@@ -2,6 +2,7 @@ import type { TwistyPlayer } from 'cubing/twisty';
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Puzzle } from '../algs/catalog.ts';
+import { kitOf } from '../cube/kit.ts';
 import { createPlayer } from '../lib/twisty.ts';
 
 export interface ReplayHandle {
@@ -11,6 +12,7 @@ export interface ReplayHandle {
 
 /** 3D cube that plays moves from any position, and tells which move it is at. */
 export default function Replay({ setup, alg, puzzle, atEnd, onMove, ref }: {
+  /** In the notation of scrambles. */
   setup: string;
   alg: string;
   puzzle: Puzzle;
@@ -46,10 +48,10 @@ export default function Replay({ setup, alg, puzzle, atEnd, onMove, ref }: {
     if (!player) return;
     player.pause();
     player.experimentalSetupAlg = setup;
-    player.alg = alg;
+    player.alg = kitOf(puzzle).toPlayer(alg);
     if (atEnd) player.jumpToEnd();
     else player.jumpToStart();
-  }, [player, setup, alg, atEnd]);
+  }, [player, puzzle, setup, alg, atEnd]);
 
   useEffect(() => {
     if (!player) return;

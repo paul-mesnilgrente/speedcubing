@@ -1,0 +1,6 @@
+[
+  {"id":"skewb-solved-cycle-ccw","name":"skewb-cycle-ccw","group":"skewb-three","algs":["x R' F R F' y2 R' F R F'","x F R' F' R y2 F R' F' R","x y F' L F L' y2 F' L F L'","x y L F' L' F y2 L F' L' F"]},
+  {"id":"skewb-solved-neighbours","name":"skewb-neighbours","group":"skewb-swaps","algs":["x R' F R F' y2 R' F R F' z2 R' F R F' y2 R' F R F'","x F R' F' R y2 F R' F' R z2 F R' F' R y2 F R' F' R","z' F' L F L' y2 F' L F L' x2 F' L F L' y2 F' L F L'","z' L F' L' F y2 L F' L' F x2 L F' L' F y2 L F' L' F"]},
+  {"id":"skewb-solved-cycle-cw","name":"skewb-cycle-cw","group":"skewb-three","algs":["x' R' F R F' y2 R' F R F'","x' F R' F' R y2 F R' F' R","x' y F' L F L' y2 F' L F L'","x' y L F' L' F y2 L F' L' F"]},
+  {"id":"skewb-solved-opposite","name":"skewb-opposite","group":"skewb-swaps","algs":["F R' F' R y2 R' F R F' y2 F R' F' R","R' F R F' y2 F R' F' R y2 R' F R F'","F' L F L' y2 L F' L' F y R' F R F'","F' L F L' y2 L F' L' F y2 F' L F L'"]}
+]

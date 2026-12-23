@@ -931,5 +931,252 @@
     "timer": {
       "text": "Practise on scrambles"
     }
+  },
+  "the-skewb": {
+    "title": "Meet the skewb",
+    "summary": "A cube that turns around its corners.",
+    "pieces": {
+      "title": "Eight corners and six centres",
+      "text": "The skewb is shaped like a cube, but it has **no edges**: only eight corners with three colours and six diamond-shaped centres.\n\nThe colours are laid out as on a 3x3: white opposite yellow, green opposite blue, red opposite orange."
+    },
+    "turns": {
+      "title": "Every move turns one half",
+      "text": "You do not turn a face, but **half of the skewb around a corner**. That corner spins in place, and three corners and three centres move with it.\n\nThree times the same move takes you back to the start. So there are no half turns: only one way or the other."
+    },
+    "centres": {
+      "title": "Centres move",
+      "text": "On a 3x3, the centre tells you the colour of the face. Here it moves like any other piece. It is **the corners** already in place that tell you which colour goes where."
+    },
+    "plan": {
+      "title": "The plan",
+      "text": "1. One layer: a centre and its four corners.\n2. The four corners on top.\n3. The centre on top.\n4. The centres on the sides.\n\nAfter the first layer, all you need is **one gesture of four moves**, repeated from several angles."
+    },
+    "check": {
+      "question": "How many times do you do the same move to get back to the start?",
+      "a": "Twice",
+      "b": "Three times",
+      "c": "Four times",
+      "why": "You turn around a corner, and a corner has three sides."
+    }
+  },
+  "skewb-moves": {
+    "title": "Hold the skewb and read the moves",
+    "summary": "A corner towards you, four letters and one gesture.",
+    "hold": {
+      "title": "A corner towards you",
+      "text": "Hold the skewb with a face on top and **a corner pointing at you**, not a face. That is how the pictures and the 3D cube of this site show it."
+    },
+    "letters": {
+      "title": "Four letters for the top corners",
+      "text": "- `F`: the corner in front of you.\n- `R`: the corner on the right.\n- `L`: the corner on the left.\n- `B`: the corner at the back.\n\nThe letter alone turns clockwise as you look at that corner, the apostrophe turns the other way. `y` turns the whole skewb by a quarter, like `U` on a cube. `x` and `z` tip it over, as on a 3x3, where the green face of the pictures is the front, on your left.\n\nThe small letters `f` `r` `l` `b` are the bottom corners, right below."
+    },
+    "try": {
+      "title": "Try each move",
+      "text": "Press a move to see it, and do it on your skewb at the same time."
+    },
+    "sledgehammer": {
+      "title": "The gesture to know: the sledgehammer",
+      "text": "Four moves, with the right and front corners. The rest of the method is built on it. Repeat it until you no longer think about it."
+    },
+    "hedgeslammer": {
+      "title": "Its opposite: the hedgeslammer",
+      "text": "The same moves undone, in reverse order. You can do without it at first."
+    },
+    "signs": {
+      "title": "Brackets to read faster",
+      "text": "In algorithms, these gestures are written **between brackets [ ]**, and turns of the whole skewb are in grey. So an algorithm reads as “a gesture, I turn it, a gesture”. Point at a bracket, or tap it, to see its name."
+    },
+    "scrambles": {
+      "title": "Mind the scrambles",
+      "text": "The scrambles of the timer follow the notation of competitions, which is **different**. You hold the skewb with the green face in front and white on top, and the letters are other corners:\n\n- `U`: top, back left.\n- `R`: bottom, back right.\n- `L`: bottom, front left.\n- `B`: bottom, back left.\n\nThe top front right corner never moves. Next to the timer, a flat drawing lets you check your scramble."
+    },
+    "check": {
+      "question": "In an algorithm, which corner turns with `F`?",
+      "a": "The top corner in front of you",
+      "b": "The bottom right corner",
+      "c": "The whole front face",
+      "why": "In algorithms, capital letters are the four top corners."
+    }
+  },
+  "skewb-layer": {
+    "title": "The first layer",
+    "summary": "A centre and its four corners, without formulas.",
+    "idea": {
+      "title": "What you want",
+      "text": "Bring the four white corners around the white centre. The colours of the sides must match too: on each side, **both corners have the same colour**.\n\nThe centres of the sides do not matter for now."
+    },
+    "start": {
+      "title": "Start freely",
+      "text": "1. Put a first white corner next to the white centre.\n2. Look for the corner that shares a colour with it and bring it alongside.\n3. Go on with the third one.\n\nTake your time and watch what each move displaces: the whole layer seldom needs more than six moves."
+    },
+    "last": {
+      "title": "The last corner",
+      "text": "Put white at the bottom and **turn the empty place towards you**. The missing corner is then on top, on the right or on the left, once it is out of the bottom."
+    },
+    "right": {
+      "title": "On the right, white on the side you see",
+      "text": "Move the right away, bring the corner down, put the right back."
+    },
+    "left": {
+      "title": "On the left, white on the side you see",
+      "text": "The same in a mirror."
+    },
+    "top": {
+      "title": "White on top, on the left",
+      "text": "A first move takes it to the right, and you are back to the case you know. On the right, do the same in a mirror."
+    },
+    "hidden": {
+      "title": "White hidden behind, on the left",
+      "text": "One move is enough. On the right, it is `F`."
+    },
+    "stuck": {
+      "title": "Already at the bottom, but twisted",
+      "text": "Do `R' F R` to take it out, then look at where it went and which way white faces."
+    },
+    "check": {
+      "question": "When is the first layer done?",
+      "a": "When the face is all white",
+      "b": "When white is done and the side centres are right",
+      "c": "When white is done and the corners match on each side",
+      "why": "A white face is not enough: the corners have to go together too. The side centres come last."
+    }
+  },
+  "skewb-corners": {
+    "title": "The top corners",
+    "summary": "Two cases, one gesture.",
+    "look": {
+      "title": "Look at the yellow stickers of the corners",
+      "text": "Hold the white layer at the bottom. The top corners are already in their places, they only need twisting. Ignore the centres.\n\n- **Four yellows on top**: already done.\n- **Two yellows on top**, in opposite corners.\n- **No yellow on top**: this is Pi. One side shows two of them."
+    },
+    "cases": {
+      "title": "The two cases"
+    },
+    "angle": {
+      "title": "The right angle",
+      "text": "In the pictures, **the corner at the bottom is the one that points at you**. Turn the whole skewb until you see the same, then do the algorithm.\n\nIf you get the angle wrong, no harm done: the white layer stays solved, and you land on one of these two cases again."
+    },
+    "check": {
+      "question": "What do you look at in this step?",
+      "a": "The centre on top",
+      "b": "The yellow stickers of the corners",
+      "c": "The centres of the sides",
+      "why": "The centres will move again. Only the corners matter here."
+    },
+    "train": {
+      "text": "Practise these cases"
+    }
+  },
+  "skewb-centres": {
+    "title": "The centres",
+    "summary": "The same gesture, twice, to finish.",
+    "idea": {
+      "title": "The gesture, half a turn, the gesture",
+      "text": "All the corners are done. Do the sledgehammer, turn the whole skewb halfway round, and do it again: the corners come back, and **three centres have changed places**, the one on top and those of two opposite sides."
+    },
+    "top": {
+      "title": "First the centre on top"
+    },
+    "place": {
+      "title": "Where to put the yellow centre",
+      "text": "If it is not on top already, it is on a side. Turn the skewb to have it as in the picture, then do the algorithm: it goes up to its place."
+    },
+    "sides": {
+      "title": "Then the centres of the sides"
+    },
+    "tip": {
+      "title": "Tip it over, then do the same thing",
+      "text": "When three centres go round, tip the skewb with `x` or `x'`: one of them comes on top, and you do exactly the algorithm you just learned. When two pairs of neighbours are swapped, you need it twice."
+    },
+    "done": {
+      "title": "You can solve the skewb",
+      "text": "One gesture, two corner cases and five centre cases: that is all. Do some timed solves, then come back to learn how to merge the steps."
+    },
+    "check": {
+      "question": "What does the gesture change when done twice, with half a turn in between?",
+      "a": "Three centres, and nothing else",
+      "b": "Four corners",
+      "c": "The whole first layer",
+      "why": "The corners come back to their places: that is what makes it so useful at the end."
+    },
+    "timer": {
+      "text": "Go to the timer"
+    }
+  },
+  "skewb-face": {
+    "title": "Top corners and centre together",
+    "summary": "Ten cases to skip a step.",
+    "idea": {
+      "title": "Two steps in one",
+      "text": "You do the corners, then the centre on top. By looking at **where the yellow centre is** before you start, you can do both at once. There are ten cases: five places for the centre, for each of the two corner shapes."
+    },
+    "easy": {
+      "title": "The shortest first"
+    },
+    "learn": {
+      "title": "How to learn them",
+      "text": "The algorithms are made of the same gestures, with the right hand and the left hand. Learn one or two a day. For a case you do not know yet, go on in two steps."
+    },
+    "check": {
+      "question": "What do you look at besides the corner shape?",
+      "a": "Where the yellow centre is",
+      "b": "The colours of the side centres",
+      "c": "The bottom layer",
+      "why": "The shape and the place of the yellow centre are enough to recognise the case."
+    },
+    "train": {
+      "text": "Learn these cases"
+    }
+  },
+  "skewb-all-centres": {
+    "title": "All the centres at once",
+    "summary": "Sixteen cases to finish in one algorithm.",
+    "idea": {
+      "title": "When the corners are done",
+      "text": "Only five centres are left to place. Instead of starting with the one on top, you can solve them all in one algorithm. There are sixteen cases, and you already know four of them."
+    },
+    "read": {
+      "title": "Read a case",
+      "text": "The corners tell you the colour of each side. Count the centres that are out of place:\n\n- **Three**: they go round.\n- **Four**: these are two swaps.\n- **Five**: they all go round."
+    },
+    "order": {
+      "title": "In what order",
+      "text": "Start with the cases of three centres, then the swaps. The cases of five centres come last."
+    },
+    "check": {
+      "question": "Only two centres seem to be swapped. What is going on?",
+      "a": "It is a rare case",
+      "b": "You have to start again",
+      "c": "It is impossible: look again",
+      "why": "A swap never comes alone. There is a second one somewhere."
+    },
+    "train": {
+      "text": "Learn these cases"
+    }
+  },
+  "skewb-beyond": {
+    "title": "Going faster",
+    "summary": "Where to save time once you know the method.",
+    "layer": {
+      "title": "Plan the whole layer",
+      "text": "The first layer usually needs four to six moves. With practice, you can plan all of it during the 15 seconds of inspection, then do it without looking."
+    },
+    "colour": {
+      "title": "Choose your colour",
+      "text": "Any colour can be the first layer. Spot the one whose corners already go together."
+    },
+    "gesture": {
+      "title": "A light gesture",
+      "text": "The gesture comes back several times per solve. Do it without forcing and without changing your grip: being regular matters more than being fast."
+    },
+    "next": {
+      "title": "What next?",
+      "text": "The advanced method solves everything left after the first layer in a single algorithm. It has 120 cases when the corners are left, and the sixteen centre cases you have already met. Take one group at a time: each one shares the same corner shape and the same kind of swap."
+    },
+    "advanced": {
+      "text": "See the advanced cases"
+    },
+    "cube": {
+      "text": "Study a solve in 3D"
+    }
   }
 }

@@ -2,6 +2,7 @@ import type { TwistyPlayer, TwistyPlayerConfig } from 'cubing/twisty';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { setupFor, type Puzzle } from '../algs/catalog.ts';
+import { kitOf } from '../cube/kit.ts';
 import { createPlayer } from '../lib/twisty.ts';
 
 /** 3D cube that plays an algorithm, by default on the case it solves. It waits at the start for the play button. */
@@ -22,10 +23,11 @@ export default function Player({ alg, puzzle, scramble, setup, mask }: {
   useEffect(() => {
     let stop = false;
     let player: TwistyPlayer | undefined;
+    const { toPlayer } = kitOf(puzzle);
     createPlayer(puzzle, {
       // z2 puts yellow on top, like the pictures.
-      experimentalSetupAlg: scramble ?? `z2 ${setup ?? setupFor(alg, puzzle)}`,
-      alg,
+      experimentalSetupAlg: scramble ?? `z2 ${toPlayer(setup ?? setupFor(alg, puzzle))}`,
+      alg: toPlayer(alg),
       ...(mask && { experimentalStickeringMaskOrbits: mask }),
     })
       .then((created) => {

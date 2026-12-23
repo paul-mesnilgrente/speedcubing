@@ -6,8 +6,9 @@ import { getCase, type Puzzle } from '../algs/catalog.ts';
 import { demoStart, shownPiece, showsSticker, type Block, type Demo, type Show, type Shown } from '../courses/courses.ts';
 import { actionsToAlg, drillSetup, solveStep, STEPS, type StepId } from '../courses/method.ts';
 import { apply, faceOf, formatAlg, invert, SOLVED, type State } from '../cube/engine.ts';
+import { kitOf } from '../cube/kit.ts';
 import { algFor, useChoices } from '../lib/useData.ts';
-import { CaseView, CornerView, TopView } from './CubeView.tsx';
+import { CaseView, PuzzleView } from './CubeView.tsx';
 import type { MoveCubeHandle } from './MoveCube.tsx';
 import { isPair, LessonAlg, SolveAlg } from './SolveAlg.tsx';
 import { Alg, useCaseName } from './ui.tsx';
@@ -25,6 +26,7 @@ const FACELETS: Record<Shown, ('regular' | 'ignored')[]> = {
   off: ['ignored', 'ignored', 'ignored'],
 };
 function playerMask(show: Show, puzzle: Puzzle): ComponentProps<typeof Player>['mask'] {
+  if (puzzle === 'skewb') return undefined;
   const pieces = (names: string[]) => ({ pieces: names.map((n) => ({ facelets: FACELETS[shownPiece(show, flip(n))] })) });
   if (puzzle === '222') return { orbits: { CORNERS: pieces(CORNERS) } };
   return {
@@ -67,11 +69,10 @@ export function CourseBlock({ block, puzzle, text }: { block: Block; puzzle: Puz
 }
 
 function Picture({ state, show, puzzle, view }: { state: State; show: Show; puzzle: Puzzle; view: 'corner' | 'top' }) {
-  const size = puzzle === '222' ? 2 : 3;
   const paint = (s: number) => (showsSticker(show, s) ? faceOf(s) : 'off');
   return (
     <span className="cube">
-      {view === 'top' ? <TopView state={state} paint={paint} size={size} depth={1} /> : <CornerView state={state} paint={paint} size={size} />}
+      <PuzzleView puzzle={puzzle} state={state} paint={paint} view={view} />
     </span>
   );
 }
@@ -82,14 +83,14 @@ function DemoBlock({ demo, puzzle, text }: { demo: Demo; puzzle: Puzzle; text: T
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const mask = useMemo(() => playerMask(demo.show, puzzle), [demo, puzzle]);
-  const setup = `${demo.after ?? ''} ${formatAlg(invert(demo.alg))}`;
+  const setup = `${demo.after ?? ''} ${formatAlg(invert(kitOf(puzzle).parse(demo.alg)!))}`;
   return (
     <section className="panel demo">
-      <Picture state={demoStart(demo)} show={demo.show} puzzle={puzzle} view={demo.view ?? 'corner'} />
+      <Picture state={demoStart(demo, puzzle)} show={demo.show} puzzle={puzzle} view={demo.view ?? 'corner'} />
       <div className="demo-text">
         <h3>{text(`${demo.id}.title`)}</h3>
         <RichText text={text(`${demo.id}.text`)} />
-        <LessonAlg text={demo.alg} pair={demo.show === 'low-layers'} big />
+        <LessonAlg text={demo.alg} puzzle={puzzle} pair={demo.show === 'low-layers'} big />
         {!open && (
           <button type="button" className="button" onClick={() => setOpen(true)}><Box size={18} aria-hidden="true" /> {t('course.play')}</button>
         )}
@@ -136,7 +137,7 @@ function Cases({ title, set, ids }: { title: string; set: string; ids: string[] 
           <li key={c.id}>
             <Link to={`/algs/${set}/${c.id}`} className="panel case">
               <CaseView c={c} />
-              <span className="case-text"><strong>{name(c)}</strong><SolveAlg text={algFor(c, choices)} pair={isPair(c)} /></span>
+              <span className="case-text"><strong>{name(c)}</strong><SolveAlg text={algFor(c, choices)} pair={isPair(c)} puzzle={c.puzzle} /></span>
             </Link>
           </li>
         ))}
@@ -196,7 +197,7 @@ function Drill({ step }: { step: StepId }) {
               <li key={i}>
                 {a.turn && <span>{t('course.drill.turnCube')} <Alg text={a.turn} /></span>}
                 {a.top && <span>{t('course.drill.turnTop')} <Alg text={a.top} /></span>}
-                {a.times > 0 && <span className="action-alg"><LessonAlg text={a.alg} />{a.times > 1 && <strong> {t('course.drill.times', { count: a.times })}</strong>}</span>}
+                {a.times > 0 && <span className="action-alg"><LessonAlg text={a.alg} puzzle={puzzle} />{a.times > 1 && <strong> {t('course.drill.times', { count: a.times })}</strong>}</span>}
               </li>
             ))}
           </ol>

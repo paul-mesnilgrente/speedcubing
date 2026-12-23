@@ -452,6 +452,11 @@ details[open] > summary { margin-bottom: 14px; }
   .cases { grid-template-columns: minmax(0, 1fr); }
   .setting { flex-wrap: wrap; }
 }
+/* The three puzzles fit in the top bar down to the narrowest phones. */
+@media (max-width: 379px) {
+  .top { gap: 4px; padding: 0 4px 0 12px; }
+  .top .segmented :is(button, a) { padding: 4px 8px; }
+}
 @media (max-height: 600px) {
   .cube-stage { position: static; }
 }

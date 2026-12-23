@@ -34,6 +34,14 @@ export const ROADMAP: Record<Puzzle, Stage[]> = {
     { id: 'eg1', set: 'eg1', lesson: 'eg' },
     { id: 'eg2', set: 'eg2', lesson: 'eg' },
   ],
+  skewb: [
+    { id: 'skewb-first', lesson: 'the-skewb' },
+    { id: 'skewb-top', set: 'skewb-top', lesson: 'skewb-corners' },
+    { id: 'skewb-sides', set: 'skewb-sides', lesson: 'skewb-centres' },
+    { id: 'skewb-face', set: 'skewb-face', lesson: 'skewb-face' },
+    { id: 'skewb-centres', set: 'skewb-centres', lesson: 'skewb-all-centres' },
+    { id: 'skewb-advanced', set: 'skewb-advanced', lesson: 'skewb-beyond' },
+  ],
 };
 
 /** Answers to "Where are you today?", with the stage each one starts from. */
@@ -49,6 +57,11 @@ export const LEVELS: Record<Puzzle, { id: string; stage: string }[]> = {
     { id: 'layers', stage: 'ortega-oll' },
     { id: 'ortega', stage: 'cll' },
     { id: 'cll', stage: 'eg1' },
+  ],
+  skewb: [
+    { id: 'new', stage: 'skewb-first' },
+    { id: 'layer', stage: 'skewb-top' },
+    { id: 'gesture', stage: 'skewb-face' },
   ],
 };
 

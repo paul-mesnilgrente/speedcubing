@@ -931,5 +931,252 @@
     "timer": {
       "text": "M’exercer sur des mélanges"
     }
+  },
+  "the-skewb": {
+    "title": "Découvrir le skewb",
+    "summary": "Un cube qui tourne par ses coins.",
+    "pieces": {
+      "title": "Huit coins et six centres",
+      "text": "Le skewb a la forme d’un cube, mais il n’a **aucune arête** : seulement huit coins à trois couleurs et six centres en losange.\n\nLes couleurs sont disposées comme sur le 3x3 : blanc en face du jaune, vert en face du bleu, rouge en face de l’orange."
+    },
+    "turns": {
+      "title": "Chaque mouvement tourne une moitié",
+      "text": "On ne tourne pas une face, mais **la moitié du skewb autour d’un coin**. Ce coin pivote sur place, et trois coins et trois centres changent de place avec lui.\n\nTrois fois le même mouvement ramène au départ. Il n’y a donc pas de demi-tour : juste un sens ou l’autre."
+    },
+    "centres": {
+      "title": "Les centres bougent",
+      "text": "Sur un 3x3, le centre dit la couleur de la face. Ici, il se déplace comme les autres pièces. Ce sont **les coins** déjà placés qui te disent quelle couleur va où."
+    },
+    "plan": {
+      "title": "Le plan",
+      "text": "1. Une couche : un centre et ses quatre coins.\n2. Les quatre coins du haut.\n3. Le centre du haut.\n4. Les centres des côtés.\n\nAprès la première couche, tu n’as besoin que d’**un seul geste de quatre mouvements**, répété sous plusieurs angles."
+    },
+    "check": {
+      "question": "Combien de fois faut-il faire le même mouvement pour revenir au départ ?",
+      "a": "Deux fois",
+      "b": "Trois fois",
+      "c": "Quatre fois",
+      "why": "On tourne autour d’un coin, et un coin a trois côtés."
+    }
+  },
+  "skewb-moves": {
+    "title": "Tenir le skewb et lire les mouvements",
+    "summary": "Un coin vers toi, quatre lettres et un geste.",
+    "hold": {
+      "title": "Un coin vers toi",
+      "text": "Tiens le skewb avec une face en haut et **un coin pointé vers toi**, pas une face. C’est comme ça que les images et le cube 3D du site le montrent."
+    },
+    "letters": {
+      "title": "Quatre lettres pour les coins du haut",
+      "text": "- `F` : le coin devant toi.\n- `R` : le coin à droite.\n- `L` : le coin à gauche.\n- `B` : le coin au fond.\n\nLa lettre seule tourne dans le sens des aiguilles d’une montre quand tu regardes ce coin, l’apostrophe dans l’autre sens. `y` tourne tout le skewb d’un quart de tour, comme `U` sur un cube. `x` et `z` le font basculer, comme sur le 3x3, en gardant la face verte des images à l’avant gauche.\n\nLes minuscules `f` `r` `l` `b` désignent les coins du bas, juste en dessous."
+    },
+    "try": {
+      "title": "Essaie chaque mouvement",
+      "text": "Appuie sur un mouvement pour le voir, et fais-le en même temps sur ton skewb."
+    },
+    "sledgehammer": {
+      "title": "Le geste à connaître : le sledgehammer",
+      "text": "Quatre mouvements, avec les coins de droite et de devant. Toute la suite de la méthode repose dessus. Répète-le jusqu’à ne plus y penser."
+    },
+    "hedgeslammer": {
+      "title": "Son inverse : le hedgeslammer",
+      "text": "Les mêmes mouvements défaits dans l’autre ordre. Tu peux t’en passer au début."
+    },
+    "signs": {
+      "title": "Des crochets pour lire plus vite",
+      "text": "Dans les algorithmes, ces gestes sont écrits **entre crochets [ ]**, et les rotations du skewb entier sont en gris. Un algorithme se lit donc comme « un geste, je tourne, un geste ». Passe la souris sur un crochet, ou touche-le, pour voir son nom."
+    },
+    "scrambles": {
+      "title": "Attention aux mélanges",
+      "text": "Les mélanges du chrono suivent l’écriture des compétitions, qui est **différente**. On tient le skewb face verte devant, blanc en haut, et les lettres désignent d’autres coins :\n\n- `U` : en haut, au fond à gauche.\n- `R` : en bas, au fond à droite.\n- `L` : en bas, devant à gauche.\n- `B` : en bas, au fond à gauche.\n\nLe coin en haut devant à droite ne bouge jamais. Sous le chrono, un dessin à plat te permet de vérifier ton mélange."
+    },
+    "check": {
+      "question": "Dans un algorithme, quel coin tourne avec `F` ?",
+      "a": "Le coin du haut, devant toi",
+      "b": "Le coin du bas à droite",
+      "c": "Toute la face avant",
+      "why": "Dans les algorithmes, les majuscules sont les quatre coins du haut."
+    }
+  },
+  "skewb-layer": {
+    "title": "La première couche",
+    "summary": "Un centre et ses quatre coins, sans formule.",
+    "idea": {
+      "title": "Ce qu’il faut obtenir",
+      "text": "Rassemble les quatre coins blancs autour du centre blanc. Les couleurs des côtés doivent aussi se suivre : sur chaque côté, **les deux coins ont la même couleur**.\n\nLes centres des côtés n’ont pas d’importance pour l’instant."
+    },
+    "start": {
+      "title": "Commence librement",
+      "text": "1. Place un premier coin blanc à côté du centre blanc.\n2. Cherche le coin qui partage une couleur avec lui et amène-le à côté.\n3. Continue avec le troisième.\n\nPrends ton temps et observe ce que déplace chaque mouvement : la couche entière demande rarement plus de six mouvements."
+    },
+    "last": {
+      "title": "Le dernier coin",
+      "text": "Mets le blanc en bas et **tourne l’emplacement vide vers toi**. Le coin qui manque est alors en haut à droite ou en haut à gauche, si tu l’as sorti du bas."
+    },
+    "right": {
+      "title": "Il est à droite, blanc sur le côté visible",
+      "text": "On écarte la droite, on descend le coin, on remet la droite."
+    },
+    "left": {
+      "title": "Il est à gauche, blanc sur le côté visible",
+      "text": "La même chose en miroir."
+    },
+    "top": {
+      "title": "Blanc sur le dessus, à gauche",
+      "text": "Un premier mouvement l’amène à droite, et tu retrouves le cas connu. À droite, fais pareil en miroir."
+    },
+    "hidden": {
+      "title": "Blanc caché derrière, à gauche",
+      "text": "Un seul mouvement suffit. À droite, c’est `F`."
+    },
+    "stuck": {
+      "title": "Il est déjà en bas, mais mal tourné",
+      "text": "Fais `R' F R` pour le sortir, puis regarde où il est arrivé et de quel côté est le blanc."
+    },
+    "check": {
+      "question": "Quand la première couche est-elle finie ?",
+      "a": "Quand la face est toute blanche",
+      "b": "Quand le blanc est fait et que les centres des côtés sont bons",
+      "c": "Quand le blanc est fait et que les coins ont la même couleur sur chaque côté",
+      "why": "Une face blanche ne suffit pas : les coins doivent aussi aller ensemble. Les centres des côtés viennent à la fin."
+    }
+  },
+  "skewb-corners": {
+    "title": "Les coins du haut",
+    "summary": "Deux cas, un seul geste.",
+    "look": {
+      "title": "Regarde les autocollants jaunes des coins",
+      "text": "Tiens la couche blanche en bas. Les coins du haut sont déjà à leur place, il reste à les tourner. Ne regarde pas les centres.\n\n- **Quatre jaunes en haut** : c’est déjà fait.\n- **Deux jaunes en haut**, dans des coins opposés.\n- **Aucun jaune en haut** : c’est le Pi. Un côté en montre deux."
+    },
+    "cases": {
+      "title": "Les deux cas"
+    },
+    "angle": {
+      "title": "Le bon angle",
+      "text": "Sur les images, **le coin du bas est celui qui pointe vers toi**. Tourne le skewb entier jusqu’à voir la même chose, puis fais l’algorithme.\n\nSi tu te trompes d’angle, ce n’est pas grave : la couche blanche reste faite, et tu retombes sur l’un des deux cas."
+    },
+    "check": {
+      "question": "Que regardes-tu à cette étape ?",
+      "a": "Le centre du haut",
+      "b": "Les autocollants jaunes des coins",
+      "c": "Les centres des côtés",
+      "why": "Les centres vont encore bouger. Seuls les coins comptent ici."
+    },
+    "train": {
+      "text": "T’exercer sur ces cas"
+    }
+  },
+  "skewb-centres": {
+    "title": "Les centres",
+    "summary": "Le même geste, deux fois, pour finir.",
+    "idea": {
+      "title": "Le geste, un demi-tour, le geste",
+      "text": "Tous les coins sont faits. Fais le sledgehammer, tourne le skewb entier d’un demi-tour, et refais-le : les coins reviennent, et **trois centres ont changé de place**, celui du haut et ceux de deux côtés opposés."
+    },
+    "top": {
+      "title": "D’abord le centre du haut"
+    },
+    "place": {
+      "title": "Où mettre le centre jaune",
+      "text": "S’il n’est pas déjà en haut, il est sur un côté. Tourne le skewb pour le mettre comme sur l’image, puis fais l’algorithme : il monte à sa place."
+    },
+    "sides": {
+      "title": "Puis les centres des côtés"
+    },
+    "tip": {
+      "title": "Bascule, puis fais la même chose",
+      "text": "Quand trois centres tournent, bascule le skewb avec `x` ou `x'` : l’un d’eux passe en haut, et tu refais exactement l’algorithme précédent. Quand deux paires de voisins sont échangées, il faut le faire deux fois."
+    },
+    "done": {
+      "title": "Tu sais résoudre le skewb",
+      "text": "Un geste, deux cas de coins et cinq cas de centres : c’est tout. Fais des résolutions au chrono, puis reviens apprendre à fusionner les étapes."
+    },
+    "check": {
+      "question": "Que change le geste fait deux fois, avec un demi-tour entre les deux ?",
+      "a": "Trois centres, et rien d’autre",
+      "b": "Quatre coins",
+      "c": "Toute la première couche",
+      "why": "Les coins reviennent à leur place : c’est ce qui le rend si utile à la fin."
+    },
+    "timer": {
+      "text": "Aller au chrono"
+    }
+  },
+  "skewb-face": {
+    "title": "Coins et centre du haut ensemble",
+    "summary": "Dix cas pour gagner une étape.",
+    "idea": {
+      "title": "Deux étapes en une",
+      "text": "Tu fais les coins, puis le centre du haut. En regardant **où est le centre jaune** avant de commencer, tu peux faire les deux d’un coup. Il y a dix cas : cinq places pour le centre, pour chacune des deux formes de coins."
+    },
+    "easy": {
+      "title": "Les plus courts d’abord"
+    },
+    "learn": {
+      "title": "Comment les apprendre",
+      "text": "Les algorithmes sont faits des mêmes gestes, avec la main droite et la main gauche. Apprends-en un ou deux par jour. Pour un cas que tu ne connais pas encore, continue en deux étapes."
+    },
+    "check": {
+      "question": "Que regardes-tu en plus de la forme des coins ?",
+      "a": "La place du centre jaune",
+      "b": "La couleur des centres des côtés",
+      "c": "La couche du bas",
+      "why": "La forme et la place du centre jaune suffisent à reconnaître le cas."
+    },
+    "train": {
+      "text": "Apprendre ces cas"
+    }
+  },
+  "skewb-all-centres": {
+    "title": "Tous les centres d’un coup",
+    "summary": "Seize cas pour finir en un algorithme.",
+    "idea": {
+      "title": "Quand les coins sont faits",
+      "text": "Il ne reste que cinq centres à placer. Au lieu de commencer par celui du haut, tu peux tous les résoudre en un algorithme. Il y a seize cas, et tu en connais déjà quatre."
+    },
+    "read": {
+      "title": "Lire un cas",
+      "text": "Les coins te donnent la couleur de chaque côté. Compte les centres qui ne sont pas à leur place :\n\n- **Trois** : ils tournent entre eux.\n- **Quatre** : ce sont deux échanges.\n- **Cinq** : ils tournent tous."
+    },
+    "order": {
+      "title": "Dans quel ordre",
+      "text": "Commence par les cas à trois centres, puis les échanges. Les cas à cinq centres viennent en dernier."
+    },
+    "check": {
+      "question": "Deux centres seulement semblent échangés. Que se passe-t-il ?",
+      "a": "C’est un cas rare",
+      "b": "Il faut recommencer",
+      "c": "C’est impossible : regarde à nouveau",
+      "why": "Un échange ne vient jamais seul. Il y en a un deuxième quelque part."
+    },
+    "train": {
+      "text": "Apprendre ces cas"
+    }
+  },
+  "skewb-beyond": {
+    "title": "Aller plus vite",
+    "summary": "Où gagner du temps une fois la méthode en main.",
+    "layer": {
+      "title": "Prévois la couche entière",
+      "text": "La première couche demande le plus souvent quatre à six mouvements. Avec de l’entraînement, tu peux la prévoir en entier pendant les 15 secondes d’inspection, puis la faire sans regarder."
+    },
+    "colour": {
+      "title": "Choisis ta couleur",
+      "text": "N’importe quelle couleur peut servir de première couche. Repère celle dont les coins vont déjà ensemble."
+    },
+    "gesture": {
+      "title": "Un geste léger",
+      "text": "Le geste revient plusieurs fois par résolution. Fais-le sans forcer et sans changer de prise : c’est la régularité qui compte, plus que la vitesse."
+    },
+    "next": {
+      "title": "Et après ?",
+      "text": "La méthode avancée résout tout ce qui reste après la première couche en un seul algorithme. Elle compte 120 cas quand il reste des coins à faire, plus les seize cas de centres que tu connais déjà. Prends un groupe à la fois : ses cas ont la même forme de coins et le même genre d’échange."
+    },
+    "advanced": {
+      "text": "Voir les cas avancés"
+    },
+    "cube": {
+      "text": "Étudier une résolution en 3D"
+    }
   }
 }

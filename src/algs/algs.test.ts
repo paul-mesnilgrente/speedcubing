@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { apply, faceOf, parseAlg, pieceSize, SOLVED, stateSolvedBy, type State } from '../cube/engine.ts';
-import { aufBefore, checkAlg, GOALS, solves } from '../cube/goals.ts';
-import { ALL_CASES, getCase, inSlot, practiceSetup, SETS, setupFor, type AlgCase } from './catalog.ts';
+import { aufBefore, checkAlg, GOALS, solves, type Goal } from '../cube/goals.ts';
+import { kitOf } from '../cube/kit.ts';
+import { viewByBottom } from '../cube/skewb.ts';
+import { ALL_CASES, getCase, getSet, inSlot, practiceSetup, SETS, setupFor, type AlgCase } from './catalog.ts';
 
 const AUF = ['', 'U', 'U2', "U'"];
 const relabels = ['', 'y', 'y2', "y'"].map((y) => {
@@ -32,6 +34,7 @@ describe('algorithm library', () => {
   it('has every case of every set', () => {
     expect(Object.fromEntries(SETS.map((s) => [s.id, s.cases.length]))).toEqual({
       f2l: 41, oll2: 10, pll2: 6, pll: 21, oll: 57, 'ortega-oll': 7, 'ortega-pbl': 5, cll: 42, eg1: 43, eg2: 43,
+      'skewb-top': 3, 'skewb-sides': 4, 'skewb-face': 10, 'skewb-centres': 16, 'skewb-advanced': 120,
     });
   });
 
@@ -79,13 +82,59 @@ describe('algorithm library', () => {
   });
 });
 
+describe('the skewb', () => {
+  const { apply } = kitOf('skewb');
+  /** Every position left once the first layer is done, from the gestures that keep it. */
+  const all = new Map([[SOLVED.join(), SOLVED]]);
+  for (const queue = [SOLVED]; queue.length; ) {
+    const s = queue.pop()!;
+    for (const [y, back] of [['', ''], ['y', "y'"], ['y2', 'y2'], ["y'", 'y']]) {
+      const next = apply(s, `${y} R' F R F' ${back}`);
+      if (!all.has(next.join())) queue.push(next);
+      all.set(next.join(), next);
+    }
+  }
+  const covers = (set: string, goal: Goal, s: State) =>
+    getSet(set)!.cases.filter((c) => c.goal === goal && ['', 'y', 'y2', "y'"].some((y) => solves(apply(s, y), c.algs[0]!, goal)));
+  /** How many advanced cases show each position, seen from any side. Counted once: there are many of them. */
+  const advanced = new Map<string, number>();
+  for (const c of getSet('skewb-advanced')!.cases) {
+    for (const seen of new Set(['', 'y', 'y2', "y'"].map((y) => viewByBottom(apply(c.state, y)).join()))) advanced.set(seen, (advanced.get(seen) ?? 0) + 1);
+  }
+  it('has an algorithm for every position, and only one case for each', () => {
+    expect(all.size).toBe(540);
+    for (const s of all.values()) {
+      if (GOALS['skewb-solved'](s)) continue;
+      const corners = GOALS['skewb-corners'](s);
+      if (!corners) {
+        expect(covers('skewb-top', 'skewb-corners', s)).toHaveLength(1);
+        expect(covers('skewb-face', 'skewb-face', s)).toHaveLength(1);
+        expect(advanced.get(s.join())).toBe(1);
+      } else {
+        expect(covers('skewb-centres', 'skewb-solved', s)).toHaveLength(1);
+        if (GOALS['skewb-face'](s)) expect(covers('skewb-sides', 'skewb-solved', s)).toHaveLength(1);
+        else expect(covers('skewb-top', 'skewb-face', s)).toHaveLength(1);
+      }
+    }
+  });
+  it('checks what the user types in its own notation', () => {
+    const { state, goal } = getCase('skewb-corners-pi')!;
+    expect(checkAlg(state, "R' F R F'", goal)).toBe('ok');
+    expect(checkAlg(state, "F R' F' R", goal)).toBe('wrong');
+    expect(checkAlg(state, "U R", goal)).toBe('invalid');
+  });
+});
+
 describe('setups', () => {
   it('lead to the pictured case', () => {
     for (const c of ALL_CASES) {
+      const { apply } = kitOf(c.puzzle);
       expect(aufBefore(apply(SOLVED, setupFor(c.algs[0]!, c.puzzle)), c.algs[0]!, c.goal), c.id).toBe('');
       for (let i = 0; i < 5; i++) {
         const state = apply(SOLVED, practiceSetup(c, c.algs[0]!, true));
-        expect(aufBefore(state, c.algs[0]!, c.goal), c.id).not.toBeNull();
+        // A skewb can show up from any side, and has to be turned as a whole.
+        const sides = c.puzzle === 'skewb' ? ['', 'y', 'y2', "y'"] : [''];
+        expect(sides.some((y) => aufBefore(apply(state, y), c.algs[0]!, c.goal) !== null), c.id).toBe(true);
       }
     }
   });
