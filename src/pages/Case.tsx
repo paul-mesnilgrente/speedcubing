@@ -7,6 +7,7 @@ import { getCase, getSet, inSlot, setupFor } from '../algs/catalog.ts';
 import { AlgChooser } from '../components/AlgChooser.tsx';
 import { CaseView } from '../components/CubeView.tsx';
 import { Lesson } from '../components/Lesson.tsx';
+import { AlgKey, isPair, SolveAlg } from '../components/SolveAlg.tsx';
 import { SlotPicker, slotQuery, useSlot } from '../components/SlotPicker.tsx';
 import { Alg, MasteryTag, useCaseName } from '../components/ui.tsx';
 import { db } from '../lib/db.ts';
@@ -70,7 +71,8 @@ export function CasePage() {
               </span>
             )}
           </p>
-          <Alg text={alg} big />
+          <SolveAlg text={alg} pair={isPair(c)} big />
+          <AlgKey text={alg} pair={isPair(c)} puzzle={c.puzzle} />
           <p className="muted">{t('case.setup')} <Alg text={setupFor(alg, c.puzzle)} /></p>
           {times.has(c.id) && (
             <p className="muted">{t('case.times', { usual: formatTime(times.get(c.id)), best: formatTime(best) })}</p>

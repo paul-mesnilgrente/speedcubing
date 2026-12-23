@@ -776,5 +776,29 @@
       }
     },
     "reset": "Remettre le cube résolu"
+  },
+  "read": {
+    "title": "Comment lire cet algorithme",
+    "more": "Tout comprendre, avec des exemples en 3D",
+    "how": "Comment lire les algorithmes : ( ), [ ] et gras",
+    "rotation": "Tourne tout le cube pour changer d’angle.",
+    "top": "Tourne la couche du haut pour placer la suite.",
+    "setup": "Mise en place : un mouvement fait avant, puis annulé après.",
+    "setupPair": "Mise en place : prépare la paire.",
+    "custom": "Propre à ce cas : c’est la partie à mémoriser.",
+    "left": "main gauche",
+    "back": "vers l’arrière",
+    "basics": {
+      "sexy": "Sexy move",
+      "sexyInverse": "Sexy move à l’envers",
+      "sledgehammer": "Sledgehammer",
+      "hedgeslammer": "Hedgeslammer, le sledgehammer à l’envers",
+      "sune": "Sune",
+      "antisune": "Antisune",
+      "down": "Sexy move du bas",
+      "downInverse": "Sexy move du bas, à l’envers",
+      "insert": "Aller-retour : une face tourne, puis le haut, puis la face revient.",
+      "insertPair": "Insertion : la paire entre à sa place."
+    }
   }
 }

@@ -30,6 +30,8 @@ interface Values {
   /** Press after each pair, to time them one by one. */
   f2lSplits: boolean;
   tempo: number;
+  /** Show what the groups of an algorithm mean, below it. */
+  algKey: boolean;
 }
 interface Settings extends Values {
   set: (patch: Partial<Values>) => void;
@@ -57,6 +59,7 @@ export const useSettings = create<Settings>()(
       f2lLevel: '4',
       f2lSplits: false,
       tempo: 60,
+      algKey: true,
       set: (patch) => set(patch),
       setFor: (key, puzzle, value) => set((s) => ({ [key]: { ...s[key], [puzzle]: value } }) as Partial<Settings>),
     }),

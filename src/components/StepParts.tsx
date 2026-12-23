@@ -13,6 +13,7 @@ import { nextStepScramble, type StepRequest } from '../lib/steps.ts';
 import { formatTime } from '../lib/time.ts';
 import { algFor, useChoices } from '../lib/useData.ts';
 import { TrainTabs } from './TrainTabs.tsx';
+import { SolveAlg } from './SolveAlg.tsx';
 import { Alg } from './ui.tsx';
 
 const Player = lazy(() => import('./Player.tsx'));
@@ -155,7 +156,7 @@ function F2lSolution({ scramble, colour }: { scramble: string; colour: Colour })
         {steps.map((s, i) => (
           <li key={i}>
             <span className="muted small">{s.pair ? t('steps.f2l.pair', { n: ++pair }) : t('steps.f2l.rescue')}</span>
-            <Alg text={s.alg} />
+            {s.pair ? <SolveAlg text={s.alg} pair /> : <Alg text={s.alg} />}
           </li>
         ))}
       </ol>

@@ -4,7 +4,7 @@ import { countTurns, type AlgCase } from '../algs/catalog.ts';
 import { formatAlg, parseAlg } from '../cube/engine.ts';
 import { checkAlg, type AlgCheck } from '../cube/goals.ts';
 import { db } from '../lib/db.ts';
-import { Alg } from './ui.tsx';
+import { isPair, SolveAlg } from './SolveAlg.tsx';
 
 /** Lets the user pick their algorithm for a case or type their own, which is checked on a virtual cube. */
 export function AlgChooser({ c, current }: { c: AlgCase; current: string }) {
@@ -22,7 +22,7 @@ export function AlgChooser({ c, current }: { c: AlgCase; current: string }) {
         {algs.map((alg) => (
           <label key={alg} className="choice">
             <input type="radio" name={`alg-${c.id}`} checked={alg === current} onChange={() => void choose(alg)} />
-            <Alg text={alg} />
+            <SolveAlg text={alg} pair={isPair(c)} />
             <span className="muted small">{t('alg.turns', { count: countTurns(alg) })}</span>
           </label>
         ))}

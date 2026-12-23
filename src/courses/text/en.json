@@ -51,6 +51,10 @@
       "b": "Turn the left face clockwise",
       "c": "Turn the right face counter-clockwise",
       "why": "The apostrophe reverses the direction. `R` followed by `R'` changes nothing."
+    },
+    "signs": {
+      "title": "Brackets make it quicker to read",
+      "text": "On this site, a sequence that your hands learn as one piece is written **in square brackets [ ]**, like the one you have just done. Once you know it, you no longer read four moves but a single gesture."
     }
   },
   "white-cross": {
@@ -245,6 +249,56 @@
     },
     "timer": {
       "text": "Time my first solves"
+    }
+  },
+  "reading": {
+    "title": "Read an algorithm at a glance",
+    "summary": "Three signs that show what you already know and what is left to learn.",
+    "why": {
+      "title": "Read words, not letters",
+      "text": "An algorithm of twelve moves looks long. But it is nearly always made of short sequences that come back everywhere. The site separates them for you, which leaves three or four pieces to remember."
+    },
+    "signs": {
+      "title": "The signs",
+      "text": "- **[ Square brackets ]**: a basic move, which your hands do as one piece.\n- **( Round brackets )**: the set-up. In F2L it gets the pair ready. Elsewhere it is a move done before the square brackets, then undone after them.\n- **Bold**: the part that is specific to this case. This is what you have to memorise. When it is long, it is cut into small blocks so that you don't lose your place.\n- Grey letters, only for `x`, `y` and `z`: turn the whole cube in your hands, without turning a face.\n- No sign, like `U` at the start: line up the top layer."
+    },
+    "basic": {
+      "title": "The sexy move",
+      "text": "The most common basic move. You have already done it dozens of times."
+    },
+    "sledgehammer": {
+      "title": "The sledgehammer",
+      "text": "The other great classic. It often comes right after the sexy move."
+    },
+    "insert": {
+      "title": "The insert",
+      "text": "The face goes up, the top turns, the face comes down. In F2L, this is the gesture that puts the pair into its place."
+    },
+    "pair": {
+      "title": "A pair: get it ready, then insert it",
+      "text": "Line up the top, get the pair ready in round brackets, then insert it in square brackets. Nearly every pair reads like this."
+    },
+    "around": {
+      "title": "A sexy move inside a set-up",
+      "text": "Turn the front face, do the sexy move, put the front face back. So `F` is all there is to remember."
+    },
+    "custom": {
+      "title": "A part to memorise",
+      "text": "It starts with a sexy move. Only the bold part is new."
+    },
+    "learn": {
+      "title": "How to use it",
+      "text": "1. Find the square brackets: you know them already, or you will see them again everywhere.\n2. Practise the bold part slowly, on its own.\n3. Do it all without a pause between the pieces.\n\nBelow each algorithm, the site names its pieces. When you no longer need that help, fold it and it stays folded."
+    },
+    "check": {
+      "question": "You read (F) [R U R' U'] (F'). If you know the sexy move, what is new to remember?",
+      "a": "All six moves",
+      "b": "Only that it sits between F and F'",
+      "c": "Nothing, F is not done",
+      "why": "The square brackets are a gesture you know. The round brackets say what is done before and undone after."
+    },
+    "train": {
+      "text": "See the algorithms"
     }
   },
   "turning": {
@@ -615,6 +669,10 @@
       "b": "By looking at the centre",
       "c": "You choose for each corner",
       "why": "There is no centre, so the first corner you place sets all the colours."
+    },
+    "signs": {
+      "title": "Brackets make it quicker to read",
+      "text": "On this site, a sequence that your hands learn as one piece is written **in square brackets [ ]**, like the one you have just done. Once you know it, you no longer read four moves but a single gesture."
     }
   },
   "first-layer": {
@@ -696,6 +754,52 @@
     },
     "timer": {
       "text": "Time my first solves"
+    }
+  },
+  "reading-2x2": {
+    "title": "Read an algorithm at a glance",
+    "summary": "Three signs that show what you already know and what is left to learn.",
+    "why": {
+      "title": "Read words, not letters",
+      "text": "An algorithm of twelve moves looks long. But it is nearly always made of short sequences that come back everywhere. The site separates them for you, which leaves three or four pieces to remember."
+    },
+    "signs": {
+      "title": "The signs",
+      "text": "- **[ Square brackets ]**: a basic move, which your hands do as one piece.\n- **( Round brackets )**: the set-up, a move done before the square brackets, then undone after them.\n- **Bold**: the part that is specific to this case. This is what you have to memorise. When it is long, it is cut into small blocks so that you don't lose your place.\n- No sign, like `U` at the start: line up the top layer."
+    },
+    "basic": {
+      "title": "The sexy move",
+      "text": "The most common basic move. You have already done it dozens of times."
+    },
+    "sledgehammer": {
+      "title": "The sledgehammer",
+      "text": "The other great classic. It often comes right after the sexy move."
+    },
+    "insert": {
+      "title": "There and back",
+      "text": "The face goes up, the top turns, the face comes down. It is the shortest of the basic moves."
+    },
+    "around": {
+      "title": "A sexy move inside a set-up",
+      "text": "Turn the front face, do the sexy move, put the front face back. So `F` is all there is to remember."
+    },
+    "custom": {
+      "title": "A part to memorise",
+      "text": "The sexy move is in the middle. Only the bold parts are new."
+    },
+    "learn": {
+      "title": "How to use it",
+      "text": "1. Find the square brackets: you know them already, or you will see them again everywhere.\n2. Practise the bold part slowly, on its own.\n3. Do it all without a pause between the pieces.\n\nBelow each algorithm, the site names its pieces. When you no longer need that help, fold it and it stays folded."
+    },
+    "check": {
+      "question": "You read (F) [R U R' U'] (F'). If you know the sexy move, what is new to remember?",
+      "a": "All six moves",
+      "b": "Only that it sits between F and F'",
+      "c": "Nothing, F is not done",
+      "why": "The square brackets are a gesture you know. The round brackets say what is done before and undone after."
+    },
+    "train": {
+      "text": "See the algorithms"
     }
   },
   "one-face": {

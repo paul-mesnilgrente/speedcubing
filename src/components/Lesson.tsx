@@ -6,6 +6,7 @@ import { db, newId } from '../lib/db.ts';
 import { formatTime } from '../lib/time.ts';
 import { AlgChooser } from './AlgChooser.tsx';
 import { CaseView } from './CubeView.tsx';
+import { AlgKey, isPair, SolveAlg } from './SolveAlg.tsx';
 import { TimerPad } from './TimerPad.tsx';
 import { Alg, useCaseName } from './ui.tsx';
 
@@ -75,7 +76,8 @@ export function Lesson({ c, alg, onDone }: { c: AlgCase; alg: string; onDone: ()
               <Suspense fallback={<div className="player" />}>
                 <Player alg={alg} puzzle={c.puzzle} />
               </Suspense>
-              <Alg text={alg} big />
+              <SolveAlg text={alg} pair={isPair(c)} big />
+              <AlgKey text={alg} pair={isPair(c)} puzzle={c.puzzle} />
             </section>
           </div>
           <details className="panel">
@@ -91,7 +93,7 @@ export function Lesson({ c, alg, onDone }: { c: AlgCase; alg: string; onDone: ()
           <h2 className="label">{t('practice.setup')}</h2>
           <Alg text={setupFor(alg, c.puzzle)} />
           <h2 className="label">{t('lesson.follow.solve')}</h2>
-          <Alg text={alg} big />
+          <SolveAlg text={alg} pair={isPair(c)} big />
           <Repeats done={count} />
           <button type="button" className="button primary large" onClick={followed}>{t('lesson.follow.done', { n: count + 1, total: REPEATS })}</button>
           <p className="muted small">{t('lesson.follow.loop')}</p>
@@ -116,14 +118,14 @@ export function Lesson({ c, alg, onDone }: { c: AlgCase; alg: string; onDone: ()
                   void db.attempts.add({ id: newId(), caseId: progressId(c), at: Date.now(), ms });
                 }}
               />
-              {peek ? <p className="center"><Alg text={alg} big /></p> : (
+              {peek ? <p className="center"><SolveAlg text={alg} pair={isPair(c)} big /></p> : (
                 <button type="button" className="button quiet" onClick={() => setPeek(true)}>{t('lesson.recall.peek')}</button>
               )}
             </>
           ) : (
             <section className="panel center">
               <p className="answer-time">{formatTime(time)}</p>
-              <Alg text={alg} big />
+              <SolveAlg text={alg} pair={isPair(c)} big />
               <div className="row">
                 <button type="button" className="button" onClick={() => recalled(false)}>{t('lesson.recall.failed')}</button>
                 <button type="button" className="button primary" onClick={() => recalled(!peek)}>

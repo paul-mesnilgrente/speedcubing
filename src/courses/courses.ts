@@ -80,6 +80,7 @@ const cases = (id: string, set: SetId, prefix: string, names: (string | number)[
 const drill = (step: StepId): Block => ({ kind: 'drill', step });
 const quiz = (id: string, right: 'a' | 'b' | 'c'): Block => ({ kind: 'quiz', id, right });
 const link = (id: string, to: string): Block => ({ kind: 'link', id, to });
+const SLEDGEHAMMER = "R' F R F'";
 const repeat = (alg: string, n: number) => Array(n).fill(alg).join(' ');
 
 /** All four white edges around the yellow centre. */
@@ -93,7 +94,7 @@ export const LESSONS: Lesson[] = [
     'the-cube': [text('pieces'), text('colours'), text('layers'), quiz('check', 'b'), text('plan')],
     moves: [
       text('letters'), { kind: 'moves', id: 'try', moves: ['R', "R'", 'R2', 'U', "U'", 'L', "L'", 'F', "F'", 'D', 'B', 'y'] },
-      text('hold'), demo('trigger', TRIGGER, 'all'), quiz('check', 'c'),
+      text('hold'), demo('trigger', TRIGGER, 'all'), text('signs'), quiz('check', 'c'),
     ],
     'white-cross': [
       text('daisy'),
@@ -125,6 +126,11 @@ export const LESSONS: Lesson[] = [
     ],
   }),
   ...lessons('333', 'intermediate', {
+    reading: [
+      text('why'), text('signs'), demo('basic', TRIGGER, 'all'), demo('sledgehammer', SLEDGEHAMMER, 'all'), demo('insert', "R U R'", 'low-layers'),
+      demo('pair', "U' R U R' U2 R U' R'", 'low-layers'), demo('around', LINE, 'all'), demo('custom', "R U R' U' M' U R U' r'", 'all'),
+      text('learn'), quiz('check', 'b'), link('train', '/algs'),
+    ],
     turning: [
       text('grip'), demo('trigger', TRIGGER, 'all'), text('slow'), demo('sune', SUNE, 'yellow-face', { view: 'top' }), text('cube'), quiz('check', 'b'),
     ],
@@ -161,7 +167,7 @@ export const LESSONS: Lesson[] = [
     beyond: [text('practice'), text('sets'), text('analyse'), text('level'), link('stats', '/stats')],
   }),
   ...lessons('222', 'beginner', {
-    'the-2x2': [text('pieces'), text('moves'), { kind: 'moves', id: 'try', moves: ['R', "R'", 'R2', 'U', "U'", 'F', "F'", 'L', 'y'] }, quiz('check', 'a')],
+    'the-2x2': [text('pieces'), text('moves'), { kind: 'moves', id: 'try', moves: ['R', "R'", 'R2', 'U', "U'", 'F', "F'", 'L', 'y'] }, text('signs'), quiz('check', 'a')],
     'first-layer': [
       text('start'), demo('right', TRIGGER, 'one-corner'), demo('up', repeat(TRIGGER, 3), 'one-corner'), demo('front', repeat(TRIGGER, 5), 'one-corner'),
       text('match'), text('stuck'), drill('2x2-layer'), quiz('check', 'c'),
@@ -170,6 +176,11 @@ export const LESSONS: Lesson[] = [
     'last-corners': [text('lights'), demo('swap', CORNER_SWAP, 'all', { view: 'top' }), text('none'), drill('2x2-permute'), text('done'), link('timer', '/timer')],
   }),
   ...lessons('222', 'intermediate', {
+    'reading-2x2': [
+      text('why'), text('signs'), demo('basic', TRIGGER, 'all'), demo('sledgehammer', SLEDGEHAMMER, 'all'), demo('insert', "R U R'", 'all'),
+      demo('around', LINE, 'all'), demo('custom', "F' R U R' U' R' F R", 'all'),
+      text('learn'), quiz('check', 'b'), link('train', '/algs'),
+    ],
     'one-face': [text('idea'), text('build'), text('plan'), quiz('check', 'b')],
     'ortega-oll': [text('idea'), cases('all', 'ortega-oll', '2x2-oll', ['sune', 'antisune', 'u', 't', 'l', 'pi', 'h']), text('tips'), link('train', '/algs/ortega-oll')],
     'ortega-pbl': [

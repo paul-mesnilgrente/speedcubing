@@ -9,6 +9,7 @@ import { apply, faceOf, formatAlg, invert, SOLVED, type State } from '../cube/en
 import { algFor, useChoices } from '../lib/useData.ts';
 import { CaseView, CornerView, TopView } from './CubeView.tsx';
 import type { MoveCubeHandle } from './MoveCube.tsx';
+import { isPair, LessonAlg, SolveAlg } from './SolveAlg.tsx';
 import { Alg, useCaseName } from './ui.tsx';
 
 const Player = lazy(() => import('./Player.tsx'));
@@ -88,7 +89,7 @@ function DemoBlock({ demo, puzzle, text }: { demo: Demo; puzzle: Puzzle; text: T
       <div className="demo-text">
         <h3>{text(`${demo.id}.title`)}</h3>
         <RichText text={text(`${demo.id}.text`)} />
-        <Alg text={demo.alg} big />
+        <LessonAlg text={demo.alg} pair={demo.show === 'low-layers'} big />
         {!open && (
           <button type="button" className="button" onClick={() => setOpen(true)}><Box size={18} aria-hidden="true" /> {t('course.play')}</button>
         )}
@@ -135,7 +136,7 @@ function Cases({ title, set, ids }: { title: string; set: string; ids: string[] 
           <li key={c.id}>
             <Link to={`/algs/${set}/${c.id}`} className="panel case">
               <CaseView c={c} />
-              <span className="case-text"><strong>{name(c)}</strong><Alg text={algFor(c, choices)} /></span>
+              <span className="case-text"><strong>{name(c)}</strong><SolveAlg text={algFor(c, choices)} pair={isPair(c)} /></span>
             </Link>
           </li>
         ))}
@@ -195,7 +196,7 @@ function Drill({ step }: { step: StepId }) {
               <li key={i}>
                 {a.turn && <span>{t('course.drill.turnCube')} <Alg text={a.turn} /></span>}
                 {a.top && <span>{t('course.drill.turnTop')} <Alg text={a.top} /></span>}
-                {a.times > 0 && <span className="action-alg"><Alg text={a.alg} />{a.times > 1 && <strong> {t('course.drill.times', { count: a.times })}</strong>}</span>}
+                {a.times > 0 && <span className="action-alg"><LessonAlg text={a.alg} />{a.times > 1 && <strong> {t('course.drill.times', { count: a.times })}</strong>}</span>}
               </li>
             ))}
           </ol>

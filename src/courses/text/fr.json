@@ -51,6 +51,10 @@
       "b": "Tourner la face gauche dans le sens des aiguilles d’une montre",
       "c": "Tourner la face droite dans le sens inverse des aiguilles d’une montre",
       "why": "L’apostrophe inverse le sens. `R` suivi de `R'` ne change rien."
+    },
+    "signs": {
+      "title": "Des crochets pour lire plus vite",
+      "text": "Sur le site, une suite que tes mains apprennent d’un bloc est écrite **entre crochets [ ]**, comme celle que tu viens de faire. Quand tu la connais, tu ne lis plus quatre mouvements mais un seul geste."
     }
   },
   "white-cross": {
@@ -245,6 +249,56 @@
     },
     "timer": {
       "text": "Chronométrer mes premières résolutions"
+    }
+  },
+  "reading": {
+    "title": "Lire un algorithme d’un coup d’œil",
+    "summary": "Trois signes pour voir ce que tu connais déjà et ce qu’il reste à apprendre.",
+    "why": {
+      "title": "Lis des mots, pas des lettres",
+      "text": "Un algorithme de douze mouvements paraît long. Mais il est presque toujours fait de petites suites qui reviennent partout. Le site les sépare pour toi : tu n’as plus que trois ou quatre morceaux à retenir."
+    },
+    "signs": {
+      "title": "Les signes",
+      "text": "- **[ Crochets ]** : un mouvement de base, que tes mains font d’un bloc.\n- **( Parenthèses )** : la mise en place. En F2L, elle prépare la paire. Ailleurs, c’est un mouvement fait avant les crochets puis annulé après.\n- **Gras** : la partie propre à ce cas. C’est elle qu’il faut mémoriser. Quand elle est longue, elle est coupée en petits blocs pour ne pas s’y perdre.\n- Lettres grises, seulement pour `x`, `y` et `z` : on tourne tout le cube dans ses mains, sans bouger une face.\n- Sans signe, comme `U` au début : on place la couche du haut."
+    },
+    "basic": {
+      "title": "Le sexy move",
+      "text": "Le plus courant des mouvements de base. Tu l’as déjà fait des dizaines de fois."
+    },
+    "sledgehammer": {
+      "title": "Le sledgehammer",
+      "text": "L’autre grand classique. Il suit souvent le sexy move."
+    },
+    "insert": {
+      "title": "L’insertion",
+      "text": "La face monte, le haut tourne, la face redescend. En F2L, c’est le geste qui fait entrer la paire à sa place."
+    },
+    "pair": {
+      "title": "Une paire : préparer, puis insérer",
+      "text": "Place le haut, prépare la paire entre parenthèses, puis insère-la entre crochets. Presque toutes les paires se lisent ainsi."
+    },
+    "around": {
+      "title": "Un sexy move entre parenthèses",
+      "text": "On tourne la face avant, on fait le sexy move, on remet la face avant. Il n’y a donc que `F` à retenir."
+    },
+    "custom": {
+      "title": "Une partie à mémoriser",
+      "text": "Le début est un sexy move. Seule la partie en gras est nouvelle."
+    },
+    "learn": {
+      "title": "Comment t’en servir",
+      "text": "1. Repère les crochets : tu les connais déjà, ou tu les reverras partout.\n2. Travaille le gras lentement, seul.\n3. Enchaîne le tout sans pause entre les morceaux.\n\nSous chaque algorithme, le site te dit le nom de ses morceaux. Quand tu n’en as plus besoin, replie cette aide : elle le restera."
+    },
+    "check": {
+      "question": "Tu lis (F) [R U R' U'] (F'). Que faut-il retenir de nouveau si tu connais le sexy move ?",
+      "a": "Les six mouvements",
+      "b": "Seulement qu’il est entouré de F et F'",
+      "c": "Rien, F ne se fait pas",
+      "why": "Les crochets sont un geste connu. Les parenthèses disent ce qu’on fait avant et qu’on annule après."
+    },
+    "train": {
+      "text": "Voir les algorithmes"
     }
   },
   "turning": {
@@ -615,6 +669,10 @@
       "b": "En regardant le centre",
       "c": "On choisit pour chaque coin",
       "why": "Il n’y a pas de centre, donc le premier coin que tu places fixe toutes les couleurs."
+    },
+    "signs": {
+      "title": "Des crochets pour lire plus vite",
+      "text": "Sur le site, une suite que tes mains apprennent d’un bloc est écrite **entre crochets [ ]**, comme celle que tu viens de faire. Quand tu la connais, tu ne lis plus quatre mouvements mais un seul geste."
     }
   },
   "first-layer": {
@@ -696,6 +754,52 @@
     },
     "timer": {
       "text": "Chronométrer mes premières résolutions"
+    }
+  },
+  "reading-2x2": {
+    "title": "Lire un algorithme d’un coup d’œil",
+    "summary": "Trois signes pour voir ce que tu connais déjà et ce qu’il reste à apprendre.",
+    "why": {
+      "title": "Lis des mots, pas des lettres",
+      "text": "Un algorithme de douze mouvements paraît long. Mais il est presque toujours fait de petites suites qui reviennent partout. Le site les sépare pour toi : tu n’as plus que trois ou quatre morceaux à retenir."
+    },
+    "signs": {
+      "title": "Les signes",
+      "text": "- **[ Crochets ]** : un mouvement de base, que tes mains font d’un bloc.\n- **( Parenthèses )** : la mise en place, un mouvement fait avant les crochets puis annulé après.\n- **Gras** : la partie propre à ce cas. C’est elle qu’il faut mémoriser. Quand elle est longue, elle est coupée en petits blocs pour ne pas s’y perdre.\n- Sans signe, comme `U` au début : on place la couche du haut."
+    },
+    "basic": {
+      "title": "Le sexy move",
+      "text": "Le plus courant des mouvements de base. Tu l’as déjà fait des dizaines de fois."
+    },
+    "sledgehammer": {
+      "title": "Le sledgehammer",
+      "text": "L’autre grand classique. Il suit souvent le sexy move."
+    },
+    "insert": {
+      "title": "L’aller-retour",
+      "text": "La face monte, le haut tourne, la face redescend. C’est le plus court des mouvements de base."
+    },
+    "around": {
+      "title": "Un sexy move entre parenthèses",
+      "text": "On tourne la face avant, on fait le sexy move, on remet la face avant. Il n’y a donc que `F` à retenir."
+    },
+    "custom": {
+      "title": "Une partie à mémoriser",
+      "text": "Le sexy move est au milieu. Seules les parties en gras sont nouvelles."
+    },
+    "learn": {
+      "title": "Comment t’en servir",
+      "text": "1. Repère les crochets : tu les connais déjà, ou tu les reverras partout.\n2. Travaille le gras lentement, seul.\n3. Enchaîne le tout sans pause entre les morceaux.\n\nSous chaque algorithme, le site te dit le nom de ses morceaux. Quand tu n’en as plus besoin, replie cette aide : elle le restera."
+    },
+    "check": {
+      "question": "Tu lis (F) [R U R' U'] (F'). Que faut-il retenir de nouveau si tu connais le sexy move ?",
+      "a": "Les six mouvements",
+      "b": "Seulement qu’il est entouré de F et F'",
+      "c": "Rien, F ne se fait pas",
+      "why": "Les crochets sont un geste connu. Les parenthèses disent ce qu’on fait avant et qu’on annule après."
+    },
+    "train": {
+      "text": "Voir les algorithmes"
     }
   },
   "one-face": {
