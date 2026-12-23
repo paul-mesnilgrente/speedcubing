@@ -43,6 +43,12 @@ for (const puzzle of ['3x3', '2x2'] as const) {
   });
 }
 
+test('a basic move is never cut in two', async ({ page }) => {
+  await start(page, '2x2');
+  await page.goto('algs/ortega-oll/2x2-oll-sune');
+  await expect(page.locator('.alg-big .group')).toHaveText(["[R U R' U R U2 R']"]);
+});
+
 /** Where the bottom menu and its links end, compared with the bottom of the window. */
 const menu = (page: Page) =>
   page.evaluate(() => {

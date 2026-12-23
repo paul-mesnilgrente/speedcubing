@@ -9,9 +9,9 @@ import { Alg } from './ui.tsx';
 const SIGNS: Partial<Record<Group['kind'], [string, string]>> = { setup: ['(', ')'], basic: ['[', ']'] };
 export const isPair = (c: AlgCase) => c.goal === 'f2l';
 
-/** Long runs without a known group are spaced out by three to five, like a phone number. */
-function split(moves: string[]): string[][] {
-  if (moves.length < 6) return [moves];
+/** Long runs to memorise are spaced out by three to five, like a phone number. The other groups stay whole: a Sune is one move. */
+function split({ kind, moves }: Group): string[][] {
+  if (kind !== 'custom' || moves.length < 6) return [moves];
   const parts = Math.round(moves.length / 4);
   return Array.from({ length: parts }, (_, i) =>
     moves.slice(Math.round((i * moves.length) / parts), Math.round(((i + 1) * moves.length) / parts)));
@@ -19,7 +19,7 @@ function split(moves: string[]): string[][] {
 
 function GroupView({ group }: { group: Group }) {
   const [open, close] = SIGNS[group.kind] ?? ['', ''];
-  return split(group.moves).map((moves, k) => (
+  return split(group).map((moves, k) => (
     <Fragment key={k}>
       <span className={`group group-${group.kind}`}>
         {moves.map((m, i) => (
