@@ -4,9 +4,9 @@ import { getSet, inSlot, SETS, type AlgCase, type AlgSet } from '../algs/catalog
 import { CaseView } from '../components/CubeView.tsx';
 import { isPair, readingLesson, SolveAlg } from '../components/SolveAlg.tsx';
 import { SlotPicker, slotQuery, useSlot } from '../components/SlotPicker.tsx';
-import { Bar, Segmented, useCaseName } from '../components/ui.tsx';
+import { Bar, MasteryTag, Segmented, useCaseName } from '../components/ui.tsx';
 import { db } from '../lib/db.ts';
-import { alreadyKnown, masteryOf } from '../lib/review.ts';
+import { alreadyKnown, MASTERED_DAYS, masteryOf } from '../lib/review.ts';
 import { useSettings } from '../lib/settings.ts';
 import { algFor, useChoices, useProgress } from '../lib/useData.ts';
 
@@ -29,6 +29,7 @@ export function AlgsPage() {
   const paired = set.cases.some((c) => c.slots);
   const slot = paired ? askedSlot : 'fr';
   const learned = set.cases.filter((c) => progress.has(c.id)).length;
+  const mastered = set.cases.filter((c) => masteryOf(progress.get(c.id)) === 'mastered').length;
 
   return (
     <div className="page">
@@ -44,8 +45,8 @@ export function AlgsPage() {
           </p>
         </div>
         <div className="set-progress">
-          <Bar value={learned} total={set.cases.length} label={t(`sets.${set.id}.title`)} />
-          <span className="muted small">{t('roadmap.learned', { n: learned, total: set.cases.length })}</span>
+          <Bar value={learned} mastered={mastered} total={set.cases.length} label={t(`sets.${set.id}.title`)} />
+          <span className="muted small">{t('roadmap.learned', { n: learned, total: set.cases.length })}{learned > 0 && `, ${t('algs.ofWhichMastered', { count: mastered })}`}</span>
           <Link to={`/train?set=${set.id}&pick=all`} className="button">{t('algs.train')}</Link>
           <Link to={`/train/quiz?set=${set.id}`} className="button">{t('algs.quiz')}</Link>
           {learned < set.cases.length && (
@@ -56,6 +57,7 @@ export function AlgsPage() {
         </div>
       </header>
       {paired && <SlotPicker value={slot} onChange={setSlot} />}
+      {learned > 0 && <p className="muted small">{t('algs.masteryHelp', { days: MASTERED_DAYS })}</p>}
       {[...groups].map(([group, cases]) => (
         <section key={group}>
           <h2>{t(`groups.${group}`)}</h2>
@@ -67,10 +69,12 @@ export function AlgsPage() {
                   <Link to={`/algs/${set.id}/${c.id}${slotQuery(slot)}`} className="panel case">
                     <CaseView c={inSlot(c, slot)} />
                     <span className="case-text">
-                      <strong>{name(c)}</strong>
+                      <span className="case-name">
+                        <strong>{name(c)}</strong>
+                        {mastery !== 'new' && <MasteryTag mastery={mastery} />}
+                      </span>
                       <SolveAlg text={algFor(inSlot(c, slot), choices)} pair={isPair(c)} />
                     </span>
-                    {mastery !== 'new' && <span className={`pip pip-${mastery}`} title={t(`mastery.${mastery}`)}><span className="sr-only">{t(`mastery.${mastery}`)}</span></span>}
                   </Link>
                 </li>
               );

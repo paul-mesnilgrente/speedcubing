@@ -97,7 +97,7 @@ function Today({ startStage }: { startStage: string }) {
       <section className="roadmap">
         <h2>{t('roadmap.title')}</h2>
         <ol>
-          {plan.stages.map(({ stage, state, learned, total }) => (
+          {plan.stages.map(({ stage, state, learned, mastered, total }) => (
             <li key={stage.id} className={state} aria-current={state === 'current' ? 'step' : undefined}>
               <span className="dot">{state === 'done' && <Check size={14} aria-hidden="true" />}</span>
               <div>
@@ -105,7 +105,7 @@ function Today({ startStage }: { startStage: string }) {
                 {state === 'current' && <p className="muted">{t(`stages.${stage.id}.text`)}</p>}
                 {total > 0 && (
                   <>
-                    {state !== 'next' && <Bar value={learned} total={total} label={t(`stages.${stage.id}.title`)} />}
+                    {state !== 'next' && <Bar value={learned} mastered={mastered} total={total} label={t(`stages.${stage.id}.title`)} />}
                     <span className="muted small">{t('roadmap.learned', { n: learned, total })}</span>
                   </>
                 )}

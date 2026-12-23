@@ -280,6 +280,9 @@
     "sets": "Sets",
     "train": "Practise this set",
     "quiz": "Recognise the cases",
+    "ofWhichMastered_one": "{{count}} mastered",
+    "ofWhichMastered_other": "{{count}} mastered",
+    "masteryHelp": "Learned: you still review it often. Mastered: you remember it well, so it only comes back for review every {{days}} days or more.",
     "allKnown": "I already know them all",
     "confirmKnown_one": "Mark {{count}} case as known? It will come back for a check this week.",
     "confirmKnown_other": "Mark {{count}} cases as known? They will come back for a check this week.",
@@ -412,7 +415,7 @@
   },
   "mastery": {
     "new": "Not learned",
-    "learning": "Learning",
+    "learning": "Learned",
     "mastered": "Mastered"
   },
   "alg": {
