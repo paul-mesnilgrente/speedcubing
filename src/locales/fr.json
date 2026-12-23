@@ -778,8 +778,7 @@
     "reset": "Remettre le cube résolu"
   },
   "read": {
-    "title": "Comment lire cet algorithme",
-    "more": "Tout comprendre, avec des exemples en 3D",
+    "more": "La leçon sur la notation",
     "how": "Comment lire les algorithmes : ( ), [ ] et gras",
     "rotation": "Tourne tout le cube pour changer d’angle.",
     "top": "Tourne la couche du haut pour placer la suite.",

@@ -6,7 +6,7 @@ import { db, newId } from '../lib/db.ts';
 import { formatTime } from '../lib/time.ts';
 import { AlgChooser } from './AlgChooser.tsx';
 import { CaseView } from './CubeView.tsx';
-import { AlgKey, isPair, SolveAlg } from './SolveAlg.tsx';
+import { isPair, SolveAlg } from './SolveAlg.tsx';
 import { TimerPad } from './TimerPad.tsx';
 import { Alg, useCaseName } from './ui.tsx';
 
@@ -77,7 +77,6 @@ export function Lesson({ c, alg, onDone }: { c: AlgCase; alg: string; onDone: ()
                 <Player alg={alg} puzzle={c.puzzle} />
               </Suspense>
               <SolveAlg text={alg} pair={isPair(c)} big />
-              <AlgKey text={alg} pair={isPair(c)} puzzle={c.puzzle} />
             </section>
           </div>
           <details className="panel">

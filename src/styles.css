@@ -164,17 +164,17 @@ input[role='switch']:checked::after { translate: 18px 0; }
 .alg span { white-space: nowrap; display: inline-block; margin-right: 0.16em; }
 /* The kind of a group shows in its signs and its weight, never in colour alone. Grey is only for turns of the whole cube. */
 .alg-groups { font-weight: 400; }
-.alg .group { display: inline-block; max-width: 100%; margin-right: 0.3em; white-space: normal; }
-.alg .group .move { margin-right: 0; }
-.alg .group .move + .move { margin-left: 0.14em; }
-.alg .group .sign { display: inline; margin: 0; font-weight: 400; }
+.alg .group { display: inline-block; word-spacing: 0.14em; max-width: 100%; margin-right: 0.3em; white-space: normal; }
+.alg .group .move { display: inline; margin-right: 0; }
 .alg .group-rotation { color: var(--muted); }
 .alg .group-custom { font-weight: 700; }
-.alg-key { font-size: 0.94rem; text-align: left; }
-.alg-key dl { display: grid; gap: 6px; }
-.alg-key dl > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
-.alg-key dd { flex: 1 1 200px; color: var(--muted); }
-.alg-key a { display: inline-block; padding: 8px 0; }
+.alg-explained { position: relative; }
+.alg-explained:not(.alg-big) { display: inline-block; max-width: 100%; }
+.alg-explained button { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; cursor: pointer; text-decoration: underline dotted 1px var(--muted); text-underline-offset: 0.3em; }
+.alg-explained button:is(:hover, [aria-expanded='true']) { text-decoration: underline solid 2px currentColor; }
+.alg .group-tip { position: absolute; z-index: 5; width: max-content; max-width: min(300px, calc(100vw - 16px)); margin: 0; padding: 6px 0; white-space: normal; }
+.alg .group-note { display: grid; gap: 4px; margin: 0; padding: 10px 14px; white-space: normal; text-align: left; font-size: 0.94rem; font-weight: 400; line-height: 1.45; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 4px 14px rgb(0 0 0 / 0.16); }
+.group-note a { padding: 4px 0; }
 .alg-big { font-size: clamp(1.2rem, 1rem + 1vw, 1.55rem); line-height: 1.45; display: block; }
 .player { min-height: 300px; display: grid; place-items: center; }
 twisty-player:fullscreen { background: var(--panel); }

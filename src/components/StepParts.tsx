@@ -156,7 +156,7 @@ function F2lSolution({ scramble, colour }: { scramble: string; colour: Colour })
         {steps.map((s, i) => (
           <li key={i}>
             <span className="muted small">{s.pair ? t('steps.f2l.pair', { n: ++pair }) : t('steps.f2l.rescue')}</span>
-            {s.pair ? <SolveAlg text={s.alg} pair /> : <Alg text={s.alg} />}
+            {s.pair ? <SolveAlg text={s.alg} pair explain /> : <Alg text={s.alg} />}
           </li>
         ))}
       </ol>
