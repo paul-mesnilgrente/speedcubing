@@ -85,7 +85,8 @@ test('the list says in words which cases are mastered', async ({ page }) => {
   await expect(labels).toHaveCount(0);
   page.once('dialog', (dialog) => dialog.accept());
   await page.getByRole('button', { name: 'Je les connais déjà' }).click();
-  await expect(labels).toHaveText(Array(await page.locator('.case').count()).fill('En cours'));
+  await expect(labels).toHaveText(Array(await page.locator('.case').count()).fill('Appris'));
+  await expect(page.getByText('Maîtrisé : tu le retiens bien')).toBeVisible();
   // Months of reviews, in one go.
   await page.evaluate(() => new Promise<void>((done, fail) => {
     const open = indexedDB.open('speedcubing');

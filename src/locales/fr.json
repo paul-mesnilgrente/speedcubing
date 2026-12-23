@@ -280,6 +280,9 @@
     "sets": "Séries",
     "train": "Travailler cette série",
     "quiz": "Reconnaître les cas",
+    "ofWhichMastered_one": "dont {{count}} maîtrisé",
+    "ofWhichMastered_other": "dont {{count}} maîtrisés",
+    "masteryHelp": "Appris : tu le révises encore souvent. Maîtrisé : tu le retiens bien, il ne revient en révision que tous les {{days}} jours ou plus.",
     "allKnown": "Je les connais déjà tous",
     "confirmKnown_one": "Marquer {{count}} cas comme connu ? Il reviendra cette semaine pour vérification.",
     "confirmKnown_other": "Marquer {{count}} cas comme connus ? Ils reviendront cette semaine pour vérification.",
@@ -412,7 +415,7 @@
   },
   "mastery": {
     "new": "À apprendre",
-    "learning": "En cours",
+    "learning": "Appris",
     "mastered": "Maîtrisé"
   },
   "alg": {
